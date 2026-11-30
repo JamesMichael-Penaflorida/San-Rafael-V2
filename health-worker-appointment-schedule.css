@@ -27,8 +27,7 @@
 
 .schedule-arrow-group button,
 .schedule-view-group button,
-.block-time-button,
-.reschedule-button {
+.block-time-button {
   min-height: 27px;
   padding: 0 9px;
   border: 1px solid #e3ebe8;
@@ -78,13 +77,12 @@
 
 .schedule-content-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.65fr) minmax(190px, 0.85fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
   align-items: stretch;
 }
 
-.daily-schedule-card,
-.selected-appointment-card {
+.daily-schedule-card {
   min-width: 0;
   overflow: hidden;
 }
@@ -105,7 +103,6 @@
 }
 
 .schedule-card-heading h3,
-.selected-appointment-heading h3,
 .schedule-guidance-card h3 {
   margin: 0;
   color: var(--theme-primary);
@@ -158,15 +155,13 @@
   stroke-width: 1.5;
 }
 
-.daily-schedule-empty strong,
-.selected-appointment-empty strong {
+.daily-schedule-empty strong {
   color: #536660;
   font-size: 8px;
   font-weight: 600;
 }
 
-.daily-schedule-empty p,
-.selected-appointment-empty p {
+.daily-schedule-empty p {
   max-width: 270px;
   margin: 6px 0 0;
   color: #74827e;
@@ -180,82 +175,6 @@
   border-top: 1px solid #edf1ef;
   color: #81908a;
   font-size: 6px;
-}
-
-.schedule-side-column {
-  display: grid;
-  grid-template-rows: auto 1fr;
-  gap: 14px;
-  min-width: 0;
-}
-
-.selected-appointment-card {
-  padding: 14px;
-}
-
-.selected-appointment-heading {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.appointment-status-badge {
-  flex: 0 0 auto;
-  padding: 4px 6px;
-  border-radius: 4px;
-  background: #f3f5f4;
-  color: #77847f;
-  font-size: 6px;
-  font-weight: 600;
-}
-
-.selected-appointment-empty {
-  padding: 12px 0 10px;
-  border-bottom: 1px solid #edf1ef;
-}
-
-.selected-appointment-details {
-  display: grid;
-  gap: 8px;
-  margin: 11px 0;
-}
-
-.selected-appointment-details div {
-  display: grid;
-  gap: 3px;
-}
-
-.selected-appointment-details dt {
-  color: #81908a;
-  font-size: 6px;
-  text-transform: uppercase;
-}
-
-.selected-appointment-details dd {
-  margin: 0;
-  color: #61736d;
-  font-size: 7px;
-}
-
-.reschedule-button {
-  width: 100%;
-}
-
-.view-patient-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  margin-top: 11px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--theme-secondary);
-  font: inherit;
-  font-size: 7px;
-  font-weight: 600;
-  cursor: not-allowed;
-  opacity: 0.7;
 }
 
 .schedule-guidance-card {
@@ -568,9 +487,6 @@
     }
 }
 
-
-/* CREATE SCHEDULE BUTTON - THEME MATCH */
-
 .schedule-action-buttons {
     display: flex;
     align-items: center;
@@ -604,4 +520,376 @@
 .create-schedule-button:disabled {
     opacity: 0.6;
     cursor: not-allowed;
+}
+
+body.health-worker-portal .schedule-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 18px;
+    padding: 16px;
+}
+
+body.health-worker-portal .schedule-navigation {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+body.health-worker-portal .schedule-navigation-controls {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 14px;
+}
+
+body.health-worker-portal .schedule-arrow-group {
+    gap: 6px;
+}
+
+body.health-worker-portal .schedule-arrow-group button:not(.schedule-today-button) {
+    width: 40px;
+    min-height: 40px;
+    padding: 0;
+    border-color: var(--health-worker-border);
+    color: var(--theme-primary);
+    font-size: 20px;
+}
+
+body.health-worker-portal .schedule-arrow-group .schedule-today-button {
+    width: auto;
+    min-width: 72px;
+    min-height: 40px;
+    padding: 0 12px;
+    border-color: var(--health-worker-border);
+    background: #fff;
+    color: var(--theme-primary);
+    font-size: 14px;
+}
+
+body.health-worker-portal .schedule-arrow-group .schedule-today-button:hover:not(:disabled) {
+    background: var(--theme-background);
+}
+
+body.health-worker-portal .schedule-date-label {
+    flex: 1;
+    color: var(--theme-primary);
+    font-size: 15px;
+    line-height: 1.35;
+    white-space: normal;
+}
+
+body.health-worker-portal .schedule-view-group {
+    gap: 4px;
+    margin: 0;
+}
+
+body.health-worker-portal .schedule-view-group button {
+    min-width: 58px;
+    min-height: 40px;
+    padding: 0 12px;
+    border-color: var(--health-worker-border);
+    font-size: 14px;
+}
+
+body.health-worker-portal .schedule-action-buttons {
+    gap: 8px;
+}
+
+body.health-worker-portal .schedule-action-buttons button {
+    min-height: 42px;
+    padding: 0 15px;
+    border-radius: var(--health-worker-radius-control);
+    font-size: var(--health-worker-button-text);
+    font-weight: 600;
+}
+
+body.health-worker-portal .create-schedule-button {
+    border-color: var(--theme-secondary);
+    background: var(--theme-secondary);
+    color: #fff;
+}
+
+body.health-worker-portal .create-schedule-button:hover:not(:disabled) {
+    background: var(--theme-primary-deep);
+}
+
+body.health-worker-portal .block-time-button {
+    border-color: var(--health-worker-border);
+    background: #fff;
+    color: var(--theme-primary);
+    opacity: 1;
+}
+
+body.health-worker-portal .block-time-button:hover:not(:disabled) {
+    background: var(--theme-background);
+}
+
+body.health-worker-portal .schedule-connection-note {
+    margin: 10px 2px 16px;
+    color: #64746a;
+    font-size: 13px;
+}
+
+body.health-worker-portal .schedule-content-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+}
+
+body.health-worker-portal .daily-schedule-card {
+    min-height: 320px;
+}
+
+body.health-worker-portal .schedule-card-heading {
+    align-items: center;
+    padding: 18px 20px 14px;
+}
+
+body.health-worker-portal .schedule-card-heading h3 {
+    font-size: var(--health-worker-card-title);
+}
+
+body.health-worker-portal .schedule-card-heading p,
+body.health-worker-portal .daily-schedule-empty p,
+body.health-worker-portal .schedule-guidance-card li {
+    font-size: 13px;
+}
+
+body.health-worker-portal .schedule-day-status {
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+}
+
+body.health-worker-portal .schedule-card-footnote {
+    padding: 12px 16px;
+    font-size: 13px;
+}
+
+body.health-worker-portal .schedule-month-calendar {
+    display: block;
+    min-width: 0;
+    border-top: 1px solid var(--health-worker-border);
+}
+
+body.health-worker-portal .schedule-month-weekdays,
+body.health-worker-portal .schedule-month-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+body.health-worker-portal .schedule-month-weekdays {
+    border-bottom: 1px solid var(--health-worker-border);
+    background: #f7faf8;
+}
+
+body.health-worker-portal .schedule-month-weekdays span {
+    padding: 11px 8px;
+    color: #64746a;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+}
+
+body.health-worker-portal .schedule-month-day {
+    min-width: 0;
+    min-height: 118px;
+    padding: 9px;
+    border-right: 1px solid var(--health-worker-border);
+    border-bottom: 1px solid var(--health-worker-border);
+}
+
+body.health-worker-portal .schedule-month-day:nth-child(7n) {
+    border-right: 0;
+}
+
+body.health-worker-portal .schedule-month-day.is-outside-month {
+    background: #f8faf8;
+    color: #78877e;
+}
+
+body.health-worker-portal .schedule-month-day.is-today {
+    background: #f1f8f2;
+}
+
+body.health-worker-portal .schedule-month-day-heading {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 7px;
+}
+
+body.health-worker-portal .schedule-month-date {
+    display: inline-flex;
+    width: 28px;
+    height: 28px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: var(--theme-primary);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+body.health-worker-portal .schedule-month-day.is-today .schedule-month-date {
+    background: var(--theme-secondary);
+    color: #fff;
+}
+
+body.health-worker-portal .schedule-month-day-name {
+    display: none;
+}
+
+body.health-worker-portal .schedule-month-day-entries {
+    display: grid;
+    gap: 5px;
+    min-width: 0;
+}
+
+body.health-worker-portal .schedule-month-entry {
+    display: grid;
+    gap: 3px;
+    min-width: 0;
+    padding: 6px;
+    border-left: 3px solid var(--theme-secondary);
+    border-radius: 4px;
+    background: #f5faf6;
+}
+
+body.health-worker-portal .schedule-month-entry-time {
+    color: var(--theme-primary);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+body.health-worker-portal .schedule-month-entry-details {
+    color: #64746a;
+    font-size: 13px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+body.health-worker-portal .schedule-month-entry .schedule-entry-status {
+    justify-self: start;
+    min-height: 22px;
+    padding: 3px 7px;
+    font-size: 13px;
+}
+
+body.health-worker-portal .schedule-guidance-card {
+    padding: 16px 18px;
+    border: 1px solid var(--health-worker-border);
+    border-radius: var(--health-worker-radius-card);
+    background: #fff;
+}
+
+body.health-worker-portal .schedule-guidance-card h3 {
+    font-size: 15px;
+}
+
+body.health-worker-portal .schedule-guidance-card ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 24px;
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+@media (max-width: 1024px) {
+    body.health-worker-portal .schedule-toolbar {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    body.health-worker-portal .schedule-navigation {
+        flex-wrap: wrap;
+    }
+
+    body.health-worker-portal .schedule-month-weekdays {
+        display: none;
+    }
+
+    body.health-worker-portal .schedule-month-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+        padding: 12px;
+    }
+
+    body.health-worker-portal .schedule-month-day:not(.has-schedules),
+    body.health-worker-portal .schedule-month-day.is-outside-month {
+        display: none;
+    }
+
+    body.health-worker-portal .schedule-month-day {
+        display: grid;
+        grid-template-columns: minmax(120px, 0.3fr) minmax(0, 1fr);
+        align-items: start;
+        gap: 12px;
+        min-height: 0;
+        padding: 12px;
+        border: 1px solid var(--health-worker-border);
+        border-radius: var(--health-worker-radius-control);
+        background: #fff;
+    }
+
+    body.health-worker-portal .schedule-month-day-heading {
+        margin: 0;
+    }
+
+    body.health-worker-portal .schedule-month-day-name {
+        display: inline;
+        color: #64746a;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 600px) {
+    body.health-worker-portal .schedule-navigation {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    body.health-worker-portal .schedule-navigation-controls {
+        flex-wrap: wrap;
+    }
+
+    body.health-worker-portal .schedule-date-label {
+        flex-basis: 100%;
+        font-size: 14px;
+    }
+
+    body.health-worker-portal .schedule-view-group {
+        width: fit-content;
+    }
+
+    body.health-worker-portal .schedule-action-buttons {
+        flex-wrap: wrap;
+    }
+
+    body.health-worker-portal .schedule-action-buttons button {
+        flex: 1 1 140px;
+    }
+
+    body.health-worker-portal .schedule-month-grid {
+        padding: 10px;
+    }
+
+    body.health-worker-portal .schedule-month-day {
+        grid-template-columns: minmax(82px, 0.32fr) minmax(0, 1fr);
+        gap: 8px;
+        padding: 10px;
+    }
+
+    body.health-worker-portal .schedule-month-entry-time,
+    body.health-worker-portal .schedule-month-entry-details {
+        font-size: 13px;
+    }
+
+    body.health-worker-portal .schedule-guidance-card ol {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }

@@ -7,14 +7,14 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f6fbf7">
-    <title>Appointment schedule | San Rafael Health Center</title>
+    <title>Schedule management | San Rafael Health Center</title>
     <link rel="stylesheet" href="portal.css">
     <link rel="stylesheet" href="health-worker-appointment-schedule.css">
     <link rel="stylesheet" href="theme.css">
   </head>
   <body class="health-worker-theme health-worker-portal">
     <div class="page">
-      <h1 class="visually-hidden">Appointment schedule</h1>
+      <h1 class="visually-hidden">Schedule management</h1>
       <div class="app-window">
         <header class="app-header">
           <div class="brand" aria-label="San Rafael Health Center">
@@ -83,32 +83,32 @@
             <section aria-labelledby="appointment-schedule-title">
               <div class="view-heading">
                 <div>
-                  <h2 id="appointment-schedule-title">Appointment schedule</h2>
-                  <p>Review existing schedule availability and manage bookable appointment times.</p>
+                  <h2 id="appointment-schedule-title">Schedule management</h2>
+                  <p>Review availability, manage bookable schedules, and block unavailable time.</p>
                 </div>
               </div>
 
-              <section class="surface-card schedule-toolbar" aria-label="Schedule date and view controls">
-                <div class="schedule-date-controls">
-                  <div class="schedule-arrow-group" aria-label="Change date">
-                    <button type="button" aria-label="Previous date" disabled>&lsaquo;</button>
-                    <button type="button" aria-label="Next date" disabled>&rsaquo;</button>
+              <section class="surface-card schedule-toolbar" aria-label="Schedule calendar controls">
+                <div class="schedule-navigation">
+                  <div class="schedule-navigation-controls">
+                    <div class="schedule-arrow-group" role="group" aria-label="Change displayed date">
+                      <button type="button" aria-label="Previous period" disabled>&lsaquo;</button>
+                      <button class="schedule-today-button" type="button" disabled>Today</button>
+                      <button type="button" aria-label="Next period" disabled>&rsaquo;</button>
+                    </div>
+                    <strong class="schedule-date-label" aria-live="polite">Loading schedule date...</strong>
                   </div>
-                  <strong class="schedule-date-label">Loading schedule date...</strong>
                   <div class="schedule-view-group" role="group" aria-label="Schedule view">
-                    <button type="button" disabled>Today</button>
-                    <button class="is-selected" type="button" aria-pressed="true" disabled>Day</button>
-                    <button type="button" disabled>Week</button>
+                    <button class="is-selected" type="button" data-view-mode="day" aria-pressed="true" disabled>Day</button>
+                    <button type="button" data-view-mode="week" aria-pressed="false" disabled>Week</button>
+                    <button type="button" data-view-mode="month" aria-pressed="false" disabled>Month</button>
                   </div>
                 </div>
-               <div class="schedule-action-buttons">
-                <button class="create-schedule-button" id="create-schedule-button" type="button" disabled>
-                  + Create Schedule
-                </button>
-                
-                <button class="block-time-button" type="button" disabled>
-                  Block time
-                </button>
+                <div class="schedule-action-buttons">
+                  <button class="create-schedule-button" id="create-schedule-button" type="button" disabled>
+                    Create schedule
+                  </button>
+                  <button class="block-time-button" type="button" disabled>Block time</button>
                 </div>
               </section>
               <p class="schedule-connection-note" role="status" aria-live="polite">Loading schedule availability...</p>
@@ -166,8 +166,8 @@
                 <section class="surface-card daily-schedule-card" aria-labelledby="daily-schedule-title">
                   <div class="schedule-card-heading">
                     <div>
-                      <h3 id="daily-schedule-title">Daily schedule</h3>
-                      <p>Schedule availability and booking capacity.</p>
+                      <h3 id="daily-schedule-title">Schedule availability</h3>
+                      <p>View schedule times, current status, and booking capacity.</p>
                     </div>
                     <span class="schedule-day-status">Loading...</span>
                   </div>
@@ -181,36 +181,15 @@
                   <p class="schedule-card-footnote">Loading schedule details...</p>
                 </section>
 
-                <div class="schedule-side-column">
-                  <section class="surface-card selected-appointment-card" aria-labelledby="selected-appointment-title">
-                    <div class="selected-appointment-heading">
-                      <h3 id="selected-appointment-title">Appointment details</h3>
-                      <span class="appointment-status-badge">No appointment selected</span>
-                    </div>
-                    <div class="selected-appointment-empty" role="status">
-                      <strong>Appointment details are unavailable</strong>
-                      <p>This schedule view provides availability and booking capacity only.</p>
-                    </div>
-                    <dl class="selected-appointment-details">
-                      <div><dt>Patient</dt><dd>Not available</dd></div>
-                      <div><dt>Appointment ID</dt><dd>Not available</dd></div>
-                      <div><dt>Purpose</dt><dd>Not available</dd></div>
-                      <div><dt>Date &amp; time</dt><dd>Not available</dd></div>
-                    </dl>
-                    <button class="reschedule-button" type="button" disabled>Reschedule visit</button>
-                    <button class="view-patient-button" type="button" disabled>View patient record <span aria-hidden="true">&rarr;</span></button>
-                  </section>
-
-                  <aside class="schedule-guidance-card" aria-labelledby="schedule-guidance-title">
-                    <h3 id="schedule-guidance-title">Keep schedules conflict-free</h3>
-                    <ol>
-                      <li>Review existing schedule availability.</li>
-                      <li>Block unavailable times before offering slots.</li>
-                      <li>Check for overlapping schedule entries.</li>
-                      <li>Communicate changes through the clinic's existing process.</li>
-                    </ol>
-                  </aside>
-                </div>
+                <aside class="schedule-guidance-card" aria-labelledby="schedule-guidance-title">
+                  <h3 id="schedule-guidance-title">Keep schedules conflict-free</h3>
+                  <ol>
+                    <li>Review existing schedule availability.</li>
+                    <li>Block unavailable times before offering slots.</li>
+                    <li>Check for overlapping schedule entries.</li>
+                    <li>Communicate changes through the clinic's existing process.</li>
+                  </ol>
+                </aside>
               </div>
             </section>
           </main>

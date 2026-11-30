@@ -1,21 +1,12 @@
 
 document.addEventListener("DOMContentLoaded", () => {
     const dateLabel = document.querySelector(".schedule-date-label");
-    const dateButtons = document.querySelectorAll(".schedule-arrow-group button");
-
-    const viewButtons = [...document.querySelectorAll(".schedule-view-group button")];
-
-    const todayButton = viewButtons.find(button =>
-        button.textContent.trim() === "Today"
+    const dateButtons = document.querySelectorAll(
+        ".schedule-arrow-group button:not(.schedule-today-button)"
     );
 
-    const dayButton = viewButtons.find(button =>
-        button.textContent.trim() === "Day"
-    );
-
-    const weekButton = viewButtons.find(button =>
-        button.textContent.trim() === "Week"
-    );
+    const todayButton = document.querySelector(".schedule-today-button");
+    const viewButtons = [...document.querySelectorAll("[data-view-mode]")];
 
     const dayStatus = document.querySelector(".schedule-day-status");
     const emptyState = document.querySelector(".daily-schedule-empty");
@@ -42,7 +33,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const createScheduleMessage = document.querySelector("#create-schedule-message");
     const cancelCreateScheduleButton = document.querySelector("#cancel-create-schedule");
 
-    let selectedDate = new Date();
+    function getLocalToday() {
+        const date = new Date();
+        date.setHours(0, 0, 0, 0);
+        return date;
+    }
+
+    let selectedDate = getLocalToday();
     let viewMode = "day";
 
     function formatDate(date) {
@@ -83,6 +80,14 @@ document.addEventListener("DOMContentLoaded", () => {
         return end;
     }
 
+    function getMonthGridStart(date) {
+        return getWeekStart(new Date(date.getFullYear(), date.getMonth(), 1));
+    }
+
+    function getMonthGridEnd(date) {
+        return getWeekEnd(new Date(date.getFullYear(), date.getMonth() + 1, 0));
+    }
+
     function updateDateLabel() {
         if (viewMode === "week") {
             const start = getWeekStart(selectedDate);
@@ -97,17 +102,22 @@ document.addEventListener("DOMContentLoaded", () => {
                     day: "numeric",
                     year: "numeric"
                 })}`;
+        } else if (viewMode === "month") {
+            dateLabel.textContent = selectedDate.toLocaleDateString("en-PH", {
+                month: "long",
+                year: "numeric"
+            });
         } else {
             dateLabel.textContent = displayDate(selectedDate);
         }
     }
 
     function updateViewButtons() {
-        dayButton.classList.toggle("is-selected", viewMode === "day");
-        weekButton.classList.toggle("is-selected", viewMode === "week");
-
-        dayButton.setAttribute("aria-pressed", String(viewMode === "day"));
-        weekButton.setAttribute("aria-pressed", String(viewMode === "week"));
+        viewButtons.forEach(button => {
+            const isSelected = button.dataset.viewMode === viewMode;
+            button.classList.toggle("is-selected", isSelected);
+            button.setAttribute("aria-pressed", String(isSelected));
+        });
     }
 
     function formatTime(value) {
@@ -148,7 +158,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return [];
     }
 
-    function createScheduleEntry(schedule) {
+    function getScheduleSummary(schedule) {
         const booked = Number(schedule.BookedCount ?? 0);
         const capacity = Number(schedule.Capacity ?? 0);
         const available = Math.max(capacity - booked, 0);
@@ -160,6 +170,20 @@ document.addEventListener("DOMContentLoaded", () => {
                 ? "Fully Booked"
                 : originalStatus;
 
+        return { booked, capacity, available, status };
+    }
+
+    function getScheduleStatusClass(status) {
+        return status === "Closed"
+            ? "is-closed"
+            : status === "Fully Booked"
+                ? "is-full"
+                : "is-available";
+    }
+
+    function createScheduleEntry(schedule) {
+        const summary = getScheduleSummary(schedule);
+
         return `
             <article class="schedule-entry">
                 <div class="schedule-entry-time">
@@ -169,19 +193,95 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 <div class="schedule-entry-information">
                     <strong>Schedule #${escapeHTML(schedule.ScheduleID)}</strong>
-                    <span>${booked} booked · ${available} available · ${capacity} capacity</span>
+                    <span>${summary.booked} booked · ${summary.available} available · ${summary.capacity} capacity</span>
                 </div>
 
-                <span class="schedule-entry-status ${
-            status === "Closed"
-                ? "is-closed"
-                : status === "Fully Booked"
-                    ? "is-full"
-                    : "is-available"
-                            }">
-                    ${escapeHTML(status)}
+                <span class="schedule-entry-status ${getScheduleStatusClass(summary.status)}">
+                    ${escapeHTML(summary.status)}
                 </span>
             </article>
+        `;
+    }
+
+    function createMonthScheduleEntry(schedule) {
+        const summary = getScheduleSummary(schedule);
+
+        return `
+            <article class="schedule-month-entry">
+                <strong class="schedule-month-entry-time">
+                    ${escapeHTML(formatTime(schedule.StartTime))} – ${escapeHTML(formatTime(schedule.EndTime))}
+                </strong>
+                <span class="schedule-month-entry-details">
+                    Schedule #${escapeHTML(schedule.ScheduleID)} ·
+                    ${summary.booked} booked · ${summary.available} available · ${summary.capacity} capacity
+                </span>
+                <span class="schedule-entry-status ${getScheduleStatusClass(summary.status)}">
+                    ${escapeHTML(summary.status)}
+                </span>
+            </article>
+        `;
+    }
+
+    function createMonthCalendar(schedules) {
+        const monthLabel = selectedDate.toLocaleDateString("en-PH", {
+            month: "long",
+            year: "numeric"
+        });
+        const schedulesByDate = new Map();
+
+        schedules.forEach(schedule => {
+            const dateKey = String(schedule.ScheduleDate).slice(0, 10);
+            const daySchedules = schedulesByDate.get(dateKey) || [];
+            daySchedules.push(schedule);
+            schedulesByDate.set(dateKey, daySchedules);
+        });
+
+        const weekdays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+        const firstDate = getMonthGridStart(selectedDate);
+        const lastDate = getMonthGridEnd(selectedDate);
+        const todayKey = formatDate(getLocalToday());
+        const days = [];
+
+        for (
+            let date = new Date(firstDate);
+            date <= lastDate;
+            date.setDate(date.getDate() + 1)
+        ) {
+            const currentDate = new Date(date);
+            const dateKey = formatDate(currentDate);
+            const daySchedules = schedulesByDate.get(dateKey) || [];
+            const fullDate = displayDate(currentDate);
+            const classes = [
+                "schedule-month-day",
+                currentDate.getMonth() === selectedDate.getMonth() ? "" : "is-outside-month",
+                dateKey === todayKey ? "is-today" : "",
+                daySchedules.length ? "has-schedules" : ""
+            ].filter(Boolean).join(" ");
+
+            days.push(`
+                <div class="${classes}" role="group" aria-label="${escapeHTML(fullDate)}, ${daySchedules.length} schedule${daySchedules.length === 1 ? "" : "s"}">
+                    <div class="schedule-month-day-heading">
+                        <time class="schedule-month-date" datetime="${escapeHTML(dateKey)}" aria-label="${escapeHTML(fullDate)}">
+                            ${currentDate.getDate()}
+                        </time>
+                        <span class="schedule-month-day-name">
+                            ${escapeHTML(currentDate.toLocaleDateString("en-PH", { weekday: "short" }))}
+                        </span>
+                    </div>
+                    <div class="schedule-month-day-entries">
+                        ${daySchedules.map(createMonthScheduleEntry).join("")}
+                    </div>
+                </div>
+            `);
+        }
+
+        return `
+            <div class="schedule-month-weekdays" aria-hidden="true">
+                ${weekdays.map(day => `<span>${day}</span>`).join("")}
+            </div>
+            <div class="schedule-month-grid" role="group" aria-label="${escapeHTML(monthLabel)}">
+                ${days.join("")}
+            </div>
         `;
     }
 
@@ -199,6 +299,30 @@ document.addEventListener("DOMContentLoaded", () => {
         dayStatus.textContent =
             `${total} schedule${total === 1 ? "" : "s"}`;
 
+        if (viewMode === "month") {
+            const monthLabel = selectedDate.toLocaleDateString("en-PH", {
+                month: "long",
+                year: "numeric"
+            });
+            const list = document.createElement("div");
+            list.className = "daily-schedule-list schedule-month-calendar";
+            list.innerHTML = createMonthCalendar(schedules);
+            scheduleHeading.after(list);
+
+            emptyState.hidden = total > 0;
+            if (total === 0) {
+                emptyState.querySelector("strong").textContent =
+                    "No schedules this month";
+                emptyState.querySelector("p").textContent =
+                    `There are no schedules for ${monthLabel}.`;
+            }
+
+            cardFootnote.textContent = total
+                ? `${total} schedule${total === 1 ? "" : "s"} displayed for ${monthLabel}.`
+                : `No schedules found for ${monthLabel}.`;
+            return;
+        }
+
         if (total === 0) {
             emptyState.hidden = false;
             emptyState.querySelector("strong").textContent = "No schedule to display";
@@ -206,7 +330,7 @@ document.addEventListener("DOMContentLoaded", () => {
             emptyState.querySelector("p").textContent =
                 viewMode === "week"
                     ? "No schedules are available for this week."
-                    : "There are no schedules for this date.";
+                    : `There are no schedules for ${displayDate(selectedDate)}.`;
 
             cardFootnote.textContent = "No schedules found.";
             return;
@@ -283,6 +407,19 @@ document.addEventListener("DOMContentLoaded", () => {
             const end = getWeekEnd(selectedDate);
 
             url = `/api/health-worker/schedules?startDate=${formatDate(start)}&endDate=${formatDate(end)}`;
+        } else if (viewMode === "month") {
+            const start = new Date(
+                selectedDate.getFullYear(),
+                selectedDate.getMonth(),
+                1
+            );
+            const end = new Date(
+                selectedDate.getFullYear(),
+                selectedDate.getMonth() + 1,
+                0
+            );
+
+            url = `/api/health-worker/schedules?startDate=${formatDate(start)}&endDate=${formatDate(end)}`;
         } else {
             url = `/api/health-worker/schedules?date=${formatDate(selectedDate)}`;
         }
@@ -330,8 +467,9 @@ document.addEventListener("DOMContentLoaded", () => {
     dateButtons[1].disabled = false;
 
     todayButton.disabled = false;
-    dayButton.disabled = false;
-    weekButton.disabled = false;
+    viewButtons.forEach(button => {
+        button.disabled = false;
+    });
     blockTimeButton.disabled = false;
     createScheduleButton.disabled = false;
 
@@ -358,40 +496,48 @@ document.addEventListener("DOMContentLoaded", () => {
         createScheduleDialog.close();
     });
 
-    dateButtons[0].addEventListener("click", () => {
-        selectedDate.setDate(
-            selectedDate.getDate() - (viewMode === "week" ? 7 : 1)
-        );
+    function navigatePeriod(direction) {
+        if (viewMode === "month") {
+            const currentDay = selectedDate.getDate();
+            const targetMonth = new Date(
+                selectedDate.getFullYear(),
+                selectedDate.getMonth() + direction,
+                1
+            );
+            const daysInTargetMonth = new Date(
+                targetMonth.getFullYear(),
+                targetMonth.getMonth() + 1,
+                0
+            ).getDate();
+
+            targetMonth.setDate(Math.min(currentDay, daysInTargetMonth));
+            selectedDate = targetMonth;
+        } else {
+            selectedDate.setDate(
+                selectedDate.getDate() + direction * (viewMode === "week" ? 7 : 1)
+            );
+        }
 
         loadSchedules();
-    });
+    }
 
-    dateButtons[1].addEventListener("click", () => {
-        selectedDate.setDate(
-            selectedDate.getDate() + (viewMode === "week" ? 7 : 1)
-        );
-
-        loadSchedules();
-    });
+    dateButtons[0].addEventListener("click", () => navigatePeriod(-1));
+    dateButtons[1].addEventListener("click", () => navigatePeriod(1));
 
     cancelBlockTimeButton.addEventListener("click", () => {
     blockTimeDialog.close();
     });
 
     todayButton.addEventListener("click", () => {
-        selectedDate = new Date();
-        viewMode = "day";
+        selectedDate = getLocalToday();
         loadSchedules();
     });
 
-    dayButton.addEventListener("click", () => {
-        viewMode = "day";
-        loadSchedules();
-    });
-
-    weekButton.addEventListener("click", () => {
-        viewMode = "week";
-        loadSchedules();
+    viewButtons.forEach(button => {
+        button.addEventListener("click", () => {
+            viewMode = button.dataset.viewMode;
+            loadSchedules();
+        });
     });
 
     loadSchedules();
