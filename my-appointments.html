@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="theme.css">
     <script src="patient-portal.js" defer></script>
   </head>
-  <body>
+  <body class="my-appointments-page">
     <div class="page">
       <h1 class="visually-hidden">My appointments</h1>
       <div class="app-window">
@@ -85,32 +85,59 @@
               <div class="view-heading">
                 <div>
                   <h2 id="appointments-title">My appointments</h2>
-                  <p>Keep track of your requests, upcoming visits, and past appointments.</p>
+                  <p>View your appointment details, check request status, and manage upcoming visits.</p>
                 </div>
               </div>
+              <section class="appointment-summary" aria-label="Appointment summary">
+                <article class="surface-card summary-card">
+                  <span>Total appointments</span>
+                  <strong data-summary-value="total" aria-live="polite">—</strong>
+                </article>
+                <article class="surface-card summary-card">
+                  <span>Pending</span>
+                  <strong data-summary-value="pending" aria-live="polite">—</strong>
+                </article>
+                <article class="surface-card summary-card">
+                  <span>Approved</span>
+                  <strong data-summary-value="approved" aria-live="polite">—</strong>
+                </article>
+                <article class="surface-card summary-card">
+                  <span>Completed</span>
+                  <strong data-summary-value="completed" aria-live="polite">—</strong>
+                </article>
+              </section>
               <section class="surface-card appointment-filters" aria-label="Appointment filters">
-                <div class="status-tabs" aria-label="Filter appointments by status">
-                  <button class="status-tab is-selected" type="button" disabled>All appointments</button>
-                  <button class="status-tab" type="button" disabled>Pending</button>
-                  <button class="status-tab" type="button" disabled>Approved</button>
-                  <button class="status-tab" type="button" disabled>Completed</button>
-                  <button class="status-tab" type="button" disabled>Cancelled</button>
+                <div class="status-tabs" role="group" aria-label="Filter appointments by status">
+                  <button class="status-tab is-selected" type="button" data-status-filter="all" aria-pressed="true">All appointments</button>
+                  <button class="status-tab" type="button" data-status-filter="pending" aria-pressed="false">Pending</button>
+                  <button class="status-tab" type="button" data-status-filter="approved" aria-pressed="false">Approved</button>
+                  <button class="status-tab" type="button" data-status-filter="rejected" aria-pressed="false">Rejected</button>
+                  <button class="status-tab" type="button" data-status-filter="cancelled" aria-pressed="false">Cancelled</button>
+                  <button class="status-tab" type="button" data-status-filter="completed" aria-pressed="false">Completed</button>
+                  <button class="status-tab" type="button" data-status-filter="no-show" aria-pressed="false">No Show</button>
                 </div>
                 <div class="filter-fields">
-                  <input type="search" aria-label="Search appointments" placeholder="Search by purpose or appointment ID" disabled>
-                  <select aria-label="Filter by date" disabled><option>All dates</option></select>
-                  <select aria-label="Sort appointments" disabled><option>Appointment date</option></select>
+                  <label class="appointment-search">
+                    <span>Search appointments</span>
+                    <input type="search" aria-label="Search by purpose or appointment ID" placeholder="Search by purpose or appointment ID">
+                  </label>
                 </div>
               </section>
               <section class="surface-card history-card" aria-labelledby="history-title">
-                <div class="history-heading"><h3 id="history-title">Appointment history</h3></div>
-                <div class="table-wrap">
+                <div class="history-heading">
+                  <div>
+                    <h3 id="history-title">Appointment history</h3>
+                    <p>Review the date, schedule, and status of each visit.</p>
+                  </div>
+                </div>
+                <div class="table-wrap" hidden>
                   <table>
                     <thead>
                       <tr>
                         <th scope="col">Appointment ID</th>
                         <th scope="col">Purpose</th>
-                        <th scope="col">Date &amp; time</th>
+                        <th scope="col">Appointment date</th>
+                        <th scope="col">Schedule time</th>
                         <th scope="col">Status</th>
                         <th scope="col">Action</th>
                       </tr>
@@ -118,15 +145,11 @@
                     <tbody></tbody>
                   </table>
                 </div>
-                <div class="table-empty" role="status">
-                  <strong>No appointment records to display.</strong>
-                  <p>Your appointment history will appear here when your patient account is connected.</p>
+                <div class="table-empty" role="status" aria-live="polite">
+                  <strong>Loading appointment history...</strong>
+                  <p>Your appointments will appear here once they are loaded.</p>
                 </div>
               </section>
-              <aside class="appointments-note">
-                <strong>Appointment information is not connected</strong>
-                <p>No appointments or request history are available for this account yet.</p>
-              </aside>
             </section>
           </main>
         </div>
