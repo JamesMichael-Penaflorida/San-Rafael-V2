@@ -5,13 +5,13 @@
     <script src="health-worker-header.js" defer></script>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#1d1d1d">
+    <meta name="theme-color" content="#f6fbf7">
     <title>Health worker dashboard | San Rafael Health Center</title>
     <link rel="stylesheet" href="portal.css">
     <link rel="stylesheet" href="health-worker-dashboard.css">
     <link rel="stylesheet" href="theme.css">
   </head>
-  <body class="health-worker-theme">
+  <body class="health-worker-theme health-worker-portal">
     <div class="page">
       <h1 class="visually-hidden">Health worker dashboard</h1>
       <div class="app-window">
@@ -30,7 +30,7 @@
             </button>
             <div class="account-label">
               <strong>Staff account</strong>
-              <span>Not connected</span>
+              <span>Loading...</span>
             </div>
           </div>
         </header>
@@ -49,7 +49,7 @@
               </a>
               <a class="nav-item" href="health-worker-create-patient-account.html">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0M18 8v6m-3-3h6"/></svg>
-                Create Patient Account
+                Create Patient Accounts
               </a>
               <a class="nav-item" href="health-worker-appointment-requests.html">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16"/></svg>
@@ -57,7 +57,7 @@
               </a>
               <a class="nav-item" href="health-worker-appointment-schedule.html">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-8 3v6m-3-3h6"/></svg>
-                Schedule
+                Schedules
               </a>
               <a class="nav-item" href="health-worker-reports-statistics.html">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V4h14v16M8 16v-3m4 3V8m4 8v-5"/></svg>
@@ -85,7 +85,7 @@
               <div class="view-heading">
                 <div>
                   <h2 id="staff-dashboard-title">Health worker dashboard</h2>
-                  <p>A clear view of your health center's patients, requests, and daily activity.</p>
+                  <p>Quick access to patient accounts, appointment requests, and schedule management.</p>
                 </div>
               </div>
 
@@ -93,7 +93,7 @@
                 <div>
                   <p class="welcome-eyebrow">STAFF DASHBOARD</p>
                   <h3>Welcome to your staff dashboard.</h3>
-                  <p>Connect an authorized staff account to view health center activity.</p>
+                  <p>Review appointment requests and schedules. Dashboard totals are not available from the current server data.</p>
                 </div>
                 <a class="primary-button staff-request-link" href="health-worker-appointment-requests.html">Review pending requests</a>
               </section>
@@ -102,22 +102,22 @@
                 <section class="surface-card staff-stat-card">
                   <h3>Registered patients</h3>
                   <strong>&mdash;</strong>
-                  <p>Unavailable until staff sign-in is connected.</p>
+                  <p>Patient directory totals are not available in the current application.</p>
                 </section>
                 <section class="surface-card staff-stat-card">
                   <h3>Appointments this month</h3>
                   <strong>&mdash;</strong>
-                  <p>Unavailable until appointment data is connected.</p>
+                  <p>Appointment totals are not available from a dashboard data feed.</p>
                 </section>
                 <section class="surface-card staff-stat-card">
                   <h3>Pending requests</h3>
                   <strong>&mdash;</strong>
-                  <p>Unavailable until appointment data is connected.</p>
+                  <p>Request totals are not available from a dashboard data feed.</p>
                 </section>
                 <section class="surface-card staff-stat-card">
                   <h3>Completed this month</h3>
                   <strong>&mdash;</strong>
-                  <p>Unavailable until appointment data is connected.</p>
+                  <p>Completion totals are not available from a dashboard data feed.</p>
                 </section>
               </div>
 
@@ -135,7 +135,7 @@
                       <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16"/></svg>
                     </span>
                     <strong>No activity to display</strong>
-                    <p>Appointment activity will appear here when authorized records are connected.</p>
+                    <p>The current application does not provide a dashboard activity feed.</p>
                   </div>
                 </section>
 
@@ -160,7 +160,7 @@
                     <a class="text-button staff-text-button" href="health-worker-appointment-requests.html">View all requests</a>
                   </div>
                   <div class="staff-queue-empty">
-                    <p>Review items will appear here when real appointment data is connected.</p>
+                    <p>Open Appointments to review pending requests.</p>
                   </div>
                 </section>
 
@@ -172,7 +172,8 @@
                     </div>
                   </div>
                   <div class="staff-queue-empty">
-                    <p>Scheduled visits are unavailable until staff and appointment data are connected.</p>
+                    <p>Today's schedule can be reviewed on the Schedules page.</p>
+                    <a class="text-button staff-text-button" href="health-worker-appointment-schedule.html">Open schedule</a>
                   </div>
                 </section>
               </div>

@@ -59,6 +59,26 @@ body.health-worker-theme {
   --theme-primary-border: #4e8062;
   --theme-primary-surface: #285d40;
   --theme-disabled: #e5ede6;
+  --health-worker-font-family: Inter, "Segoe UI", Arial, sans-serif;
+  --health-worker-page-title: 28px;
+  --health-worker-section-title: 20px;
+  --health-worker-card-title: 17px;
+  --health-worker-body-text: 15px;
+  --health-worker-table-text: 14px;
+  --health-worker-label-text: 14px;
+  --health-worker-input-text: 16px;
+  --health-worker-button-text: 14px;
+  --health-worker-nav-text: 14px;
+  --health-worker-status-text: 13px;
+  --health-worker-space-xs: 4px;
+  --health-worker-space-sm: 8px;
+  --health-worker-space-md: 16px;
+  --health-worker-space-lg: 24px;
+  --health-worker-space-xl: 32px;
+  --health-worker-radius-card: 10px;
+  --health-worker-radius-control: 7px;
+  --health-worker-border: #dfe9e2;
+  --health-worker-shadow: 0 2px 10px rgba(15, 81, 50, 0.06);
 }
 
 :root {

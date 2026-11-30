@@ -5,13 +5,13 @@
     <script src="health-worker-auth.js" defer></script>
     <script src="health-worker-header.js" defer></script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#1d1d1d">
+    <meta name="theme-color" content="#f6fbf7">
     <title>Patient records | San Rafael Health Center</title>
     <link rel="stylesheet" href="portal.css">
     <link rel="stylesheet" href="health-worker-patient-records.css">
     <link rel="stylesheet" href="theme.css">
   </head>
-  <body class="health-worker-theme">
+  <body class="health-worker-theme health-worker-portal">
     <div class="page">
       <h1 class="visually-hidden">Patient records</h1>
       <div class="app-window">
@@ -30,7 +30,7 @@
             </button>
             <div class="account-label">
               <strong>Staff account</strong>
-              <span>Not connected</span>
+              <span>Loading...</span>
             </div>
           </div>
         </header>
@@ -49,7 +49,7 @@
               </a>
               <a class="nav-item" href="health-worker-create-patient-account.html">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0M18 8v6m-3-3h6"/></svg>
-                Create Patient Account
+                Create Patient Accounts
               </a>
               <a class="nav-item" href="health-worker-appointment-requests.html">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16"/></svg>
@@ -57,7 +57,7 @@
               </a>
               <a class="nav-item" href="health-worker-appointment-schedule.html">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-8 3v6m-3-3h6"/></svg>
-                Schedule
+                Schedules
               </a>
               <a class="nav-item" href="health-worker-reports-statistics.html">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V4h14v16M8 16v-3m4 3V8m4 8v-5"/></svg>
@@ -83,7 +83,7 @@
               <div class="view-heading">
                 <div>
                   <h2 id="records-title">Patient records</h2>
-                  <p>Find, register, and manage your community's patient information.</p>
+                  <p>Create patient accounts and access the directory when record lookup is available.</p>
                 </div>
               </div>
 
@@ -95,18 +95,18 @@
                 <select aria-label="Sort patient records" disabled>
                   <option>Sort: Name, A-Z</option>
                 </select>
-                <button class="primary-button register-button" type="button" disabled>
+                <a class="primary-button register-button" href="health-worker-create-patient-account.html">
                   <span aria-hidden="true">+</span> Register patient
-                </button>
+                </a>
               </form>
 
               <section class="surface-card directory-card" aria-labelledby="directory-title">
                 <div class="directory-heading">
                   <div>
                     <h3 id="directory-title">Patient directory</h3>
-                    <p>Patient records are unavailable until staff access is connected.</p>
+                    <p>The current application does not provide a patient directory lookup.</p>
                   </div>
-                  <span class="directory-status">DATA NOT CONNECTED</span>
+                  <span class="directory-status">LOOKUP UNAVAILABLE</span>
                 </div>
 
                 <div class="record-table-wrap">
@@ -125,8 +125,8 @@
                       <tr>
                         <td colspan="6">
                           <div class="directory-empty" role="status">
-                            <strong>No patient records to display</strong>
-                            <p>Records will appear here when authorized patient data is connected.</p>
+                            <strong>Patient directory unavailable</strong>
+                            <p>Patient search is not available in the current application. Use the authorized account workflow to register a verified resident.</p>
                           </div>
                         </td>
                       </tr>
@@ -135,7 +135,7 @@
                 </div>
 
                 <div class="directory-footer">
-                  <span>Patient directory unavailable</span>
+                  <span>Patient lookup unavailable</span>
                   <div>
                     <button class="pagination-button" type="button" disabled>Previous</button>
                     <button class="pagination-button" type="button" disabled>Next</button>

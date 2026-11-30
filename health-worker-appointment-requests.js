@@ -1,4 +1,16 @@
 
+function formatAppointmentStatus(status) {
+    return status === "NoShow" ? "No Show" : String(status || "Unknown");
+}
+
+function getAppointmentStatusKey(status) {
+    const key = String(status || "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-");
+
+    return key === "noshow" ? "no-show" : key;
+}
+
 document.addEventListener("DOMContentLoaded", () => {
     const requestList = document.getElementById("request-list");
     const requestFootnote = document.getElementById("request-list-footnote");
@@ -133,11 +145,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 `${formatDate(request.ScheduleDate)} • ${formatTime(request.StartTime)}`;
 
             const status = document.createElement("span");
-            status.textContent = request.AppointmentStatus;
+            status.textContent = formatAppointmentStatus(request.AppointmentStatus);
             status.className = "request-status-badge";
-            status.dataset.status = String(request.AppointmentStatus || "")
-                .toLowerCase()
-                .replace(/[^a-z0-9]+/g, "-");
+            status.dataset.status = getAppointmentStatusKey(request.AppointmentStatus);
 
             button.append(
                 patientName,
@@ -173,9 +183,13 @@ document.addEventListener("DOMContentLoaded", () => {
                 item.classList.toggle("is-selected", isSelected);
                 item.setAttribute("aria-pressed", String(isSelected));
             });
+            const statusLabel = currentStatus === "NoShow"
+                ? "No Show"
+                : currentStatus;
+
             requestTitle.textContent = currentStatus === "All"
                 ? "All appointment requests"
-                : `${currentStatus} requests`;
+                : `${statusLabel} requests`;
 
             loadRequests();
         });
@@ -309,10 +323,10 @@ document.addEventListener("DOMContentLoaded", () => {
         selectedSchedule.textContent =
             `${formatReviewDate(request.ScheduleDate)}, ${formatReviewTime(request.StartTime)} – ${formatReviewTime(request.EndTime)}`;
 
-        selectedStatus.textContent = request.AppointmentStatus;
-        selectedStatus.dataset.status = String(request.AppointmentStatus || "")
-            .toLowerCase()
-            .replace(/[^a-z0-9]+/g, "-");
+        selectedStatus.textContent =
+            formatAppointmentStatus(request.AppointmentStatus);
+        selectedStatus.dataset.status =
+            getAppointmentStatusKey(request.AppointmentStatus);
 
         const isPending = request.AppointmentStatus === "Pending";
 

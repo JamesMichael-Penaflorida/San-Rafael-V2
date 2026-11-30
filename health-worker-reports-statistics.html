@@ -5,13 +5,13 @@
     <script src="health-worker-header.js" defer></script>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#1d1d1d">
+    <meta name="theme-color" content="#f6fbf7">
     <title>Reports &amp; statistics | San Rafael Health Center</title>
     <link rel="stylesheet" href="portal.css">
     <link rel="stylesheet" href="health-worker-reports-statistics.css">
     <link rel="stylesheet" href="theme.css">
   </head>
-  <body class="health-worker-theme">
+  <body class="health-worker-theme health-worker-portal">
     <div class="page">
       <h1 class="visually-hidden">Reports and statistics</h1>
       <div class="app-window">
@@ -30,7 +30,7 @@
             </button>
             <div class="account-label">
               <strong>Staff account</strong>
-              <span>Not connected</span>
+              <span>Loading...</span>
             </div>
           </div>
         </header>
@@ -49,7 +49,7 @@
               </a>
               <a class="nav-item" href="health-worker-create-patient-account.html">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0M18 8v6m-3-3h6"/></svg>
-                Create Patient Account
+                Create Patient Accounts
               </a>
               <a class="nav-item" href="health-worker-appointment-requests.html">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16"/></svg>
@@ -57,7 +57,7 @@
               </a>
               <a class="nav-item" href="health-worker-appointment-schedule.html">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-8 3v6m-3-3h6"/></svg>
-                Schedule
+                Schedules
               </a>
               <a class="nav-item is-active" href="health-worker-reports-statistics.html" aria-current="page">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V4h14v16M8 16v-3m4 3V8m4 8v-5"/></svg>
@@ -83,7 +83,7 @@
               <div class="view-heading">
                 <div>
                   <h2 id="reports-title">Reports &amp; statistics</h2>
-                  <p>Review patient registrations and appointment activity.</p>
+                  <p>Reporting tools are not currently available in the application.</p>
                 </div>
               </div>
 
@@ -101,7 +101,7 @@
                   <input type="text" value="Date unavailable" disabled>
                 </label>
                 <button class="primary-button generate-report-button" type="button" disabled>Generate report</button>
-                <p class="report-connection-note">Report filters are unavailable until authorized patient and appointment data are connected.</p>
+                <p class="report-connection-note">Report filters, calculations, and exports are not available in the current application.</p>
               </section>
 
               <div class="report-metric-grid" aria-label="Report summary metrics">
@@ -138,7 +138,7 @@
                       <svg viewBox="0 0 24 24"><path d="M4 20V5m0 15h17M8 16v-4m4 4V8m4 8v-6m4 6V4"/></svg>
                     </span>
                     <strong>No appointment data to display</strong>
-                    <p>A chart will appear when real appointment records are available.</p>
+                    <p>Appointment volume reporting is not available in the current application.</p>
                   </div>
                 </section>
 
@@ -152,7 +152,7 @@
                       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v8h8"/></svg>
                     </span>
                     <strong>Status breakdown unavailable</strong>
-                    <p>Status totals will appear when authorized appointment data is connected.</p>
+                    <p>Appointment status report data is not available in the current application.</p>
                   </div>
                 </section>
               </div>
@@ -161,7 +161,7 @@
                 <div class="report-preview-heading">
                   <div>
                     <h3 id="report-preview-title">Report preview</h3>
-                    <p>Preview unavailable until report data is connected.</p>
+                    <p>Report previews are not available in the current application.</p>
                   </div>
                   <div class="report-export-actions">
                     <button class="report-export-button" type="button" disabled>Print</button>
@@ -183,7 +183,7 @@
                         <td colspan="3">
                           <div class="report-table-empty" role="status">
                             <strong>No report data to display</strong>
-                            <p>Generate a report after real patient and appointment records are connected.</p>
+                            <p>Report generation is not available in the current application.</p>
                           </div>
                         </td>
                       </tr>

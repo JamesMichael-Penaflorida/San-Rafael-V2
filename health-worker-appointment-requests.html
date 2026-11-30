@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#1d1d1d">
+    <meta name="theme-color" content="#f6fbf7">
     <title>Appointment requests | San Rafael Health Center</title>
     <link rel="stylesheet" href="portal.css">
     <link rel="stylesheet" href="health-worker-appointment-requests.css">
@@ -12,7 +12,7 @@
     <script src="health-worker-appointment-requests.js" defer></script>
     <script src="health-worker-header.js" defer></script>
   </head>
-  <body class="health-worker-theme">
+  <body class="health-worker-theme health-worker-portal">
     <div class="page">
       <h1 class="visually-hidden">Appointment requests</h1>
       <div class="app-window">
@@ -31,7 +31,7 @@
             </button>
             <div class="account-label">
               <strong>Staff account</strong>
-              <span>Not connected</span>
+              <span>Loading...</span>
             </div>
           </div>
         </header>
@@ -50,7 +50,7 @@
               </a>
               <a class="nav-item" href="health-worker-create-patient-account.html">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0M18 8v6m-3-3h6"/></svg>
-                Create Patient Account
+                Create Patient Accounts
               </a>
               <a class="nav-item is-active" href="health-worker-appointment-requests.html" aria-current="page">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16"/></svg>
@@ -58,7 +58,7 @@
               </a>
               <a class="nav-item" href="health-worker-appointment-schedule.html">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-8 3v6m-3-3h6"/></svg>
-                Schedule
+                Schedules
               </a>
               <a class="nav-item" href="health-worker-reports-statistics.html">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V4h14v16M8 16v-3m4 3V8m4 8v-5"/></svg>
@@ -96,6 +96,7 @@
                   <button type="button" data-status="Completed" aria-pressed="false">Completed</button>
                   <button type="button" data-status="Cancelled" aria-pressed="false">Cancelled</button>
                   <button type="button" data-status="Rejected" aria-pressed="false">Rejected</button>
+                  <button type="button" data-status="NoShow" aria-pressed="false">No Show</button>
                 </div>
                 <div class="request-filter-controls">
                   <label class="request-search">

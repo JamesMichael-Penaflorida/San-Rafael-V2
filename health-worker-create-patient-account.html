@@ -5,14 +5,14 @@
     <script src="health-worker-header.js" defer></script>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#1d1d1d">
+    <meta name="theme-color" content="#f6fbf7">
     <title>Create Patient Account | San Rafael Health Center</title>
     <link rel="stylesheet" href="portal.css">
     <link rel="stylesheet" href="health-worker-create-patient-account.css">
     <link rel="stylesheet" href="theme.css">
     <script src="health-worker-create-patient-account.js" defer></script>
   </head>
-  <body class="health-worker-theme">
+  <body class="health-worker-theme health-worker-portal">
     <div class="page">
       <h1 class="visually-hidden">Create Patient Account</h1>
       <div class="app-window">
@@ -31,7 +31,7 @@
             </button>
             <div class="account-label">
               <strong>Staff account</strong>
-              <span>Not connected</span>
+              <span>Loading...</span>
             </div>
           </div>
         </header>
@@ -50,7 +50,7 @@
               </a>
               <a class="nav-item is-active" href="health-worker-create-patient-account.html" aria-current="page">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0M18 8v6m-3-3h6"/></svg>
-                Create Patient Account
+                Create Patient Accounts
               </a>
               <a class="nav-item" href="health-worker-appointment-requests.html">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16"/></svg>
@@ -58,7 +58,7 @@
               </a>
               <a class="nav-item" href="health-worker-appointment-schedule.html">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-8 3v6m-3-3h6"/></svg>
-                Schedule
+                Schedules
               </a>
               <a class="nav-item" href="health-worker-reports-statistics.html">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V4h14v16M8 16v-3m4 3V8m4 8v-5"/></svg>
@@ -89,8 +89,8 @@
               </div>
 
               <div class="account-ui-notice" role="note">
-                <strong>Interface preview only</strong>
-                <p>Patient accounts are not saved yet. Health Worker sign-in and secure server-side account creation must be connected before this form can create accounts.</p>
+                <strong>Secure health-worker workflow</strong>
+                <p>This form creates an account through your authenticated staff session. Temporary passwords must contain at least 8 characters.</p>
               </div>
 
               <form id="create-patient-form" novalidate>
@@ -136,14 +136,14 @@
                       <input id="username" name="username" type="text" autocomplete="off" autocapitalize="none" placeholder="Create username" required>
                     </label>
                     <label for="temporary-password">Temporary Password <span>*</span>
-                      <input id="temporary-password" name="temporaryPassword" type="password" autocomplete="new-password" placeholder="Enter temporary password" required>
+                      <input id="temporary-password" name="temporaryPassword" type="password" autocomplete="new-password" placeholder="Enter temporary password" minlength="8" required>
                     </label>
                     <label for="confirm-password">Confirm Password <span>*</span>
                       <input id="confirm-password" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Confirm temporary password" required>
                     </label>
                   </div>
 
-                  <p class="credentials-hint">Share temporary credentials with the patient privately. Passwords are not stored by this interface preview.</p>
+                  <p class="credentials-hint">Share temporary credentials privately. Passwords are securely hashed by the server.</p>
                 </section>
 
                 <div class="create-account-actions">

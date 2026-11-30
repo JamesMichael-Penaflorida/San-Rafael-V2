@@ -1022,3 +1022,1191 @@ body.patient-portal .empty-request p {
     gap: 10px;
   }
 }
+
+body.health-worker-portal {
+  min-width: 320px;
+  font-family: var(--health-worker-font-family);
+  line-height: 1.55;
+}
+
+body.health-worker-portal [hidden] {
+  display: none !important;
+}
+
+body.health-worker-portal .page {
+  width: min(1440px, calc(100% - 40px));
+  padding: 20px 0 28px;
+}
+
+body.health-worker-portal .app-window {
+  min-height: min(900px, calc(100vh - 60px));
+  overflow: hidden;
+  border: 1px solid var(--health-worker-border);
+  border-radius: 12px;
+  background: var(--theme-background);
+  box-shadow: 0 12px 36px rgba(15, 81, 50, 0.08);
+  font-family: var(--health-worker-font-family);
+}
+
+body.health-worker-portal .app-header {
+  grid-template-columns: 220px minmax(0, 1fr) auto;
+  gap: 20px;
+  min-height: 76px;
+  padding: 0 24px;
+  border-bottom-color: var(--health-worker-border);
+}
+
+body.health-worker-portal .brand-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 9px;
+}
+
+body.health-worker-portal .brand-copy strong {
+  font-size: 15px;
+}
+
+body.health-worker-portal .brand-copy small {
+  font-size: 11px;
+}
+
+body.health-worker-portal .service-name strong,
+body.health-worker-portal .account-label strong {
+  font-size: 14px;
+}
+
+body.health-worker-portal .service-name span,
+body.health-worker-portal .account-label span {
+  font-size: 12px;
+}
+
+body.health-worker-portal .account-label {
+  min-width: 140px;
+}
+
+body.health-worker-portal .icon-button {
+  width: 42px;
+  height: 42px;
+}
+
+body.health-worker-portal .app-layout {
+  grid-template-columns: 220px minmax(0, 1fr);
+  min-height: 680px;
+}
+
+body.health-worker-portal .sidebar {
+  padding: 28px 16px 22px;
+  border-right: 1px solid var(--health-worker-border);
+}
+
+body.health-worker-portal .sidebar-label {
+  margin-left: 10px;
+  font-size: 12px;
+}
+
+body.health-worker-portal .navigation {
+  gap: 5px;
+}
+
+body.health-worker-portal .nav-item {
+  min-height: 44px;
+  gap: 11px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-size: var(--health-worker-nav-text);
+  font-weight: 500;
+}
+
+body.health-worker-portal .navigation svg {
+  width: 19px;
+  height: 19px;
+  flex-basis: 19px;
+}
+
+body.health-worker-portal .nav-item.is-active {
+  font-weight: 600;
+}
+
+body.health-worker-portal .sidebar-bottom {
+  gap: 14px;
+}
+
+body.health-worker-portal .help-card {
+  padding: 16px;
+  border-radius: var(--health-worker-radius-control);
+}
+
+body.health-worker-portal .help-card strong {
+  font-size: 14px;
+}
+
+body.health-worker-portal .help-card p {
+  font-size: 13px;
+}
+
+body.health-worker-portal .back-link {
+  min-height: 40px;
+  font-size: var(--health-worker-nav-text);
+}
+
+body.health-worker-portal .sidebar-footnote {
+  font-size: 12px;
+}
+
+body.health-worker-portal .content {
+  min-width: 0;
+  padding: 36px 38px 42px;
+  font-size: var(--health-worker-body-text);
+  line-height: 1.55;
+}
+
+body.health-worker-portal .view-heading {
+  margin-bottom: 26px;
+}
+
+body.health-worker-portal .view-heading h2 {
+  margin-bottom: 8px;
+  font-size: var(--health-worker-page-title);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+body.health-worker-portal .view-heading p,
+body.health-worker-portal .content p {
+  font-size: var(--health-worker-status-text);
+  line-height: 1.55;
+}
+
+body.health-worker-portal .view-heading p {
+  font-size: var(--health-worker-body-text);
+}
+
+body.health-worker-portal .content h3 {
+  font-size: var(--health-worker-card-title);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+body.health-worker-portal .content .surface-card {
+  border-color: var(--health-worker-border);
+  border-radius: var(--health-worker-radius-card);
+  box-shadow: var(--health-worker-shadow);
+}
+
+body.health-worker-portal .content label {
+  font-size: var(--health-worker-label-text);
+  font-weight: 500;
+}
+
+body.health-worker-portal .content :is(input, select, textarea) {
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid #d5e2d9;
+  border-radius: var(--health-worker-radius-control);
+  font-family: var(--health-worker-font-family);
+  font-size: var(--health-worker-input-text);
+  line-height: 1.4;
+}
+
+body.health-worker-portal .content textarea {
+  min-height: 96px;
+}
+
+body.health-worker-portal .content :is(input, select, textarea):disabled {
+  background: #f0f4f1;
+  color: #64746a;
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+body.health-worker-portal .content button {
+  min-height: 42px;
+  border-radius: var(--health-worker-radius-control);
+  font-family: var(--health-worker-font-family);
+  font-size: var(--health-worker-button-text);
+  font-weight: 600;
+}
+
+body.health-worker-portal .content button:not(:disabled) {
+  cursor: pointer;
+}
+
+body.health-worker-portal .content button:disabled {
+  cursor: not-allowed;
+  opacity: 0.72;
+}
+
+body.health-worker-portal .primary-button,
+body.health-worker-portal .secondary-button {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--health-worker-radius-control);
+  font-size: var(--health-worker-button-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+body.health-worker-portal .content :is(a, button, input, select, textarea):focus-visible {
+  outline: 3px solid rgba(46, 125, 50, 0.25);
+  outline-offset: 2px;
+}
+
+body.health-worker-portal .content table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+body.health-worker-portal .content th {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+body.health-worker-portal .content td {
+  font-size: var(--health-worker-table-text);
+}
+
+body.health-worker-portal :is(.connection-label, .directory-status, .activity-period) {
+  font-size: var(--health-worker-status-text);
+  letter-spacing: 0.03em;
+}
+
+body.health-worker-portal :is(.appointment-status-badge, .request-status-badge, .schedule-entry-status) {
+  display: inline-flex;
+  min-height: 26px;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: var(--health-worker-status-text);
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+body.health-worker-portal :is(.appointment-status-badge, .request-status-badge)[data-status="pending"] {
+  background: var(--theme-warning-soft);
+  color: var(--theme-warning-text);
+}
+
+body.health-worker-portal :is(.appointment-status-badge, .request-status-badge)[data-status="approved"] {
+  background: #e8f5e9;
+  color: #28643a;
+}
+
+body.health-worker-portal :is(.appointment-status-badge, .request-status-badge)[data-status="rejected"] {
+  background: #fcebec;
+  color: #963b42;
+}
+
+body.health-worker-portal :is(.appointment-status-badge, .request-status-badge)[data-status="cancelled"] {
+  background: #eef2ef;
+  color: #59685e;
+}
+
+body.health-worker-portal :is(.appointment-status-badge, .request-status-badge)[data-status="completed"] {
+  background: #e7f2eb;
+  color: #315f44;
+}
+
+body.health-worker-portal :is(.appointment-status-badge, .request-status-badge)[data-status="no-show"] {
+  background: #f3edf8;
+  color: #674a7e;
+}
+
+body.health-worker-portal .staff-welcome {
+  min-height: 132px;
+  margin-bottom: var(--health-worker-space-lg);
+  padding: 24px 28px;
+  border-radius: var(--health-worker-radius-card);
+}
+
+body.health-worker-portal .staff-welcome h3 {
+  font-size: var(--health-worker-section-title);
+}
+
+body.health-worker-portal .staff-welcome .primary-button {
+  min-height: 44px;
+  font-size: var(--health-worker-button-text);
+}
+
+body.health-worker-portal .staff-stat-grid,
+body.health-worker-portal .report-metric-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--health-worker-space-md);
+  margin-bottom: var(--health-worker-space-lg);
+}
+
+body.health-worker-portal .staff-stat-card,
+body.health-worker-portal .report-metric-card {
+  min-height: 126px;
+  padding: 18px;
+}
+
+body.health-worker-portal .staff-stat-card h3,
+body.health-worker-portal .report-metric-card h3 {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+body.health-worker-portal .staff-stat-card > strong,
+body.health-worker-portal .report-metric-card > strong {
+  margin-top: 12px;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+body.health-worker-portal .staff-dashboard-grid {
+  gap: var(--health-worker-space-md);
+  margin-bottom: var(--health-worker-space-md);
+}
+
+body.health-worker-portal .activity-grid {
+  grid-template-columns: minmax(0, 1.55fr) minmax(220px, 1fr);
+}
+
+body.health-worker-portal .review-grid {
+  grid-template-columns: minmax(0, 1.2fr) minmax(220px, 0.9fr);
+}
+
+body.health-worker-portal :is(.activity-card, .glance-card, .review-card, .visits-card) {
+  padding: 20px;
+}
+
+body.health-worker-portal :is(.staff-card-heading h3, .glance-card h3) {
+  font-size: var(--health-worker-card-title);
+}
+
+body.health-worker-portal :is(.staff-empty-state, .staff-queue-empty) {
+  min-height: 150px;
+}
+
+body.health-worker-portal .staff-empty-state strong {
+  font-size: 15px;
+}
+
+body.health-worker-portal .glance-list dt,
+body.health-worker-portal .glance-list dd {
+  font-size: 14px;
+}
+
+body.health-worker-portal .staff-text-button {
+  min-height: 40px;
+  font-size: var(--health-worker-button-text);
+  cursor: pointer;
+}
+
+body.health-worker-portal .staff-stat-card p,
+body.health-worker-portal .staff-empty-state p,
+body.health-worker-portal .staff-queue-empty p,
+body.health-worker-portal .report-metric-card p {
+  font-size: var(--health-worker-status-text);
+}
+
+body.health-worker-portal .record-toolbar {
+  grid-template-columns: minmax(220px, 1.5fr) minmax(140px, 0.7fr) minmax(150px, 0.8fr) auto;
+  gap: 10px;
+  margin-bottom: var(--health-worker-space-lg);
+}
+
+body.health-worker-portal .record-toolbar :is(input, select) {
+  min-height: 44px;
+  font-size: var(--health-worker-input-text);
+}
+
+body.health-worker-portal .directory-heading {
+  padding: 20px 22px 16px;
+}
+
+body.health-worker-portal .directory-heading h3 {
+  font-size: var(--health-worker-card-title);
+}
+
+body.health-worker-portal .directory-heading p,
+body.health-worker-portal .directory-empty p,
+body.health-worker-portal .records-privacy-note p {
+  font-size: var(--health-worker-status-text);
+}
+
+body.health-worker-portal .directory-status {
+  padding: 6px 9px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+body.health-worker-portal .record-table-wrap th,
+body.health-worker-portal .report-table-wrap th,
+body.health-worker-portal .record-history-table-wrap th {
+  padding: 13px 14px;
+  font-size: 13px;
+}
+
+body.health-worker-portal .record-table-wrap td,
+body.health-worker-portal .report-table-wrap td,
+body.health-worker-portal .record-history-table-wrap td {
+  padding: 12px 14px;
+  font-size: var(--health-worker-table-text);
+}
+
+body.health-worker-portal .directory-empty {
+  min-height: 220px;
+}
+
+body.health-worker-portal .directory-empty strong {
+  font-size: var(--health-worker-card-title);
+}
+
+body.health-worker-portal .directory-footer {
+  padding: 14px 18px;
+}
+
+body.health-worker-portal .directory-footer > span {
+  font-size: 13px;
+}
+
+body.health-worker-portal .pagination-button {
+  min-width: 84px;
+  min-height: 38px;
+  font-size: 13px;
+}
+
+body.health-worker-portal .records-privacy-note {
+  margin-top: var(--health-worker-space-md);
+  padding: 14px 16px;
+  border-radius: var(--health-worker-radius-control);
+}
+
+body.health-worker-portal .account-ui-notice {
+  margin: -8px 0 var(--health-worker-space-md);
+  padding: 14px 16px;
+  border-radius: var(--health-worker-radius-control);
+}
+
+body.health-worker-portal .account-ui-notice strong,
+body.health-worker-portal .create-section-heading h3 {
+  font-size: var(--health-worker-card-title);
+}
+
+body.health-worker-portal .account-ui-notice p,
+body.health-worker-portal .create-section-heading p,
+body.health-worker-portal .credentials-hint {
+  font-size: var(--health-worker-status-text);
+}
+
+body.health-worker-portal .create-account-section {
+  margin-bottom: var(--health-worker-space-md);
+  padding: 22px;
+}
+
+body.health-worker-portal .create-section-heading {
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+body.health-worker-portal .create-section-number {
+  flex-basis: 36px;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--health-worker-radius-control);
+  font-size: 13px;
+}
+
+body.health-worker-portal .create-form-grid {
+  gap: 18px;
+}
+
+body.health-worker-portal .create-form-grid label {
+  gap: 7px;
+  font-size: var(--health-worker-label-text);
+}
+
+body.health-worker-portal .create-form-grid input {
+  height: 46px;
+  padding: 0 12px;
+  font-size: var(--health-worker-input-text);
+}
+
+body.health-worker-portal .create-form-grid input:focus {
+  outline: 3px solid rgba(46, 125, 50, 0.18);
+}
+
+body.health-worker-portal .create-account-actions {
+  gap: 10px;
+  margin-top: 4px;
+}
+
+body.health-worker-portal :is(.create-back-link, .clear-form-button, .create-account-button) {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--health-worker-radius-control);
+  font-size: var(--health-worker-button-text);
+}
+
+body.health-worker-portal .create-form-message {
+  font-size: var(--health-worker-status-text);
+}
+
+body.health-worker-portal .create-form-message:not(:empty) {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--health-worker-border);
+  border-radius: var(--health-worker-radius-control);
+  background: #f5faf6;
+}
+
+body.health-worker-portal .create-form-message.is-error {
+  border-color: #efc6c7;
+  background: #fff4f4;
+}
+
+body.health-worker-portal .request-toolbar {
+  margin-bottom: var(--health-worker-space-md);
+  padding: 18px;
+}
+
+body.health-worker-portal .request-status-tabs {
+  gap: 8px;
+  padding-bottom: 16px;
+}
+
+body.health-worker-portal .request-status-tabs button {
+  min-height: 38px;
+  padding: 0 14px;
+  font-size: var(--health-worker-button-text);
+}
+
+body.health-worker-portal .request-filter-controls {
+  gap: 12px;
+  margin-top: 16px;
+}
+
+body.health-worker-portal .request-filter-controls :is(input, select) {
+  min-height: 44px;
+  font-size: var(--health-worker-input-text);
+}
+
+body.health-worker-portal .connection-notice {
+  font-size: var(--health-worker-status-text);
+}
+
+body.health-worker-portal .request-review-layout {
+  gap: var(--health-worker-space-md);
+}
+
+body.health-worker-portal :is(.pending-requests-card, .review-request-card) {
+  border-radius: var(--health-worker-radius-card);
+}
+
+body.health-worker-portal .request-card-heading {
+  padding: 20px 22px 16px;
+}
+
+body.health-worker-portal :is(.request-card-heading h3, .review-card-heading h3) {
+  font-size: var(--health-worker-card-title);
+}
+
+body.health-worker-portal :is(.request-card-heading p, .request-list-footnote) {
+  font-size: var(--health-worker-status-text);
+}
+
+body.health-worker-portal #request-list {
+  gap: 10px;
+  padding: 16px;
+  font-size: var(--health-worker-table-text);
+}
+
+body.health-worker-portal .appointment-request-item {
+  gap: 7px 14px;
+  padding: 15px 16px;
+  border-radius: var(--health-worker-radius-control);
+}
+
+body.health-worker-portal .appointment-request-item strong {
+  font-size: 15px;
+}
+
+body.health-worker-portal .appointment-request-item > span:not(.request-status-badge) {
+  font-size: 13px;
+}
+
+body.health-worker-portal .request-list-empty {
+  font-size: var(--health-worker-body-text);
+}
+
+body.health-worker-portal .review-request-card {
+  padding: 20px;
+}
+
+body.health-worker-portal .review-request-empty strong {
+  font-size: 15px;
+}
+
+body.health-worker-portal .review-request-empty p,
+body.health-worker-portal .availability-note,
+body.health-worker-portal .decision-footnote {
+  font-size: var(--health-worker-status-text);
+}
+
+body.health-worker-portal .request-detail-summary dl {
+  gap: 12px;
+}
+
+body.health-worker-portal .request-detail-summary dl div {
+  padding: 13px;
+  border-radius: var(--health-worker-radius-control);
+}
+
+body.health-worker-portal .request-detail-summary dt {
+  font-size: 12px;
+}
+
+body.health-worker-portal .request-detail-summary dd {
+  font-size: var(--health-worker-table-text);
+}
+
+body.health-worker-portal .decision-note-label {
+  gap: 8px;
+  font-size: var(--health-worker-label-text);
+}
+
+body.health-worker-portal .decision-note-label textarea {
+  min-height: 96px;
+  font-size: var(--health-worker-input-text);
+}
+
+body.health-worker-portal .request-decision-actions {
+  gap: 10px;
+  margin-top: 16px;
+}
+
+body.health-worker-portal :is(.reject-request-button, .approve-request-button) {
+  min-height: 44px;
+  font-size: var(--health-worker-button-text);
+}
+
+body.health-worker-portal .schedule-toolbar {
+  gap: 16px;
+  padding: 14px 16px;
+}
+
+body.health-worker-portal .schedule-date-controls {
+  gap: 12px;
+}
+
+body.health-worker-portal :is(.schedule-arrow-group button, .schedule-view-group button, .block-time-button, .reschedule-button) {
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: var(--health-worker-radius-control);
+  font-size: var(--health-worker-button-text);
+}
+
+body.health-worker-portal .schedule-arrow-group button {
+  width: 40px;
+  padding: 0;
+  font-size: 18px;
+}
+
+body.health-worker-portal .schedule-date-label {
+  font-size: 15px;
+}
+
+body.health-worker-portal .schedule-action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+body.health-worker-portal :is(.create-schedule-button, .block-time-button) {
+  min-height: 42px;
+  padding: 0 14px;
+  font-size: var(--health-worker-button-text);
+}
+
+body.health-worker-portal .schedule-connection-note {
+  margin: 10px 2px 16px;
+  font-size: var(--health-worker-status-text);
+}
+
+body.health-worker-portal .schedule-content-grid {
+  grid-template-columns: minmax(0, 1.55fr) minmax(270px, 0.9fr);
+  gap: var(--health-worker-space-md);
+}
+
+body.health-worker-portal .daily-schedule-card {
+  min-height: 360px;
+}
+
+body.health-worker-portal .schedule-card-heading {
+  padding: 18px 20px 14px;
+}
+
+body.health-worker-portal :is(.schedule-card-heading h3, .selected-appointment-heading h3, .schedule-guidance-card h3) {
+  font-size: var(--health-worker-card-title);
+}
+
+body.health-worker-portal .schedule-card-heading p,
+body.health-worker-portal .daily-schedule-empty p,
+body.health-worker-portal .selected-appointment-empty p,
+body.health-worker-portal .schedule-guidance-card li {
+  font-size: var(--health-worker-status-text);
+}
+
+body.health-worker-portal .daily-schedule-empty strong,
+body.health-worker-portal .selected-appointment-empty strong {
+  font-size: 15px;
+}
+
+body.health-worker-portal .schedule-day-status {
+  padding: 5px 9px;
+  border-radius: 999px;
+  font-size: var(--health-worker-status-text);
+}
+
+body.health-worker-portal .schedule-card-footnote {
+  padding: 12px 16px;
+  font-size: 13px;
+}
+
+body.health-worker-portal .selected-appointment-card,
+body.health-worker-portal .schedule-guidance-card {
+  padding: 18px;
+  border-radius: var(--health-worker-radius-card);
+}
+
+body.health-worker-portal .selected-appointment-details dt {
+  font-size: 12px;
+}
+
+body.health-worker-portal .selected-appointment-details dd {
+  font-size: var(--health-worker-table-text);
+}
+
+body.health-worker-portal .schedule-entry {
+  gap: 16px;
+  padding: 16px 18px;
+}
+
+body.health-worker-portal :is(.schedule-entry-time strong, .schedule-entry-information strong) {
+  font-size: var(--health-worker-table-text);
+}
+
+body.health-worker-portal :is(.schedule-entry-time span, .schedule-entry-information span) {
+  font-size: 13px;
+}
+
+body.health-worker-portal .schedule-entry-status {
+  font-size: var(--health-worker-status-text);
+}
+
+body.health-worker-portal .schedule-entry-status.is-available {
+  background: #e8f5e9;
+  color: #28643a;
+}
+
+body.health-worker-portal .schedule-entry-status.is-closed {
+  background: #eef2ef;
+  color: #59685e;
+}
+
+body.health-worker-portal .schedule-entry-status.is-full {
+  background: var(--theme-warning-soft);
+  color: var(--theme-warning-text);
+}
+
+body.health-worker-portal .schedule-week-date {
+  padding: 14px 18px;
+  font-size: var(--health-worker-table-text);
+}
+
+body.health-worker-portal .schedule-week-empty {
+  padding: 14px 18px;
+  font-size: var(--health-worker-status-text);
+}
+
+body.health-worker-portal .report-toolbar {
+  grid-template-columns: minmax(150px, 1.15fr) minmax(130px, 0.8fr) minmax(130px, 0.8fr) auto;
+  gap: 12px;
+  margin-bottom: var(--health-worker-space-md);
+  padding: 16px;
+}
+
+body.health-worker-portal .report-toolbar label {
+  font-size: var(--health-worker-label-text);
+  text-transform: none;
+}
+
+body.health-worker-portal .report-toolbar :is(select, input) {
+  min-height: 44px;
+  height: 44px;
+  padding: 0 12px;
+  font-size: var(--health-worker-input-text);
+}
+
+body.health-worker-portal .report-connection-note {
+  font-size: var(--health-worker-status-text);
+}
+
+body.health-worker-portal .report-metric-card h3 {
+  font-size: 14px;
+}
+
+body.health-worker-portal .report-metric-card strong {
+  font-size: 30px;
+}
+
+body.health-worker-portal .report-chart-grid {
+  gap: var(--health-worker-space-md);
+  margin-bottom: var(--health-worker-space-md);
+}
+
+body.health-worker-portal .report-chart-card {
+  min-height: 210px;
+}
+
+body.health-worker-portal .report-panel-heading {
+  padding: 18px 20px 0;
+}
+
+body.health-worker-portal :is(.report-panel-heading h3, .report-preview-heading h3) {
+  font-size: var(--health-worker-card-title);
+}
+
+body.health-worker-portal :is(.report-panel-heading p, .report-preview-heading p) {
+  font-size: var(--health-worker-status-text);
+}
+
+body.health-worker-portal :is(.report-chart-empty strong, .status-chart-empty strong, .report-table-empty strong) {
+  font-size: 15px;
+}
+
+body.health-worker-portal :is(.report-chart-empty p, .status-chart-empty p, .report-table-empty p) {
+  font-size: var(--health-worker-status-text);
+}
+
+body.health-worker-portal .report-preview-heading {
+  padding: 16px 18px;
+}
+
+body.health-worker-portal .report-export-actions {
+  gap: 8px;
+}
+
+body.health-worker-portal .report-export-button {
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: var(--health-worker-radius-control);
+  font-size: var(--health-worker-button-text);
+}
+
+body.health-worker-portal :is(.block-time-form, .create-schedule-form) {
+  gap: 12px;
+}
+
+body.health-worker-portal :is(.block-time-form h3, .create-schedule-form h3) {
+  font-size: var(--health-worker-section-title);
+}
+
+body.health-worker-portal :is(.block-time-form p, .create-schedule-form > p:first-of-type) {
+  font-size: var(--health-worker-status-text);
+}
+
+body.health-worker-portal :is(.block-time-form label, .create-schedule-form label) {
+  font-size: var(--health-worker-label-text);
+}
+
+body.health-worker-portal :is(.block-time-form input, .create-schedule-form input) {
+  min-height: 44px;
+  padding: 10px 12px;
+  font-size: var(--health-worker-input-text);
+}
+
+body.health-worker-portal :is(.block-time-actions button, .create-schedule-actions button) {
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: var(--health-worker-button-text);
+}
+
+@media (max-width: 1100px) {
+  body.health-worker-portal .content {
+    padding: 30px 26px 36px;
+  }
+
+  body.health-worker-portal .app-header {
+    grid-template-columns: 200px minmax(0, 1fr) auto;
+  }
+
+  body.health-worker-portal .app-layout {
+    grid-template-columns: 200px minmax(0, 1fr);
+  }
+
+  body.health-worker-portal .staff-stat-grid,
+  body.health-worker-portal .report-metric-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body.health-worker-portal .schedule-content-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body.health-worker-portal .schedule-side-column {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  body.health-worker-portal .page {
+    width: calc(100% - 24px);
+    padding: 12px 0 18px;
+  }
+
+  body.health-worker-portal .app-window {
+    min-height: calc(100vh - 24px);
+    border-radius: 10px;
+  }
+
+  body.health-worker-portal .app-header {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px 14px;
+    padding: 14px 18px;
+  }
+
+  body.health-worker-portal .service-name {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  body.health-worker-portal .account-tools {
+    gap: 10px;
+  }
+
+  body.health-worker-portal .account-label {
+    min-width: 0;
+  }
+
+  body.health-worker-portal .app-layout {
+    display: block;
+    min-height: 0;
+  }
+
+  body.health-worker-portal .sidebar {
+    padding: 14px 14px 10px;
+    border-right: 0;
+    border-bottom: 1px solid var(--health-worker-border);
+  }
+
+  body.health-worker-portal .sidebar-label {
+    margin: 0 0 8px 4px;
+  }
+
+  body.health-worker-portal .navigation {
+    display: flex;
+    overflow-x: auto;
+    gap: 6px;
+    padding-bottom: 4px;
+    scrollbar-width: thin;
+  }
+
+  body.health-worker-portal .nav-item {
+    flex: 0 0 auto;
+    min-height: 42px;
+    white-space: nowrap;
+  }
+
+  body.health-worker-portal .sidebar-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  body.health-worker-portal .help-card,
+  body.health-worker-portal .sidebar-footnote {
+    display: none;
+  }
+
+  body.health-worker-portal .content {
+    padding: 26px 20px 32px;
+  }
+
+  body.health-worker-portal .view-heading {
+    margin-bottom: 20px;
+  }
+
+  body.health-worker-portal .activity-grid,
+  body.health-worker-portal .review-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body.health-worker-portal .record-toolbar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body.health-worker-portal .record-toolbar input {
+    grid-column: 1 / -1;
+  }
+
+  body.health-worker-portal .request-filter-controls {
+    grid-template-columns: minmax(0, 1fr) repeat(2, minmax(0, 0.75fr));
+  }
+
+  body.health-worker-portal .request-review-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body.health-worker-portal .pending-requests-card {
+    min-height: 300px;
+  }
+
+  body.health-worker-portal .schedule-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  body.health-worker-portal .schedule-date-controls {
+    flex-wrap: wrap;
+  }
+
+  body.health-worker-portal .schedule-action-buttons {
+    justify-content: stretch;
+  }
+
+  body.health-worker-portal .schedule-action-buttons button {
+    flex: 1 1 160px;
+  }
+
+  body.health-worker-portal .report-toolbar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  body.health-worker-portal .page {
+    width: 100%;
+    padding: 0;
+  }
+
+  body.health-worker-portal .app-window {
+    border: 0;
+    border-radius: 0;
+  }
+
+  body.health-worker-portal .app-header {
+    padding: 12px;
+  }
+
+  body.health-worker-portal .brand-mark {
+    width: 36px;
+    height: 36px;
+  }
+
+  body.health-worker-portal .service-name strong {
+    font-size: 13px;
+  }
+
+  body.health-worker-portal .content {
+    padding: 22px 14px 28px;
+  }
+
+  body.health-worker-portal .view-heading h2 {
+    font-size: 25px;
+  }
+
+  body.health-worker-portal .staff-welcome {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  body.health-worker-portal .staff-stat-grid,
+  body.health-worker-portal .report-metric-grid {
+    gap: 10px;
+  }
+
+  body.health-worker-portal :is(.staff-stat-card, .report-metric-card) {
+    min-height: 112px;
+    padding: 14px;
+  }
+
+  body.health-worker-portal .staff-stat-card > strong,
+  body.health-worker-portal .report-metric-card > strong {
+    font-size: 26px;
+  }
+
+  body.health-worker-portal .record-toolbar,
+  body.health-worker-portal .request-filter-controls,
+  body.health-worker-portal .report-toolbar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body.health-worker-portal .record-toolbar input {
+    grid-column: auto;
+  }
+
+  body.health-worker-portal .register-button,
+  body.health-worker-portal .generate-report-button {
+    width: 100%;
+  }
+
+  body.health-worker-portal .directory-heading {
+    flex-direction: column;
+    padding: 18px;
+  }
+
+  body.health-worker-portal .request-status-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+
+  body.health-worker-portal .request-status-tabs button {
+    flex: 0 0 auto;
+  }
+
+  body.health-worker-portal .request-detail-summary dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body.health-worker-portal .request-decision-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body.health-worker-portal .schedule-date-controls {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  body.health-worker-portal .schedule-date-label {
+    white-space: normal;
+  }
+
+  body.health-worker-portal .schedule-view-group {
+    grid-column: 1 / -1;
+    margin-left: 0;
+  }
+
+  body.health-worker-portal .schedule-side-column,
+  body.health-worker-portal .report-chart-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body.health-worker-portal .report-preview-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  body.health-worker-portal .report-export-actions {
+    flex-wrap: wrap;
+  }
+
+  body.health-worker-portal .report-export-button {
+    flex: 1 1 auto;
+  }
+
+  body.health-worker-portal :is(.block-time-form, .create-schedule-form) {
+    padding: 20px;
+  }
+
+  body.health-worker-portal :is(.block-time-actions, .create-schedule-actions) {
+    flex-wrap: wrap;
+  }
+}
