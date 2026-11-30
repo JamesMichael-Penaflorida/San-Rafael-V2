@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1d1d1d">
+    <title>Book an appointment | San Rafael Health Center</title>
+    <link rel="stylesheet" href="portal.css">
+    <link rel="stylesheet" href="book-appointment.css">
+    <link rel="stylesheet" href="theme.css">
+    <script src="patient-portal.js" defer></script>
+    <script src="book-appointment.js" defer></script>
+  </head>
+  <body>
+    <div class="page">
+      <h1 class="visually-hidden">Book an appointment</h1>
+      <div class="app-window">
+        <header class="app-header">
+         <div class="brand" aria-label="San Rafael Health Center">
+            <span class="brand-mark" aria-hidden="true">+</span>
+            <span class="brand-copy"><strong>San Rafael</strong><small>COMMUNITY HEALTH</small></span>
+          </div>
+          <div class="service-name">
+            <strong>Health Appointment &amp; Patient Record</strong>
+            <span>Brgy. San Rafael Health Center</span>
+          </div>
+          <div class="account-tools">
+            <a class="icon-button" href="notifications.html" aria-label="Open notifications">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+            </a>
+            <div class="account-label">
+              <strong data-patient-name>Loading patient...</strong>
+              <span data-connection-status>CONNECTING...</span>
+            </div>
+          </div>
+        </header>
+
+        <div class="app-layout">
+          <aside class="sidebar">
+            <p class="sidebar-label">PATIENT PORTAL</p>
+            <nav class="navigation" aria-label="Patient portal">
+              <a class="nav-item" href="dashboard.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>
+                Dashboard
+              </a>
+              <a class="nav-item" href="my-appointments.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16"/></svg>
+                My appointments
+              </a>
+              <a class="nav-item" href="cancel-appointment.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16"/><path d="M8.5 14l7 6m0-6-7 6"/></svg>
+                Cancel appointment
+              </a>
+              <a class="nav-item is-active" href="book-appointment.html" aria-current="page">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-8 3v6m-3-3h6"/></svg>
+                Book appointment
+              </a>
+              <a class="nav-item" href="my-profile.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+                My profile
+              </a>
+              <a class="nav-item" href="health-center.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V7l8-4 8 4v13H4Z"/><path d="M12 9v7m-3.5-3.5h7M9 20v-3h6v3"/></svg>
+                Health center
+              </a>
+              <a class="nav-item" href="notifications.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+                Notifications
+              </a>
+            </nav>
+            <div class="sidebar-bottom">
+              <div class="help-card">
+                <strong>Need a little help?</strong>
+                <p>Contact the health center for help with your account or appointments.</p>
+              </div>
+              <a class="back-link" href="login.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3m11-9h6a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-6"/></svg>
+                Logout
+              </a>
+              <span class="sidebar-footnote">Patient portal · Book appointment</span>
+            </div>
+          </aside>
+
+          <main class="content">
+            <section aria-labelledby="book-appointment-title">
+              <div class="view-heading">
+                <div>
+                  <h2 id="book-appointment-title">Book an appointment</h2>
+                  <p>Choose a convenient time for your next health center visit.</p>
+                </div>
+              </div>
+              <div class="booking-layout">
+                <section class="surface-card booking-card calendar-card" aria-labelledby="calendar-title">
+                  <div class="booking-section-title">
+                    <span class="step-number">01</span>
+                    <h3 id="calendar-title">Choose a date &amp; time</h3>
+                  </div>
+                  <p class="availability-notice" id="availability-notice">Loading available schedules...</p>
+                  <div class="calendar-controls">
+                    <button class="calendar-arrow" type="button" aria-label="Previous month" disabled>‹</button>
+                    <h4 id="calendar-month" aria-live="polite"></h4>
+                    <button class="calendar-arrow" type="button" aria-label="Next month" disabled>›</button>
+                  </div>
+                  <div class="calendar-grid calendar-weekdays" aria-hidden="true">
+                    <span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span>
+                  </div>
+                  <div class="calendar-grid calendar-days" id="calendar-days" aria-label="Dates in the current month"></div>
+                  <div class="available-times">
+                    <h4>Available times</h4>
+                    <p>No appointment times are available to show.</p>
+                  </div>
+                </section>
+
+                <section class="surface-card booking-card visit-card" aria-labelledby="visit-title">
+                  <div class="booking-section-title">
+                    <span class="step-number">02</span>
+                    <h3 id="visit-title">Tell us about your visit</h3>
+                  </div>
+                  <label for="visit-purpose">Appointment purpose</label>
+                  <select id="visit-purpose" required>
+                    <option value="">Select appointment purpose</option>
+                    <option value="General Health Consultation">General Health Consultation</option>
+                    <option value="Follow-up Visit">Follow-up Visit</option>
+                    <option value="Other">Other</option>
+                  </select>
+                  <label for="visit-details">Additional details <span>(optional)</span></label>
+                  <textarea
+                       id="visit-details"
+                        rows="4"
+                        maxlength="4000"
+                        placeholder="Enter additional details (optional)."
+                  ></textarea>
+                  <p class="privacy-hint">Please avoid sharing sensitive medical information here.</p>
+                  <div class="schedule-summary">
+                    <span>YOUR SELECTED SCHEDULE</span>
+                    <strong>No date or time selected</strong>
+                    <p>Appointment availability is not connected.</p>
+                  </div>
+                  <p class="account-reference">Patient account is not connected.</p>
+                </section>
+              </div>
+              <aside class="booking-notice">
+                <div>
+                  <strong>A request is not available yet</strong>
+                  <p>Booking is not connected, so no appointment request can be submitted.</p>
+                </div>
+               <button
+                  class="primary-button"
+                  id="submit-appointment"
+                  type="button"
+                  disabled
+                >
+                  Submit appointment request
+                </button>
+              </aside>
+            </section>
+          </main>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

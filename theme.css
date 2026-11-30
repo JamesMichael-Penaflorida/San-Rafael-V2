@@ -1,0 +1,108 @@
+:root {
+  --theme-primary: #123b66;
+  --theme-secondary: #2496d4;
+  --theme-accent: #e6f4ff;
+  --theme-background: #f4f8fc;
+  --theme-success: #28a745;
+  --theme-warning: #f59e0b;
+  --theme-warning-soft: #fff4d6;
+  --theme-warning-text: #76520a;
+  --theme-error: #dc3545;
+  --theme-primary-deep: #0c2e50;
+  --theme-primary-soft-text: #d3e8fa;
+  --theme-primary-border: #426d92;
+  --theme-primary-surface: #254d73;
+  --theme-disabled: #e4edf5;
+  --ink: var(--theme-primary);
+  --teal: var(--theme-secondary);
+}
+
+body.health-worker-theme {
+  --theme-primary: #0f5132;
+  --theme-secondary: #2e7d32;
+  --theme-accent: #e8f5e9;
+  --theme-background: #f6fbf7;
+  --theme-primary-deep: #0a3b24;
+  --theme-primary-soft-text: #d4ead9;
+  --theme-primary-border: #4e8062;
+  --theme-primary-surface: #285d40;
+  --theme-disabled: #e5ede6;
+}
+
+:root {
+  --muted: #74827e;
+}
+
+body {
+  background: var(--theme-background);
+  color: var(--theme-primary);
+}
+
+.app-window {
+  background: var(--theme-background);
+}
+
+.app-header,
+.sidebar {
+  background: #fff;
+}
+
+.app-header {
+  border-bottom-color: #e4edf4;
+}
+
+.brand-mark,
+.primary-button,
+.secondary-button,
+.submit-button {
+  background: var(--theme-secondary);
+}
+
+.brand-panel,
+.welcome-card {
+  background: var(--theme-primary);
+}
+
+.nav-item.is-active {
+  background: var(--theme-accent);
+  color: var(--theme-secondary);
+}
+
+.nav-item:hover,
+.icon-button:hover,
+.help-card,
+.privacy-card,
+.tip-card,
+.record-privacy-card,
+.edit-guidance-card,
+.schedule-guidance-card {
+  background: var(--theme-background);
+}
+
+.empty-icon,
+.request-empty-icon,
+.schedule-empty-icon,
+.report-empty-icon {
+  background: var(--theme-accent);
+  color: var(--theme-secondary);
+}
+
+.connection-label,
+.cancellation-warning,
+.request-status {
+  border-left: 3px solid var(--theme-warning);
+}
+
+.text-button,
+.back-link:hover,
+.show-password,
+.view-patient-button {
+  color: var(--theme-secondary);
+}
+
+button:focus-visible,
+a:focus-visible,
+#username:focus,
+.password-field:focus-within {
+  outline-color: var(--theme-secondary);
+}

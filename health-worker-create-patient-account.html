@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script src="health-worker-auth.js" defer></script>
+    <script src="health-worker-header.js" defer></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1d1d1d">
+    <title>Create Patient Account | San Rafael Health Center</title>
+    <link rel="stylesheet" href="portal.css">
+    <link rel="stylesheet" href="health-worker-create-patient-account.css">
+    <link rel="stylesheet" href="theme.css">
+    <script src="health-worker-create-patient-account.js" defer></script>
+  </head>
+  <body class="health-worker-theme">
+    <div class="page">
+      <h1 class="visually-hidden">Create Patient Account</h1>
+      <div class="app-window">
+        <header class="app-header">
+          <div class="brand" aria-label="San Rafael Health Center">
+            <span class="brand-mark" aria-hidden="true">+</span>
+            <span class="brand-copy"><strong>San Rafael</strong><small>COMMUNITY HEALTH</small></span>
+          </div>
+          <div class="service-name">
+            <strong>Health Appointment &amp; Patient Record</strong>
+            <span>Brgy. San Rafael Health Center</span>
+          </div>
+          <div class="account-tools">
+            <button class="icon-button" type="button" aria-label="Notifications are unavailable until sign in" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+            </button>
+            <div class="account-label">
+              <strong>Staff account</strong>
+              <span>Not connected</span>
+            </div>
+          </div>
+        </header>
+
+        <div class="app-layout">
+          <aside class="sidebar">
+            <p class="sidebar-label">HEALTH WORKER</p>
+            <nav class="navigation" aria-label="Health worker portal">
+              <a class="nav-item" href="health-worker-dashboard.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>
+                Dashboard
+              </a>
+              <a class="nav-item" href="health-worker-patient-records.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0m3-10a3 3 0 1 0 0-6m1 9a5 5 0 0 1 2 4"/></svg>
+                Patient records
+              </a>
+              <a class="nav-item is-active" href="health-worker-create-patient-account.html" aria-current="page">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0M18 8v6m-3-3h6"/></svg>
+                Create Patient Account
+              </a>
+              <a class="nav-item" href="health-worker-appointment-requests.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16"/></svg>
+                Appointments
+              </a>
+              <a class="nav-item" href="health-worker-appointment-schedule.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-8 3v6m-3-3h6"/></svg>
+                Schedule
+              </a>
+              <a class="nav-item" href="health-worker-reports-statistics.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V4h14v16M8 16v-3m4 3V8m4 8v-5"/></svg>
+                Reports
+              </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+              <div class="help-card">
+                <strong>Handle records with care</strong>
+                <p>Only create accounts for residents whose identity has been verified.</p>
+              </div>
+              <a class="back-link" href="health-worker-login.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3m11-9h6a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-6"/></svg>
+                Logout
+              </a>
+              <span class="sidebar-footnote">Health worker portal · Create account</span>
+            </div>
+          </aside>
+
+          <main class="content">
+            <section aria-labelledby="create-account-title">
+              <div class="view-heading">
+                <div>
+                  <h2 id="create-account-title">Create Patient Account</h2>
+                  <p>Register a new resident and prepare their login credentials.</p>
+                </div>
+              </div>
+
+              <div class="account-ui-notice" role="note">
+                <strong>Interface preview only</strong>
+                <p>Patient accounts are not saved yet. Health Worker sign-in and secure server-side account creation must be connected before this form can create accounts.</p>
+              </div>
+
+              <form id="create-patient-form" novalidate>
+                <section class="surface-card create-account-section" aria-labelledby="patient-information-heading">
+                  <div class="create-section-heading">
+                    <span class="create-section-number">01</span>
+                    <div>
+                      <h3 id="patient-information-heading">Patient Information</h3>
+                      <p>Enter the resident's personal information.</p>
+                    </div>
+                  </div>
+
+                  <div class="create-form-grid">
+                    <label for="first-name">First Name <span>*</span>
+                      <input id="first-name" name="firstName" type="text" autocomplete="given-name" placeholder="Enter first name" required>
+                    </label>
+                    <label for="last-name">Last Name <span>*</span>
+                      <input id="last-name" name="lastName" type="text" autocomplete="family-name" placeholder="Enter last name" required>
+                    </label>
+                    <label for="date-of-birth">Date of Birth
+                      <input id="date-of-birth" name="dateOfBirth" type="date" autocomplete="bday">
+                    </label>
+                    <label for="mobile-number">Mobile Number
+                      <input id="mobile-number" name="mobileNumber" type="tel" autocomplete="tel" placeholder="Enter mobile number">
+                    </label>
+                    <label class="form-field-wide" for="residential-address">Residential Address
+                      <input id="residential-address" name="residentialAddress" type="text" autocomplete="street-address" placeholder="Enter complete address">
+                    </label>
+                  </div>
+                </section>
+
+                <section class="surface-card create-account-section" aria-labelledby="account-credentials-heading">
+                  <div class="create-section-heading">
+                    <span class="create-section-number">02</span>
+                    <div>
+                      <h3 id="account-credentials-heading">Account Credentials</h3>
+                      <p>Set a username and temporary password for the patient.</p>
+                    </div>
+                  </div>
+
+                  <div class="create-form-grid credentials-grid">
+                    <label class="form-field-wide" for="username">Username <span>*</span>
+                      <input id="username" name="username" type="text" autocomplete="off" autocapitalize="none" placeholder="Create username" required>
+                    </label>
+                    <label for="temporary-password">Temporary Password <span>*</span>
+                      <input id="temporary-password" name="temporaryPassword" type="password" autocomplete="new-password" placeholder="Enter temporary password" required>
+                    </label>
+                    <label for="confirm-password">Confirm Password <span>*</span>
+                      <input id="confirm-password" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Confirm temporary password" required>
+                    </label>
+                  </div>
+
+                  <p class="credentials-hint">Share temporary credentials with the patient privately. Passwords are not stored by this interface preview.</p>
+                </section>
+
+                <div class="create-account-actions">
+                  <a class="create-back-link" href="health-worker-dashboard.html">Back to Dashboard</a>
+                  <button class="clear-form-button" id="clear-patient-form" type="reset">Clear Form</button>
+                  <button class="primary-button create-account-button" type="submit">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0M18 8v6m-3-3h6"/></svg>
+                    Create Patient Account
+                  </button>
+                </div>
+                <p class="create-form-message" id="create-form-message" role="status" aria-live="polite"></p>
+              </form>
+            </section>
+          </main>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

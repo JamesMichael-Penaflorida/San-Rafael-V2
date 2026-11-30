@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1d1d1d">
+    <title>My appointments | San Rafael Health Center</title>
+    <link rel="stylesheet" href="portal.css">
+    <link rel="stylesheet" href="my-appointments.css">
+    <link rel="stylesheet" href="theme.css">
+    <script src="patient-portal.js" defer></script>
+  </head>
+  <body>
+    <div class="page">
+      <h1 class="visually-hidden">My appointments</h1>
+      <div class="app-window">
+        <header class="app-header">
+          <div class="brand" aria-label="San Rafael Health Center">
+            <span class="brand-mark" aria-hidden="true">+</span>
+            <span class="brand-copy"><strong>San Rafael</strong><small>COMMUNITY HEALTH</small></span>
+          </div>
+          <div class="service-name">
+            <strong>Health Appointment &amp; Patient Record</strong>
+            <span>Brgy. San Rafael Health Center</span>
+          </div>
+          <div class="account-tools">
+            <a class="icon-button" href="notifications.html" aria-label="Open notifications">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+            </a>
+             <div class="account-label">
+              <strong data-patient-name>Loading patient...</strong>
+              <span data-connection-status>CONNECTING...</span>
+            </div>
+          </div>
+        </header>
+
+        <div class="app-layout">
+          <aside class="sidebar">
+            <p class="sidebar-label">PATIENT PORTAL</p>
+            <nav class="navigation" aria-label="Patient portal">
+              <a class="nav-item" href="dashboard.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>
+                Dashboard
+              </a>
+              <a class="nav-item is-active" href="my-appointments.html" aria-current="page">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16"/></svg>
+                My appointments
+              </a>
+              <a class="nav-item" href="cancel-appointment.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16"/><path d="M8.5 14l7 6m0-6-7 6"/></svg>
+                Cancel appointment
+              </a>
+              <a class="nav-item" href="book-appointment.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-8 3v6m-3-3h6"/></svg>
+                Book appointment
+              </a>
+              <a class="nav-item" href="my-profile.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+                My profile
+              </a>
+              <a class="nav-item" href="health-center.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V7l8-4 8 4v13H4Z"/><path d="M12 9v7m-3.5-3.5h7M9 20v-3h6v3"/></svg>
+                Health center
+              </a>
+              <a class="nav-item" href="notifications.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+                Notifications
+              </a>
+            </nav>
+            <div class="sidebar-bottom">
+              <div class="help-card">
+                <strong>Need a little help?</strong>
+                <p>Contact the health center for help with your account or appointments.</p>
+              </div>
+              <a class="back-link" href="login.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3m11-9h6a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-6"/></svg>
+                Logout
+              </a>
+              <span class="sidebar-footnote">Patient portal · My appointments</span>
+            </div>
+          </aside>
+
+          <main class="content">
+            <section aria-labelledby="appointments-title">
+              <div class="view-heading">
+                <div>
+                  <h2 id="appointments-title">My appointments</h2>
+                  <p>Keep track of your requests, upcoming visits, and past appointments.</p>
+                </div>
+              </div>
+              <section class="surface-card appointment-filters" aria-label="Appointment filters">
+                <div class="status-tabs" aria-label="Filter appointments by status">
+                  <button class="status-tab is-selected" type="button" disabled>All appointments</button>
+                  <button class="status-tab" type="button" disabled>Pending</button>
+                  <button class="status-tab" type="button" disabled>Approved</button>
+                  <button class="status-tab" type="button" disabled>Completed</button>
+                  <button class="status-tab" type="button" disabled>Cancelled</button>
+                </div>
+                <div class="filter-fields">
+                  <input type="search" aria-label="Search appointments" placeholder="Search by purpose or appointment ID" disabled>
+                  <select aria-label="Filter by date" disabled><option>All dates</option></select>
+                  <select aria-label="Sort appointments" disabled><option>Appointment date</option></select>
+                </div>
+              </section>
+              <section class="surface-card history-card" aria-labelledby="history-title">
+                <div class="history-heading"><h3 id="history-title">Appointment history</h3></div>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th scope="col">Appointment ID</th>
+                        <th scope="col">Purpose</th>
+                        <th scope="col">Date &amp; time</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+                <div class="table-empty" role="status">
+                  <strong>No appointment records to display.</strong>
+                  <p>Your appointment history will appear here when your patient account is connected.</p>
+                </div>
+              </section>
+              <aside class="appointments-note">
+                <strong>Appointment information is not connected</strong>
+                <p>No appointments or request history are available for this account yet.</p>
+              </aside>
+            </section>
+          </main>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

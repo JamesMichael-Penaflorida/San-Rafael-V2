@@ -1,0 +1,365 @@
+:root {
+  color-scheme: light;
+  font-family: Arial, Helvetica, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --ink: var(--theme-primary);
+  --muted: #788782;
+  --teal: var(--theme-secondary);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 768px;
+  min-height: 100vh;
+  margin: 0;
+  background: #1d1d1d;
+  color: var(--theme-primary);
+}
+
+.page {
+  width: min(1100px, calc(100% - 30px));
+  margin: 0 auto;
+  padding: 24px 0 30px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.login-card {
+  display: grid;
+  grid-template-columns: 40% 60%;
+  min-height: min(680px, calc(100vh - 68px));
+  overflow: hidden;
+  background: #fff;
+}
+
+.brand-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 8.5% 9.5% 7%;
+  background: var(--theme-primary);
+  color: #f5fbf9;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 10px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: 7px;
+  background: var(--theme-secondary);
+  font-size: 22px;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.brand-copy {
+  display: grid;
+  gap: 2px;
+}
+
+.brand-copy strong {
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+
+.brand-copy span {
+  color: var(--theme-primary-soft-text);
+  font-size: 7px;
+  letter-spacing: 0.1em;
+}
+
+.brand-intro {
+  margin-top: auto;
+  margin-bottom: 12%;
+}
+
+.eyebrow {
+  margin: 0 0 13px;
+  color: var(--theme-primary-soft-text);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.brand-intro h2 {
+  margin: 0 0 12px;
+  font-size: clamp(24px, 3.2vw, 40px);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+}
+
+.brand-description {
+  margin: 0;
+  color: var(--theme-primary-soft-text);
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.benefits {
+  display: grid;
+  gap: 22px;
+  margin: 0 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.benefits li {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.benefit-number {
+  display: grid;
+  flex: 0 0 25px;
+  height: 25px;
+  place-items: center;
+  border: 1px solid var(--theme-primary-border);
+  border-radius: 6px;
+  color: var(--theme-primary-soft-text);
+  font-size: 8px;
+}
+
+.benefits li > span:last-child {
+  display: grid;
+  gap: 5px;
+  padding-top: 2px;
+}
+
+.benefits strong {
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.benefits small {
+  color: var(--theme-primary-soft-text);
+  font-size: 8px;
+  line-height: 1.45;
+}
+
+.portal-note {
+  display: grid;
+  gap: 7px;
+  margin-top: 12%;
+  color: var(--theme-primary-soft-text);
+  font-size: 8px;
+}
+
+.portal-note strong {
+  color: var(--theme-primary-soft-text);
+  font-size: 7px;
+  letter-spacing: 0.08em;
+}
+
+.form-panel {
+  display: grid;
+  place-items: center;
+  padding: 8% 12%;
+  background: #fff;
+}
+
+.form-content {
+  width: 100%;
+  max-width: 440px;
+}
+
+.form-eyebrow {
+  margin-bottom: 13px;
+  color: var(--theme-secondary);
+}
+
+.form-content h2 {
+  margin: 0 0 6px;
+  color: var(--ink);
+  font-size: clamp(22px, 2.8vw, 32px);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+.form-description {
+  margin: 0 0 28px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+#sign-in-form {
+  display: grid;
+}
+
+#sign-in-form > label,
+.password-label label {
+  margin-bottom: 7px;
+  color: #263d39;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+#username,
+.password-field {
+  width: 100%;
+  height: 40px;
+  border: 1px solid #e1e9e6;
+  border-radius: 6px;
+  background: #fff;
+}
+
+#username,
+.password-field input {
+  min-width: 0;
+  padding: 0 12px;
+  color: var(--theme-primary);
+  font: inherit;
+  font-size: 10px;
+}
+
+#username::placeholder,
+.password-field input::placeholder {
+  color: #a1aaa7;
+}
+
+#username:focus,
+.password-field:focus-within {
+  outline: 2px solid var(--theme-secondary);
+  outline-offset: 1px;
+}
+
+.password-label {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 18px;
+}
+
+.password-field {
+  display: flex;
+  align-items: center;
+}
+
+.password-field input {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+}
+
+.show-password {
+  flex: 0 0 auto;
+  margin-right: 10px;
+  padding: 5px 0 5px 8px;
+  border: 0;
+  background: transparent;
+  color: var(--theme-secondary);
+  cursor: pointer;
+  font-size: 9px;
+}
+
+.remember-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  justify-self: start;
+  margin: 18px 0 21px;
+  color: #64736f;
+  cursor: pointer;
+  font-size: 9px;
+}
+
+.remember-option input {
+  width: 13px;
+  height: 13px;
+  margin: 0;
+  accent-color: var(--teal);
+}
+
+.submit-button {
+  min-height: 40px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--teal);
+  color: white;
+  cursor: pointer;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.submit-button:hover {
+  background: var(--theme-secondary);
+}
+
+.submit-button:focus-visible,
+.show-password:focus-visible {
+  outline: 2px solid var(--theme-secondary);
+  outline-offset: 3px;
+}
+
+.form-message {
+  min-height: 0;
+  margin: 0;
+  color: var(--theme-error);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.form-message:not(:empty) {
+  margin-top: 10px;
+}
+
+.account-help {
+  margin: 16px 0 22px;
+  color: #72817d;
+  font-size: 9px;
+}
+
+.privacy-card {
+  padding: 14px 16px;
+  border-radius: 7px;
+  background: var(--theme-background);
+  color: var(--theme-primary);
+}
+
+.privacy-card strong {
+  font-size: 9px;
+}
+
+.privacy-card p {
+  margin: 5px 0 0;
+  color: #677773;
+  font-size: 9px;
+  line-height: 1.55;
+}
+
+.credentials-note {
+  margin: 28px 0 0;
+  color: #8a9692;
+  font-size: 8px;
+  line-height: 1.5;
+}
+
+

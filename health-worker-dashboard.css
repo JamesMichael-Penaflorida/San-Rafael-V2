@@ -1,0 +1,186 @@
+.staff-nav-placeholder:disabled {
+  opacity: 0.62;
+  cursor: not-allowed;
+}
+
+.staff-welcome {
+  min-height: 84px;
+  margin-bottom: 14px;
+  padding: 14px 18px;
+}
+
+.staff-welcome h3 {
+  font-size: 15px;
+}
+
+.staff-welcome .primary-button {
+  min-height: 32px;
+  font-size: 8px;
+}
+
+.staff-welcome .staff-request-link {
+  color: #fff;
+  text-decoration: none;
+}
+
+.staff-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.staff-stat-card {
+  min-width: 0;
+  min-height: 76px;
+  padding: 11px 12px;
+}
+
+.staff-stat-card h3 {
+  margin: 0;
+  color: #60736d;
+  font-size: 7px;
+  font-weight: 500;
+}
+
+.staff-stat-card > strong {
+  display: block;
+  margin-top: 5px;
+  color: var(--theme-primary);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.staff-stat-card p {
+  margin: 5px 0 0;
+  color: #8a9692;
+  font-size: 6px;
+  line-height: 1.4;
+}
+
+.staff-dashboard-grid {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.activity-grid {
+  grid-template-columns: minmax(0, 1.7fr) minmax(190px, 1fr);
+}
+
+.review-grid {
+  grid-template-columns: minmax(0, 1.25fr) minmax(190px, 0.9fr);
+}
+
+.activity-card,
+.glance-card,
+.review-card,
+.visits-card {
+  min-width: 0;
+  padding: 14px;
+}
+
+.staff-card-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.staff-card-heading h3,
+.glance-card h3 {
+  margin: 0;
+  color: var(--theme-primary);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.staff-card-heading p,
+.glance-note {
+  margin: 5px 0 0;
+  color: #81908a;
+  font-size: 7px;
+}
+
+.activity-period {
+  flex: 0 0 auto;
+  color: var(--theme-secondary);
+  font-size: 7px;
+}
+
+.staff-empty-state {
+  display: grid;
+  min-height: 135px;
+  align-content: center;
+  justify-items: center;
+  padding: 16px;
+  border-top: 1px solid #edf1ef;
+  margin-top: 12px;
+  text-align: center;
+}
+
+.staff-empty-state .empty-icon {
+  margin-bottom: 9px;
+}
+
+.staff-empty-state strong {
+  color: #354e48;
+  font-size: 8px;
+}
+
+.staff-empty-state p,
+.staff-queue-empty p {
+  max-width: 300px;
+  margin: 6px 0 0;
+  color: #74827e;
+  font-size: 7px;
+  line-height: 1.5;
+}
+
+.glance-list {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0 0;
+}
+
+.glance-list div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.glance-list dt {
+  color: #74827e;
+  font-size: 8px;
+}
+
+.glance-list dd {
+  margin: 0;
+  color: #80908a;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.staff-text-button {
+  margin: 0;
+  cursor: not-allowed;
+  font-size: 7px;
+}
+
+.staff-text-button:disabled {
+  opacity: 0.7;
+}
+
+.staff-queue-empty {
+  display: flex;
+  min-height: 88px;
+  align-items: center;
+  border-top: 1px solid #edf1ef;
+  margin-top: 10px;
+}
+
+.staff-queue-empty p {
+  max-width: 340px;
+}

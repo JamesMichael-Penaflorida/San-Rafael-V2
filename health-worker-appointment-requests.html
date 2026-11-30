@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1d1d1d">
+    <title>Appointment requests | San Rafael Health Center</title>
+    <link rel="stylesheet" href="portal.css">
+    <link rel="stylesheet" href="health-worker-appointment-requests.css">
+    <link rel="stylesheet" href="theme.css">
+    <script src="health-worker-auth.js" defer></script>
+    <script src="health-worker-appointment-requests.js" defer></script>
+    <script src="health-worker-header.js" defer></script>
+  </head>
+  <body class="health-worker-theme">
+    <div class="page">
+      <h1 class="visually-hidden">Appointment requests</h1>
+      <div class="app-window">
+        <header class="app-header">
+          <div class="brand" aria-label="San Rafael Health Center">
+            <span class="brand-mark" aria-hidden="true">+</span>
+            <span class="brand-copy"><strong>San Rafael</strong><small>COMMUNITY HEALTH</small></span>
+          </div>
+          <div class="service-name">
+            <strong>Health Appointment &amp; Patient Record</strong>
+            <span>Brgy. San Rafael Health Center</span>
+          </div>
+          <div class="account-tools">
+            <button class="icon-button" type="button" aria-label="Notifications are unavailable until sign in" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+            </button>
+            <div class="account-label">
+              <strong>Staff account</strong>
+              <span>Not connected</span>
+            </div>
+          </div>
+        </header>
+
+        <div class="app-layout">
+          <aside class="sidebar">
+            <p class="sidebar-label">HEALTH WORKER</p>
+            <nav class="navigation" aria-label="Health worker portal">
+              <a class="nav-item" href="health-worker-dashboard.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>
+                Dashboard
+              </a>
+              <a class="nav-item" href="health-worker-patient-records.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0m3-10a3 3 0 1 0 0-6m1 9a5 5 0 0 1 2 4"/></svg>
+                Patient records
+              </a>
+              <a class="nav-item" href="health-worker-create-patient-account.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0M18 8v6m-3-3h6"/></svg>
+                Create Patient Account
+              </a>
+              <a class="nav-item is-active" href="health-worker-appointment-requests.html" aria-current="page">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16"/></svg>
+                Appointments
+              </a>
+              <a class="nav-item" href="health-worker-appointment-schedule.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-8 3v6m-3-3h6"/></svg>
+                Schedule
+              </a>
+              <a class="nav-item" href="health-worker-reports-statistics.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V4h14v16M8 16v-3m4 3V8m4 8v-5"/></svg>
+                Reports
+              </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+              <div class="help-card">
+                <strong>Handle records with care</strong>
+                <p>Access patient information only for authorized health center work.</p>
+              </div>
+              <a class="back-link" href="health-worker-login.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3m11-9h6a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-6"/></svg>
+                Logout
+              </a>
+              <span class="sidebar-footnote">Health worker portal · Appointments</span>
+            </div>
+          </aside>
+
+          <main class="content">
+            <section aria-labelledby="appointment-requests-title">
+              <div class="view-heading">
+                <div>
+                  <h2 id="appointment-requests-title">Appointment requests</h2>
+                  <p>Review requests and make informed scheduling decisions.</p>
+                </div>
+              </div>
+
+              <section class="surface-card request-toolbar" aria-label="Appointment request filters">
+                <div class="request-status-tabs" role="group" aria-label="Request status">
+                  <button type="button" data-status="All" aria-pressed="false">All</button>
+                  <button class="is-selected" type="button" data-status="Pending" aria-pressed="true">Pending</button>
+                  <button type="button" data-status="Approved" aria-pressed="false">Approved</button>
+                  <button type="button" data-status="Completed" aria-pressed="false">Completed</button>
+                  <button type="button" data-status="Cancelled" aria-pressed="false">Cancelled</button>
+                  <button type="button" data-status="Rejected" aria-pressed="false">Rejected</button>
+                </div>
+                <div class="request-filter-controls">
+                  <label class="request-search">
+                    <span class="visually-hidden">Search requests</span>
+                    <input
+                      type="search"
+                      id="request-search"
+                      placeholder="Search patient name or appointment ID"
+                    >
+                  </label>
+                  <label>
+                    <span class="visually-hidden">Appointment date</span>
+                    <select disabled><option>Appointment date: All</option></select>
+                  </label>
+                  <label>
+                    <span class="visually-hidden">Sort requests</span>
+                    <select disabled><option>Oldest request first</option></select>
+                  </label>
+                </div>
+                <p class="connection-notice">Search and status filters apply to the requests currently loaded.</p>
+              </section>
+
+              <div class="request-review-layout">
+                <section class="surface-card pending-requests-card" aria-labelledby="pending-requests-title">
+                  <div class="request-card-heading">
+                    <h3 id="pending-requests-title">Pending requests</h3>
+                    <p>Select a request to review its details.</p>
+                  </div>
+                  <div id="request-list" aria-live="polite">
+                    <p class="request-list-empty">Loading appointment requests...</p>
+                  </div>
+                  
+                  <p class="request-list-footnote" id="request-list-footnote">
+                    Loading requests...
+                  </p>
+                </section>
+
+                <section class="surface-card review-request-card" aria-labelledby="review-request-title">
+                  <div class="review-card-heading">
+                    <h3 id="review-request-title">Review request</h3>
+                    <span class="request-status-badge" id="selected-status">No request selected</span>
+                  </div>
+                  <div class="review-request-empty" id="review-empty" role="status">
+                    <span class="request-empty-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg>
+                    </span>
+                    <strong>Select a request to review</strong>
+                    <p>Patient and appointment details will appear here when a real request is available.</p>
+                  </div>
+
+                  <div class="request-detail-summary" id="request-details" aria-label="Selected appointment details" hidden>
+                    <dl>
+                      <div>
+                        <dt>Patient</dt>
+                        <dd id="selected-patient">Not available</dd>
+                      </div>
+                      <div>
+                        <dt>Patient ID</dt>
+                        <dd id="selected-patient-id">Not available</dd>
+                      </div>
+                      <div>
+                        <dt>Purpose</dt>
+                        <dd id="selected-purpose">Not available</dd>
+                      </div>
+                      <div>
+                        <dt>Preferred schedule</dt>
+                        <dd id="selected-schedule">Not available</dd>
+                      </div>
+                    </dl>
+                    <p class="availability-note">Review the preferred schedule before making a decision.</p>
+                  </div>
+
+                  <label class="decision-note-label">
+                    Decision note <span>(required for rejection)</span>
+                    <textarea id="decision-note" rows="2" maxlength="500" placeholder="Enter a decision note (required for rejection)."  disabled></textarea>
+                  </label>
+
+                  <div class="request-decision-actions">
+                    <button class="reject-request-button" id="reject-request" type="button" disabled>
+                      Reject request
+                    </button>
+                    
+                    <button class="primary-button approve-request-button" id="approve-request" type="button" disabled>
+                      Approve appointment
+                    </button>
+                  </div>
+                  <p class="decision-footnote">Decision actions are unavailable until a real request is selected.</p>
+                </section>
+              </div>
+            </section>
+          </main>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

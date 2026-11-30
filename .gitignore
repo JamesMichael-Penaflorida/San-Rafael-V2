@@ -1,0 +1,9 @@
+# Private environment variables
+.env
+.env.*
+
+# Node.js dependencies
+node_modules/
+
+# Debug logs
+npm-debug.log*

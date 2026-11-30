@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <script src="health-worker-auth.js" defer></script>
+    <script src="health-worker-header.js" defer></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1d1d1d">
+    <title>Patient records | San Rafael Health Center</title>
+    <link rel="stylesheet" href="portal.css">
+    <link rel="stylesheet" href="health-worker-patient-records.css">
+    <link rel="stylesheet" href="theme.css">
+  </head>
+  <body class="health-worker-theme">
+    <div class="page">
+      <h1 class="visually-hidden">Patient records</h1>
+      <div class="app-window">
+        <header class="app-header">
+          <div class="brand" aria-label="San Rafael Health Center">
+            <span class="brand-mark" aria-hidden="true">+</span>
+            <span class="brand-copy"><strong>San Rafael</strong><small>COMMUNITY HEALTH</small></span>
+          </div>
+          <div class="service-name">
+            <strong>Health Appointment &amp; Patient Record</strong>
+            <span>Brgy. San Rafael Health Center</span>
+          </div>
+          <div class="account-tools">
+            <button class="icon-button" type="button" aria-label="Notifications are unavailable until sign in" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+            </button>
+            <div class="account-label">
+              <strong>Staff account</strong>
+              <span>Not connected</span>
+            </div>
+          </div>
+        </header>
+
+        <div class="app-layout">
+          <aside class="sidebar">
+            <p class="sidebar-label">HEALTH WORKER</p>
+            <nav class="navigation" aria-label="Health worker portal">
+              <a class="nav-item" href="health-worker-dashboard.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>
+                Dashboard
+              </a>
+              <a class="nav-item is-active" href="health-worker-patient-records.html" aria-current="page">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0m3-10a3 3 0 1 0 0-6m1 9a5 5 0 0 1 2 4"/></svg>
+                Patient records
+              </a>
+              <a class="nav-item" href="health-worker-create-patient-account.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0M18 8v6m-3-3h6"/></svg>
+                Create Patient Account
+              </a>
+              <a class="nav-item" href="health-worker-appointment-requests.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16"/></svg>
+                Appointments
+              </a>
+              <a class="nav-item" href="health-worker-appointment-schedule.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-8 3v6m-3-3h6"/></svg>
+                Schedule
+              </a>
+              <a class="nav-item" href="health-worker-reports-statistics.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V4h14v16M8 16v-3m4 3V8m4 8v-5"/></svg>
+                Reports
+              </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+              <div class="help-card">
+                <strong>Handle records with care</strong>
+                <p>Access patient information only for authorized health center work.</p>
+              </div>
+              <a class="back-link" href="health-worker-login.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3m11-9h6a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-6"/></svg>
+                Logout
+              </a>
+              <span class="sidebar-footnote">Health worker portal · Patient records</span>
+            </div>
+          </aside>
+
+          <main class="content">
+            <section aria-labelledby="records-title">
+              <div class="view-heading">
+                <div>
+                  <h2 id="records-title">Patient records</h2>
+                  <p>Find, register, and manage your community's patient information.</p>
+                </div>
+              </div>
+
+              <form class="record-toolbar" role="search" aria-label="Search patient records">
+                <input type="search" aria-label="Search by patient name or patient ID" placeholder="Search by patient name or patient ID" disabled>
+                <select aria-label="Filter patient records" disabled>
+                  <option>All records</option>
+                </select>
+                <select aria-label="Sort patient records" disabled>
+                  <option>Sort: Name, A-Z</option>
+                </select>
+                <button class="primary-button register-button" type="button" disabled>
+                  <span aria-hidden="true">+</span> Register patient
+                </button>
+              </form>
+
+              <section class="surface-card directory-card" aria-labelledby="directory-title">
+                <div class="directory-heading">
+                  <div>
+                    <h3 id="directory-title">Patient directory</h3>
+                    <p>Patient records are unavailable until staff access is connected.</p>
+                  </div>
+                  <span class="directory-status">DATA NOT CONNECTED</span>
+                </div>
+
+                <div class="record-table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th scope="col">Patient ID</th>
+                        <th scope="col">Name</th>
+                        <th scope="col">Contact number</th>
+                        <th scope="col">Last visit</th>
+                        <th scope="col">Record status</th>
+                        <th scope="col">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td colspan="6">
+                          <div class="directory-empty" role="status">
+                            <strong>No patient records to display</strong>
+                            <p>Records will appear here when authorized patient data is connected.</p>
+                          </div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="directory-footer">
+                  <span>Patient directory unavailable</span>
+                  <div>
+                    <button class="pagination-button" type="button" disabled>Previous</button>
+                    <button class="pagination-button" type="button" disabled>Next</button>
+                  </div>
+                </div>
+              </section>
+
+              <aside class="records-privacy-note">
+                <p>Confidential patient information. Access and update records only for authorized health center purposes.</p>
+              </aside>
+            </section>
+          </main>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

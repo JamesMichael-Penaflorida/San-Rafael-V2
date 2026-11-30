@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1d1d1d">
+    <title>Patient sign in | San Rafael Patient Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="theme.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="page">
+      <h1 class="visually-hidden">Sign in</h1>
+
+      <section class="login-card" aria-label="Patient portal sign in">
+        <aside class="brand-panel">
+          <a class="brand" href="index.html" aria-label="San Rafael Community Health home">
+            <span class="brand-mark" aria-hidden="true">+</span>
+            <span class="brand-copy">
+              <strong>San Rafael</strong>
+              <span>COMMUNITY HEALTH</span>
+            </span>
+          </a>
+
+          <div class="brand-intro">
+            <p class="eyebrow">CARE THAT FEELS CLOSER</p>
+            <h2>Your health.<br>One place.</h2>
+            <p class="brand-description">Brgy. San Rafael Health Appointment<br class="desktop-break"> and Patient Record Management System</p>
+          </div>
+
+          <ul class="benefits" aria-label="Patient portal benefits">
+            <li>
+              <span class="benefit-number">01</span>
+              <span><strong>Request an appointment</strong><small>Choose a preferred date and available time.</small></span>
+            </li>
+            <li>
+              <span class="benefit-number">02</span>
+              <span><strong>Stay in the loop</strong><small>Receive updates from your health-care team.</small></span>
+            </li>
+            <li>
+              <span class="benefit-number">03</span>
+              <span><strong>Manage your information</strong><small>Keep your patient profile up to date.</small></span>
+            </li>
+          </ul>
+
+          <div class="portal-note">
+            <strong>PATIENT PORTAL</strong>
+            <span>A healthier community, together.</span>
+          </div>
+        </aside>
+
+        <div class="form-panel">
+          <div class="form-content">
+            <p class="eyebrow form-eyebrow">PATIENT ACCESS</p>
+            <h2>Welcome!</h2>
+            <p class="form-description">Sign in to access your patient portal</p>
+
+            <form id="sign-in-form">
+              <label for="username">Username</label>
+              <input id="username" name="username" type="text" autocomplete="username" placeholder="Enter your username" required>
+
+              <div class="password-label">
+                <label for="password">Password</label>
+              </div>
+              <div class="password-field">
+                <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+                <button class="show-password" type="button" aria-controls="password" aria-pressed="false">Show</button>
+              </div>
+
+              <label class="remember-option">
+                <input type="checkbox" name="remember">
+                <span>Remember my username</span>
+              </label>
+
+              <button class="submit-button" type="submit">Sign in</button>
+              <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+            </form>
+
+            <p class="account-help">Need an account? Contact the administrator.</p>
+
+            <aside class="privacy-card">
+              <strong>Your information stays private</strong>
+              <p>Only authorized health workers can access your patient details.<br class="desktop-break"> Always sign out when using a shared device.</p>
+            </aside>
+
+            <p class="credentials-note">Credentials are issued by the administrator. Contact the health center for sign-in assistance.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

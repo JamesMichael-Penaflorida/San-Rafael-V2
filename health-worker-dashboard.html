@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script src="health-worker-auth.js" defer></script>
+    <script src="health-worker-header.js" defer></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1d1d1d">
+    <title>Health worker dashboard | San Rafael Health Center</title>
+    <link rel="stylesheet" href="portal.css">
+    <link rel="stylesheet" href="health-worker-dashboard.css">
+    <link rel="stylesheet" href="theme.css">
+  </head>
+  <body class="health-worker-theme">
+    <div class="page">
+      <h1 class="visually-hidden">Health worker dashboard</h1>
+      <div class="app-window">
+        <header class="app-header">
+          <div class="brand" aria-label="San Rafael Health Center">
+            <span class="brand-mark" aria-hidden="true">+</span>
+            <span class="brand-copy"><strong>San Rafael</strong><small>COMMUNITY HEALTH</small></span>
+          </div>
+          <div class="service-name">
+            <strong>Health Appointment &amp; Patient Record</strong>
+            <span>Brgy. San Rafael Health Center</span>
+          </div>
+          <div class="account-tools">
+            <button class="icon-button" type="button" aria-label="Notifications are unavailable until sign in" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+            </button>
+            <div class="account-label">
+              <strong>Staff account</strong>
+              <span>Not connected</span>
+            </div>
+          </div>
+        </header>
+
+        <div class="app-layout">
+          <aside class="sidebar">
+            <p class="sidebar-label">HEALTH WORKER</p>
+            <nav class="navigation" aria-label="Health worker portal">
+              <a class="nav-item is-active" href="health-worker-dashboard.html" aria-current="page">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>
+                Dashboard
+              </a>
+              <a class="nav-item" href="health-worker-patient-records.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0m3-10a3 3 0 1 0 0-6m1 9a5 5 0 0 1 2 4"/></svg>
+                Patient records
+              </a>
+              <a class="nav-item" href="health-worker-create-patient-account.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0M18 8v6m-3-3h6"/></svg>
+                Create Patient Account
+              </a>
+              <a class="nav-item" href="health-worker-appointment-requests.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16"/></svg>
+                Appointments
+              </a>
+              <a class="nav-item" href="health-worker-appointment-schedule.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-8 3v6m-3-3h6"/></svg>
+                Schedule
+              </a>
+              <a class="nav-item" href="health-worker-reports-statistics.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V4h14v16M8 16v-3m4 3V8m4 8v-5"/></svg>
+                Reports
+              </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+              <div class="help-card">
+                <strong>Handle records with care</strong>
+                <p>Access patient information only for authorized health center work.</p>
+              </div>
+                <button class="back-link" id="logout-button" type="button">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                     <path d="M10 17l5-5-5-5m5 5H3m11-9h6a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-6"/>
+                    </svg>
+                   Logout
+                </button>
+              <span class="sidebar-footnote">Health worker portal</span>
+            </div>
+          </aside>
+
+          <main class="content">
+            <section aria-labelledby="staff-dashboard-title">
+              <div class="view-heading">
+                <div>
+                  <h2 id="staff-dashboard-title">Health worker dashboard</h2>
+                  <p>A clear view of your health center's patients, requests, and daily activity.</p>
+                </div>
+              </div>
+
+              <section class="welcome-card staff-welcome" aria-label="Staff dashboard status">
+                <div>
+                  <p class="welcome-eyebrow">STAFF DASHBOARD</p>
+                  <h3>Welcome to your staff dashboard.</h3>
+                  <p>Connect an authorized staff account to view health center activity.</p>
+                </div>
+                <a class="primary-button staff-request-link" href="health-worker-appointment-requests.html">Review pending requests</a>
+              </section>
+
+              <div class="staff-stat-grid" aria-label="Health center summary">
+                <section class="surface-card staff-stat-card">
+                  <h3>Registered patients</h3>
+                  <strong>&mdash;</strong>
+                  <p>Unavailable until staff sign-in is connected.</p>
+                </section>
+                <section class="surface-card staff-stat-card">
+                  <h3>Appointments this month</h3>
+                  <strong>&mdash;</strong>
+                  <p>Unavailable until appointment data is connected.</p>
+                </section>
+                <section class="surface-card staff-stat-card">
+                  <h3>Pending requests</h3>
+                  <strong>&mdash;</strong>
+                  <p>Unavailable until appointment data is connected.</p>
+                </section>
+                <section class="surface-card staff-stat-card">
+                  <h3>Completed this month</h3>
+                  <strong>&mdash;</strong>
+                  <p>Unavailable until appointment data is connected.</p>
+                </section>
+              </div>
+
+              <div class="staff-dashboard-grid activity-grid">
+                <section class="surface-card activity-card" aria-labelledby="activity-title">
+                  <div class="staff-card-heading">
+                    <div>
+                      <h3 id="activity-title">Appointment activity</h3>
+                      <p>Recent appointment activity</p>
+                    </div>
+                    <span class="activity-period">ACTIVITY SUMMARY</span>
+                  </div>
+                  <div class="staff-empty-state">
+                    <span class="empty-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16"/></svg>
+                    </span>
+                    <strong>No activity to display</strong>
+                    <p>Appointment activity will appear here when authorized records are connected.</p>
+                  </div>
+                </section>
+
+                <section class="surface-card glance-card" aria-labelledby="glance-title">
+                  <h3 id="glance-title">Today at a glance</h3>
+                  <p class="glance-note">Today's appointment totals are unavailable.</p>
+                  <dl class="glance-list">
+                    <div><dt>Completed</dt><dd>&mdash;</dd></div>
+                    <div><dt>Approved</dt><dd>&mdash;</dd></div>
+                    <div><dt>Cancelled</dt><dd>&mdash;</dd></div>
+                  </dl>
+                </section>
+              </div>
+
+              <div class="staff-dashboard-grid review-grid">
+                <section class="surface-card review-card" aria-labelledby="review-title">
+                  <div class="staff-card-heading">
+                    <div>
+                      <h3 id="review-title">Needs your review</h3>
+                      <p>Pending appointment requests</p>
+                    </div>
+                    <a class="text-button staff-text-button" href="health-worker-appointment-requests.html">View all requests</a>
+                  </div>
+                  <div class="staff-queue-empty">
+                    <p>Review items will appear here when real appointment data is connected.</p>
+                  </div>
+                </section>
+
+                <section class="surface-card visits-card" aria-labelledby="visits-title">
+                  <div class="staff-card-heading">
+                    <div>
+                      <h3 id="visits-title">Remaining visits today</h3>
+                      <p>Today's schedule</p>
+                    </div>
+                  </div>
+                  <div class="staff-queue-empty">
+                    <p>Scheduled visits are unavailable until staff and appointment data are connected.</p>
+                  </div>
+                </section>
+              </div>
+            </section>
+          </main>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

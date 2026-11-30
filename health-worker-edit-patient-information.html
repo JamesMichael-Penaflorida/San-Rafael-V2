@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <script src="health-worker-auth.js" defer></script>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1d1d1d">
+    <title>Edit patient information | San Rafael Health Center</title>
+    <link rel="stylesheet" href="portal.css">
+    <link rel="stylesheet" href="health-worker-edit-patient-information.css">
+    <link rel="stylesheet" href="theme.css">
+  </head>
+  <body class="health-worker-theme">
+    <div class="page">
+      <h1 class="visually-hidden">Edit patient information</h1>
+      <div class="app-window">
+        <header class="app-header">
+          <a class="brand" href="health-worker-login.html" aria-label="Health worker sign in">
+            <span class="brand-mark" aria-hidden="true">+</span>
+            <span class="brand-copy"><strong>San Rafael</strong><small>COMMUNITY HEALTH</small></span>
+          </a>
+          <div class="service-name">
+            <strong>Health Appointment &amp; Patient Record</strong>
+            <span>Brgy. San Rafael Health Center</span>
+          </div>
+          <div class="account-tools">
+            <button class="icon-button" type="button" aria-label="Notifications are unavailable until sign in" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+            </button>
+            <div class="account-label">
+              <strong>Staff account</strong>
+              <span>Not connected</span>
+            </div>
+          </div>
+        </header>
+
+        <div class="app-layout">
+          <aside class="sidebar">
+            <p class="sidebar-label">HEALTH WORKER</p>
+            <nav class="navigation" aria-label="Health worker portal">
+              <a class="nav-item" href="health-worker-dashboard.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>
+                Dashboard
+              </a>
+              <a class="nav-item is-active" href="health-worker-patient-records.html" aria-current="page">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0m3-10a3 3 0 1 0 0-6m1 9a5 5 0 0 1 2 4"/></svg>
+                Patient records
+              </a>
+              <a class="nav-item" href="health-worker-create-patient-account.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0M18 8v6m-3-3h6"/></svg>
+                Create Patient Account
+              </a>
+              <a class="nav-item" href="health-worker-appointment-requests.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16"/></svg>
+                Appointments
+              </a>
+              <a class="nav-item" href="health-worker-appointment-schedule.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-8 3v6m-3-3h6"/></svg>
+                Schedule
+              </a>
+              <a class="nav-item" href="health-worker-reports-statistics.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V4h14v16M8 16v-3m4 3V8m4 8v-5"/></svg>
+                Reports
+              </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+              <div class="help-card">
+                <strong>Handle records with care</strong>
+                <p>Access patient information only for authorized health center work.</p>
+              </div>
+              <a class="back-link" href="health-worker-login.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3m11-9h6a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-6"/></svg>
+                Logout
+              </a>
+              <span class="sidebar-footnote">Health worker portal · Patient records</span>
+            </div>
+          </aside>
+
+          <main class="content">
+            <section aria-labelledby="edit-patient-title">
+              <div class="view-heading">
+                <div>
+                  <h2 id="edit-patient-title">Edit patient information</h2>
+                  <p>Review and update a patient's registered information.</p>
+                </div>
+              </div>
+
+              <div class="edit-patient-layout">
+                <div class="edit-patient-sidebar">
+                  <section class="editing-patient-card" aria-labelledby="editing-patient-title">
+                    <p class="editing-eyebrow">EDITING PATIENT</p>
+                    <h3 id="editing-patient-title">No patient selected</h3>
+                    <p class="editing-patient-id">Patient ID unavailable</p>
+                    <p class="editing-note">Patient ID cannot be changed.</p>
+                  </section>
+
+                  <aside class="edit-guidance-card">
+                    <strong>Keep information reliable</strong>
+                    <p>Verify changes with the patient before saving.</p>
+                    <p>Updates will appear in the patient's record activity once a record is connected.</p>
+                  </aside>
+                </div>
+
+                <div class="edit-patient-main">
+                  <section class="surface-card edit-form-card" aria-labelledby="personal-information-title">
+                    <div class="edit-card-heading">
+                      <h3 id="personal-information-title">Personal information</h3>
+                      <p>Fields marked * are required. Select a patient record to view or edit its information.</p>
+                    </div>
+
+                    <form class="patient-information-form">
+                      <label>First name *<input type="text" autocomplete="given-name" disabled></label>
+                      <label>Last name *<input type="text" autocomplete="family-name" disabled></label>
+                      <label>Date of birth *<input type="text" autocomplete="bday" disabled></label>
+                      <label>Mobile number *<input type="tel" autocomplete="tel" disabled></label>
+                      <label class="address-field">Residential address *<input type="text" autocomplete="street-address" disabled></label>
+                      <label class="reason-field">Reason for update *<textarea rows="2" disabled></textarea></label>
+                    </form>
+
+                    <div class="edit-form-actions">
+                      <a class="edit-cancel-link" href="health-worker-patient-record-view.html">Cancel</a>
+                      <button class="primary-button save-patient-button" type="button" disabled>Save patient information</button>
+                    </div>
+                  </section>
+
+                  <section class="surface-card archive-card" aria-labelledby="archive-title">
+                    <div>
+                      <h3 id="archive-title">Archive this patient record</h3>
+                      <p>Archive inactive or duplicate records only after verification. The patient's existing history will be retained.</p>
+                    </div>
+                    <button class="archive-button" type="button" disabled>Archive record</button>
+                  </section>
+                </div>
+              </div>
+            </section>
+          </main>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

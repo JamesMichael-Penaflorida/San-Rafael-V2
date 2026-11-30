@@ -1,0 +1,120 @@
+.notification-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 46px;
+  margin-bottom: 16px;
+  padding: 6px 12px;
+}
+
+.notification-filters {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.notification-filter {
+  min-height: 28px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #74827e;
+  cursor: not-allowed;
+  font-size: 8px;
+}
+
+.notification-filter.is-active {
+  background: var(--theme-accent);
+  color: var(--theme-secondary);
+  font-weight: 600;
+}
+
+.mark-all-read {
+  padding: 6px 8px;
+  border: 0;
+  background: transparent;
+  color: var(--theme-secondary);
+  cursor: not-allowed;
+  font-size: 8px;
+  font-weight: 600;
+}
+
+.mark-all-read:disabled {
+  opacity: 0.7;
+}
+
+.notification-list {
+  overflow: hidden;
+}
+
+.notification-list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 18px 12px;
+}
+
+.notification-list-heading h3 {
+  margin: 0;
+  color: var(--theme-primary);
+  font-size: 12px;
+}
+
+.notification-list-heading span {
+  color: #81908a;
+  font-size: 7px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.notification-empty {
+  display: grid;
+  min-height: 230px;
+  align-content: center;
+  justify-items: center;
+  padding: 28px;
+  border-top: 1px solid #edf1ef;
+  text-align: center;
+}
+
+.notification-empty .empty-icon {
+  margin-bottom: 12px;
+}
+
+.notification-empty h4 {
+  margin: 0;
+  color: #354e48;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.notification-empty p {
+  max-width: 360px;
+  margin: 7px 0 0;
+  color: #74827e;
+  font-size: 8px;
+  line-height: 1.5;
+}
+
+.notification-info {
+  margin-top: 16px;
+  padding: 15px 18px;
+  border-radius: 7px;
+  background: var(--theme-accent);
+}
+
+.notification-info h3 {
+  margin: 0;
+  color: var(--theme-primary);
+  font-size: 10px;
+}
+
+.notification-info p {
+  margin: 6px 0 0;
+  color: #71817c;
+  font-size: 8px;
+  line-height: 1.5;
+}

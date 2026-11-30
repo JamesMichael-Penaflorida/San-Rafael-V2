@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1d1d1d">
+    <title>Patient dashboard | San Rafael Health Center</title>
+    <link rel="stylesheet" href="portal.css">
+    <link rel="stylesheet" href="theme.css">
+    <script src="patient-portal.js" defer></script>
+    <script src="dashboard.js" defer></script>
+  </head>
+  <body>
+    <div class="page">
+      <h1 class="visually-hidden">Patient dashboard</h1>
+
+      <div class="app-window">
+        <header class="app-header">
+          <div class="brand" aria-label="San Rafael Health Center">
+            <span class="brand-mark" aria-hidden="true">+</span>
+            <span class="brand-copy">
+              <strong>San Rafael</strong>
+              <small>COMMUNITY HEALTH</small>
+            </span>
+          </div>
+          <div class="service-name">
+            <strong>Health Appointment &amp; Patient Record</strong>
+            <span>Brgy. San Rafael Health Center</span>
+          </div>
+          <div class="account-tools">
+            <a class="icon-button" href="notifications.html" aria-label="Open notifications">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+            </a>
+            <div class="account-label">
+              <strong>Patient account</strong>
+              <span id="patient-name">Loading patient...</span>
+            </div>
+          </div>
+        </header>
+
+        <div class="app-layout">
+          <aside class="sidebar">
+            <p class="sidebar-label">PATIENT PORTAL</p>
+            <nav class="navigation" aria-label="Patient portal">
+              <a class="nav-item is-active" data-view-link="overview" href="dashboard.html" aria-current="page">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>
+                Dashboard
+              </a>
+              <a class="nav-item" href="my-appointments.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16"/></svg>
+                My appointments
+              </a>
+              <a class="nav-item" href="cancel-appointment.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16"/><path d="M8.5 14l7 6m0-6-7 6"/></svg>
+                Cancel appointment
+              </a>
+              <a class="nav-item" href="book-appointment.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-8 3v6m-3-3h6"/></svg>
+                Book appointment
+              </a>
+              <a class="nav-item" href="my-profile.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+                My profile
+              </a>
+              <a class="nav-item" href="health-center.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V7l8-4 8 4v13H4Z"/><path d="M12 9v7m-3.5-3.5h7M9 20v-3h6v3"/></svg>
+                Health center
+              </a>
+              <a class="nav-item" href="notifications.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+                Notifications
+              </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+              <div class="help-card">
+                <strong>Need a little help?</strong>
+                <p>Contact the health center for help with your account or appointments.</p>
+              </div>
+              <a class="back-link" href="login.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3m11-9h6a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-6"/></svg>
+                Logout
+              </a>
+              <span class="sidebar-footnote">Patient portal · Overview</span>
+            </div>
+          </aside>
+
+          <main class="content">
+            <section class="view" data-panel="overview" aria-labelledby="overview-title">
+              <div class="view-heading">
+                <div>
+                  <h2 id="overview-title" tabindex="-1">My health overview</h2>
+                  <p>Your appointments and health information, all in one place.</p>
+                </div>
+                <span class="connection-label" id="connection-status">CONNECTING...</span>
+              </div>
+
+              <section class="welcome-card" aria-label="Patient portal status">
+                <div>
+                  <p class="welcome-eyebrow">PATIENT PORTAL</p>
+                  <h3 id="welcome-message">Welcome to your health portal.</h3>
+                  <p>Your personal appointments and records will appear here after your account is connected.</p>
+                </div>
+                <button class="primary-button" type="button" disabled>
+                  + &nbsp; Book an appointment
+                </button>
+              </section>
+
+              <div class="overview-grid">
+                <section class="surface-card next-appointment" aria-labelledby="next-appointment-title">
+                  <div class="card-heading">
+                    <h3 id="next-appointment-title">Your next appointment</h3>
+                  </div>
+                  <div class="empty-state">
+                    <span class="empty-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16"/></svg>
+                    </span>
+                    <div>
+                      <strong>No appointment information yet</strong>
+                      <p>When an appointment is connected to your account, its details will show here.</p>
+                    </div>
+                  </div>
+                </section>
+
+                <aside class="tip-card">
+                  <h3>Your health center</h3>
+                  <p>For help with your patient account or services, please contact the San Rafael Health Center.</p>
+                  <a class="text-button" href="health-center.html">Health center information <span aria-hidden="true">→</span></a>
+                </aside>
+              </div>
+
+              <section class="surface-card requests-card" aria-labelledby="requests-title">
+                <div class="card-heading">
+                  <h3 id="requests-title">Recent requests</h3>
+                  <a class="text-button" href="my-appointments.html">View appointments <span aria-hidden="true">→</span></a>
+                </div>
+                <div class="empty-request">
+                  <p>No appointment requests to display.</p>
+                </div>
+              </section>
+            </section>
+
+          </main>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

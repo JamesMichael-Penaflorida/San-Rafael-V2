@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script src="health-worker-auth.js" defer></script>
+    <script src="health-worker-header.js" defer></script>
+    <script src="health-worker-appointment-schedule.js" defer></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1d1d1d">
+    <title>Appointment schedule | San Rafael Health Center</title>
+    <link rel="stylesheet" href="portal.css">
+    <link rel="stylesheet" href="health-worker-appointment-schedule.css">
+    <link rel="stylesheet" href="theme.css">
+  </head>
+  <body class="health-worker-theme">
+    <div class="page">
+      <h1 class="visually-hidden">Appointment schedule</h1>
+      <div class="app-window">
+        <header class="app-header">
+          <div class="brand" aria-label="San Rafael Health Center">
+            <span class="brand-mark" aria-hidden="true">+</span>
+            <span class="brand-copy"><strong>San Rafael</strong><small>COMMUNITY HEALTH</small></span>
+          </div>
+          <div class="service-name">
+            <strong>Health Appointment &amp; Patient Record</strong>
+            <span>Brgy. San Rafael Health Center</span>
+          </div>
+          <div class="account-tools">
+            <button class="icon-button" type="button" aria-label="Notifications are unavailable until sign in" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+            </button>
+            <div class="account-label">
+              <strong>Staff account</strong>
+              <span>Not connected</span>
+            </div>
+          </div>
+        </header>
+
+        <div class="app-layout">
+          <aside class="sidebar">
+            <p class="sidebar-label">HEALTH WORKER</p>
+            <nav class="navigation" aria-label="Health worker portal">
+              <a class="nav-item" href="health-worker-dashboard.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>
+                Dashboard
+              </a>
+              <a class="nav-item" href="health-worker-patient-records.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0m3-10a3 3 0 1 0 0-6m1 9a5 5 0 0 1 2 4"/></svg>
+                Patient records
+              </a>
+              <a class="nav-item" href="health-worker-create-patient-account.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0M18 8v6m-3-3h6"/></svg>
+                Create Patient Account
+              </a>
+              <a class="nav-item" href="health-worker-appointment-requests.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16"/></svg>
+                Appointments
+              </a>
+              <a class="nav-item is-active" href="health-worker-appointment-schedule.html" aria-current="page">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-8 3v6m-3-3h6"/></svg>
+                Schedule
+              </a>
+              <a class="nav-item" href="health-worker-reports-statistics.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V4h14v16M8 16v-3m4 3V8m4 8v-5"/></svg>
+                Reports
+              </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+              <div class="help-card">
+                <strong>Handle records with care</strong>
+                <p>Access patient information only for authorized health center work.</p>
+              </div>
+              <a class="back-link" href="health-worker-login.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3m11-9h6a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-6"/></svg>
+                Logout
+              </a>
+              <span class="sidebar-footnote">Health worker portal · Schedule</span>
+            </div>
+          </aside>
+
+          <main class="content">
+            <section aria-labelledby="appointment-schedule-title">
+              <div class="view-heading">
+                <div>
+                  <h2 id="appointment-schedule-title">Appointment schedule</h2>
+                  <p>Manage approved visits and keep appointment times conflict-free.</p>
+                </div>
+              </div>
+
+              <section class="surface-card schedule-toolbar" aria-label="Schedule date and view controls">
+                <div class="schedule-date-controls">
+                  <div class="schedule-arrow-group" aria-label="Change date">
+                    <button type="button" aria-label="Previous date" disabled>&lsaquo;</button>
+                    <button type="button" aria-label="Next date" disabled>&rsaquo;</button>
+                  </div>
+                  <strong class="schedule-date-label">Schedule date unavailable</strong>
+                  <div class="schedule-view-group" role="group" aria-label="Schedule view">
+                    <button type="button" disabled>Today</button>
+                    <button class="is-selected" type="button" aria-pressed="true" disabled>Day</button>
+                    <button type="button" disabled>Week</button>
+                  </div>
+                </div>
+               <div class="schedule-action-buttons">
+                <button class="create-schedule-button" id="create-schedule-button" type="button" disabled>
+                  + Create Schedule
+                </button>
+                
+                <button class="block-time-button" type="button" disabled>
+                  Block time
+                </button>
+                </div>
+              </section>
+              <p class="schedule-connection-note">Schedule navigation and availability will be enabled when staff and appointment data are connected.</p>
+
+              <dialog class="block-time-dialog" id="block-time-dialog">
+                <form class="block-time-form" id="block-time-form">
+                  <h3>Block unavailable time</h3>
+                  <p>Patients will not be able to book during this period.</p>
+              
+                  <label for="block-date">Date</label>
+                  <input type="date" id="block-date" required>
+              
+                  <label for="block-start-time">Start time</label>
+                  <input type="time" id="block-start-time" required>
+              
+                  <label for="block-end-time">End time</label>
+                  <input type="time" id="block-end-time" required>
+              
+                  <p id="block-time-message" role="alert"></p>
+              
+                  <div class="block-time-actions">
+                    <button type="button" id="cancel-block-time">Cancel</button>
+                    <button type="submit">Block time</button>
+                  </div>
+                </form>
+              </dialog>
+
+              <dialog class="create-schedule-dialog" id="create-schedule-dialog">
+                <form class="create-schedule-form" id="create-schedule-form">
+                  <h3>Create Available Schedule</h3>
+                  <p>Set an appointment period that patients can book.</p>
+              
+                  <label for="create-schedule-date">Date</label>
+                  <input type="date" id="create-schedule-date" required>
+              
+                  <label for="create-schedule-start">Start time</label>
+                  <input type="time" id="create-schedule-start" required>
+              
+                  <label for="create-schedule-end">End time</label>
+                  <input type="time" id="create-schedule-end" required>
+              
+                  <label for="create-schedule-capacity">Patient capacity</label>
+                  <input type="number" id="create-schedule-capacity" min="1" max="100" value="10" required>
+              
+                  <p id="create-schedule-message" role="alert"></p>
+              
+                  <div class="create-schedule-actions">
+                    <button type="button" id="cancel-create-schedule">Cancel</button>
+                    <button type="submit">Create Schedule</button>
+                  </div>
+                </form>
+              </dialog>
+
+              <div class="schedule-content-grid">
+                <section class="surface-card daily-schedule-card" aria-labelledby="daily-schedule-title">
+                  <div class="schedule-card-heading">
+                    <div>
+                      <h3 id="daily-schedule-title">Daily schedule</h3>
+                      <p>Approved appointment times and booking availability.</p>
+                    </div>
+                    <span class="schedule-day-status">Unavailable</span>
+                  </div>
+                  <div class="daily-schedule-empty" role="status">
+                    <span class="schedule-empty-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16M8 14h3m-3 3h6"/></svg>
+                    </span>
+                    <strong>No schedule to display</strong>
+                    <p>Appointment times and available booking slots will appear here when authorized schedule data is connected.</p>
+                  </div>
+                  <p class="schedule-card-footnote">Daily schedule unavailable</p>
+                </section>
+
+                <div class="schedule-side-column">
+                  <section class="surface-card selected-appointment-card" aria-labelledby="selected-appointment-title">
+                    <div class="selected-appointment-heading">
+                      <h3 id="selected-appointment-title">Selected appointment</h3>
+                      <span class="appointment-status-badge">No appointment selected</span>
+                    </div>
+                    <div class="selected-appointment-empty" role="status">
+                      <strong>Select an appointment to view details</strong>
+                      <p>Patient and visit information will appear when a real appointment is selected.</p>
+                    </div>
+                    <dl class="selected-appointment-details">
+                      <div><dt>Patient</dt><dd>Not available</dd></div>
+                      <div><dt>Appointment ID</dt><dd>Not available</dd></div>
+                      <div><dt>Purpose</dt><dd>Not available</dd></div>
+                      <div><dt>Date &amp; time</dt><dd>Not available</dd></div>
+                    </dl>
+                    <button class="reschedule-button" type="button" disabled>Reschedule visit</button>
+                    <button class="view-patient-button" type="button" disabled>View patient record <span aria-hidden="true">&rarr;</span></button>
+                  </section>
+
+                  <aside class="schedule-guidance-card" aria-labelledby="schedule-guidance-title">
+                    <h3 id="schedule-guidance-title">Keep schedules conflict-free</h3>
+                    <ol>
+                      <li>Review approved appointment times.</li>
+                      <li>Block unavailable times before offering slots.</li>
+                      <li>Check for overlapping visits.</li>
+                      <li>Notify patients about schedule changes.</li>
+                    </ol>
+                  </aside>
+                </div>
+              </div>
+            </section>
+          </main>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

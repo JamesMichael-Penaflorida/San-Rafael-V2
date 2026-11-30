@@ -1,0 +1,198 @@
+.cancellation-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.5fr);
+  gap: 18px;
+}
+
+.appointment-details,
+.cancellation-form-card {
+  min-width: 0;
+  padding: 18px;
+}
+
+.appointment-details h3,
+.cancellation-form-card h3 {
+  margin: 0;
+  color: var(--theme-primary);
+  font-size: 12px;
+}
+
+.no-appointment {
+  display: grid;
+  justify-items: start;
+  gap: 7px;
+  margin: 18px 0;
+}
+
+.no-appointment .empty-icon {
+  margin-bottom: 4px;
+}
+
+.no-appointment strong {
+  color: #354e48;
+  font-size: 10px;
+}
+
+.no-appointment p,
+.cancellation-description {
+  margin: 0;
+  color: #74827e;
+  font-size: 8px;
+  line-height: 1.5;
+}
+
+.no-appointment .text-button {
+  margin-top: 3px;
+}
+
+.appointment-metadata {
+  display: grid;
+  gap: 13px;
+  margin: 0;
+  padding-top: 15px;
+  border-top: 1px solid #edf1ef;
+}
+
+.appointment-metadata div {
+  display: grid;
+  gap: 5px;
+}
+
+.appointment-metadata dt {
+  color: #81908a;
+  font-size: 7px;
+  text-transform: uppercase;
+}
+
+.appointment-metadata dd {
+  margin: 0;
+  color: #51645e;
+  font-size: 8px;
+}
+
+.cancellation-description {
+  margin-top: 7px;
+}
+
+.cancellation-warning {
+  margin: 16px 0;
+  padding: 13px;
+  border-radius: 6px;
+  background: var(--theme-warning-soft);
+}
+
+.cancellation-warning strong {
+  color: var(--theme-warning-text);
+  font-size: 8px;
+}
+
+.cancellation-warning p {
+  margin: 5px 0 0;
+  color: var(--theme-warning-text);
+  font-size: 7px;
+  line-height: 1.5;
+}
+
+.cancellation-form-card form {
+  display: grid;
+}
+
+.cancellation-form-card label {
+  margin: 2px 0 6px;
+  color: #425952;
+  font-size: 8px;
+  font-weight: 600;
+}
+
+.cancellation-form-card label span {
+  color: #8a9692;
+  font-weight: 400;
+}
+
+.cancellation-form-card select,
+.cancellation-form-card textarea {
+  width: 100%;
+  min-height: 34px;
+  padding: 0 10px;
+  border: 1px solid #e3ebe8;
+  border-radius: 5px;
+  background: #f9fbfa;
+  color: #6f7e79;
+  font: inherit;
+  font-size: 8px;
+}
+
+.cancellation-form-card textarea {
+  min-height: 72px;
+  padding: 9px 10px;
+  resize: vertical;
+}
+
+.cancellation-form-card :disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.cancellation-hint {
+  margin: 7px 0 14px;
+  color: #899590;
+  font-size: 7px;
+}
+
+.cancellation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.secondary-link,
+.cancel-submit {
+  display: inline-flex;
+  min-width: 120px;
+  min-height: 34px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  border: 1px solid #e3ebe8;
+  border-radius: 5px;
+  background: #fff;
+  color: #52645f;
+  font: inherit;
+  font-size: 8px;
+  text-decoration: none;
+}
+
+.secondary-link:hover {
+  background: #f5f8f6;
+}
+
+.cancel-submit {
+  border-color: var(--theme-error);
+  background: var(--theme-error);
+  color: #fff;
+}
+
+.cancel-submit:disabled {
+  opacity: 0.7;
+}
+
+.cancellation-note {
+  margin-top: 18px;
+  padding: 15px 18px;
+  border-radius: 7px;
+  background: var(--theme-accent);
+}
+
+.cancellation-note strong {
+  color: var(--theme-primary);
+  font-size: 9px;
+}
+
+.cancellation-note p {
+  margin: 5px 0 0;
+  color: #71817c;
+  font-size: 8px;
+  line-height: 1.5;
+}

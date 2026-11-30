@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1d1d1d">
+    <title>My profile | San Rafael Health Center</title>
+    <link rel="stylesheet" href="portal.css">
+    <link rel="stylesheet" href="my-profile.css">
+    <link rel="stylesheet" href="theme.css">
+    <script src="patient-portal.js" defer></script>
+    <script src="my-profile.js" defer></script>
+  </head>
+  <body>
+    <div class="page">
+      <h1 class="visually-hidden">My profile</h1>
+      <div class="app-window">
+        <header class="app-header">
+          <div class="brand" aria-label="San Rafael Health Center">
+            <span class="brand-mark" aria-hidden="true">+</span>
+            <span class="brand-copy"><strong>San Rafael</strong><small>COMMUNITY HEALTH</small></span>
+          </div>
+          <div class="service-name">
+            <strong>Health Appointment &amp; Patient Record</strong>
+            <span>Brgy. San Rafael Health Center</span>
+          </div>
+          <div class="account-tools">
+            <a class="icon-button" href="notifications.html" aria-label="Open notifications">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+            </a>
+            <div class="account-label">
+              <strong data-patient-name>Loading patient...</strong>
+              <span data-connection-status>CONNECTING...</span>
+            </div>
+          </div>
+        </header>
+
+        <div class="app-layout">
+          <aside class="sidebar">
+            <p class="sidebar-label">PATIENT PORTAL</p>
+            <nav class="navigation" aria-label="Patient portal">
+              <a class="nav-item" href="dashboard.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>
+                Dashboard
+              </a>
+              <a class="nav-item" href="my-appointments.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16"/></svg>
+                My appointments
+              </a>
+              <a class="nav-item" href="cancel-appointment.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16"/><path d="M8.5 14l7 6m0-6-7 6"/></svg>
+                Cancel appointment
+              </a>
+              <a class="nav-item" href="book-appointment.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-8 3v6m-3-3h6"/></svg>
+                Book appointment
+              </a>
+              <a class="nav-item is-active" href="my-profile.html" aria-current="page">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+                My profile
+              </a>
+              <a class="nav-item" href="health-center.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V7l8-4 8 4v13H4Z"/><path d="M12 9v7m-3.5-3.5h7M9 20v-3h6v3"/></svg>
+                Health center
+              </a>
+              <a class="nav-item" href="notifications.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+                Notifications
+              </a>
+            </nav>
+            <div class="sidebar-bottom">
+              <div class="help-card">
+                <strong>Need a little help?</strong>
+                <p>Contact the health center for help with your account or appointments.</p>
+              </div>
+              <a class="back-link" href="login.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3m11-9h6a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-6"/></svg>
+                Logout
+              </a>
+              <span class="sidebar-footnote">Patient portal · My profile</span>
+            </div>
+          </aside>
+
+          <main class="content">
+            <section aria-labelledby="profile-title">
+              <div class="view-heading">
+                <div>
+                  <h2 id="profile-title">My profile</h2>
+                  <p>Keep your personal information accurate and up to date.</p>
+                </div>
+              </div>
+
+              <div class="profile-layout">
+                <aside class="profile-side">
+                  <section class="identity-card" aria-label="Patient identification">
+                    <p class="identity-label">PATIENT IDENTIFICATION</p>
+                    <span class="identity-avatar" aria-hidden="true">
+                      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+                    </span>
+                    <h3 id="profile-full-name">Loading patient...</h3>
+                    <p>Registered patient account</p>
+                     <div class="identity-number">
+                      <span>PATIENT ID</span>
+                     <strong id="profile-patient-id">Loading...</strong>
+                   </div>
+                  </section>
+                  <aside class="profile-privacy">
+                    <strong>Your details, kept private</strong>
+                    <p>Profile information will be shown only after a real patient account is connected.</p>
+                  </aside>
+                </aside>
+
+                <div class="profile-main">
+                  <section class="surface-card profile-card" aria-labelledby="personal-info-title">
+                    <div class="profile-card-heading">
+                      <h3 id="personal-info-title">Personal information</h3>
+                      <p>Update the details associated with your patient account.</p>
+                    </div>
+                    
+                      <form class="profile-fields" id="profile-edit-form">
+                          <label>First name
+                              <input id="profile-first-name" type="text" autocomplete="given-name" readonly required>
+                          </label>
+
+                          <label>Last name
+                              <input id="profile-last-name" type="text" autocomplete="family-name" readonly required>
+                          </label>
+
+                          <label>Mobile number
+                              <input id="profile-mobile" type="tel" autocomplete="tel" readonly required>
+                          </label>
+
+                          <label>Date of birth
+                              <input id="profile-birthdate" type="date" autocomplete="bday" readonly required>
+                          </label>
+
+                          <label class="address-field">Residential address
+                              <input id="profile-address" type="text" autocomplete="street-address" readonly required>
+                          </label>
+
+                          <div class="profile-actions">
+                              <button type="button" id="edit-profile-btn">Edit Profile</button>
+                              <button type="button" id="save-profile-btn" hidden>Save Changes</button>
+                              <button type="button" id="cancel-profile-btn" hidden>Cancel</button>
+                          </div>
+                      </form>
+
+                    <div class="profile-card-footer">
+                      <span>Profile updates are unavailable until your account is connected.</span>
+                    </div>
+                  </section>
+
+                  <section class="surface-card profile-card security-card" aria-labelledby="security-title">
+                      <div class="profile-card-heading">
+                          <h3 id="security-title">Account security</h3>
+                          <p>Change your password to keep your account secure.</p>
+                      </div>
+
+                      <form class="security-fields" id="change-password-form">
+                          <label>
+                              Current password
+                              <input
+                                  id="current-password"
+                                  type="password"
+                                  autocomplete="current-password"
+                                  required
+                              >
+                          </label>
+
+                          <label>
+                              New password
+                              <input
+                                  id="new-password"
+                                  type="password"
+                                  autocomplete="new-password"
+                                  minlength="8"
+                                  required
+                              >
+                          </label>
+
+                          <label>
+                              Confirm new password
+                              <input
+                                  id="confirm-password"
+                                  type="password"
+                                  autocomplete="new-password"
+                                  minlength="8"
+                                  required
+                              >
+                          </label>
+
+                          <div class="profile-actions">
+                              <button class="primary-button" type="submit" id="update-password-btn">
+                                  Update Password
+                              </button>
+                          </div>
+                      </form>
+
+                      <div class="profile-card-footer">
+                          <span>Your password is securely hashed and never displayed.</span>
+                      </div>
+                  </section>
+                </div>
+              </div>
+            </section>
+          </main>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

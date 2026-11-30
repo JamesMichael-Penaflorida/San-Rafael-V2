@@ -1,0 +1,232 @@
+.staff-nav-placeholder:disabled {
+  opacity: 0.62;
+  cursor: not-allowed;
+}
+
+.patient-record-layout {
+  display: grid;
+  grid-template-columns: minmax(170px, 0.8fr) minmax(0, 2fr);
+  gap: 14px;
+}
+
+.patient-record-sidebar,
+.patient-record-main {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  min-width: 0;
+}
+
+.patient-identity-card {
+  min-height: 150px;
+  padding: 14px;
+  border-radius: 8px;
+  background: var(--theme-primary);
+  color: #fff;
+}
+
+.identity-eyebrow {
+  margin: 0 0 12px;
+  color: var(--theme-primary-soft-text);
+  font-size: 6px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.patient-avatar {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  margin-bottom: 9px;
+  place-items: center;
+  border: 1px solid var(--theme-primary-border);
+  border-radius: 50%;
+  color: var(--theme-primary-soft-text);
+}
+
+.patient-avatar svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.patient-identity-card h3 {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.patient-id {
+  margin: 6px 0 8px;
+  color: var(--theme-primary-soft-text);
+  font-size: 7px;
+}
+
+.record-status {
+  display: inline-flex;
+  padding: 4px 7px;
+  border-radius: 4px;
+  background: var(--theme-primary-surface);
+  color: var(--theme-primary-soft-text);
+  font-size: 6px;
+  font-weight: 600;
+}
+
+.record-created {
+  margin: 12px 0 0;
+  color: var(--theme-primary-soft-text);
+  font-size: 6px;
+  line-height: 1.45;
+}
+
+.contact-card {
+  padding: 14px;
+}
+
+.contact-card h3,
+.record-section-heading h3 {
+  margin: 0;
+  color: var(--theme-primary);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.contact-card dl {
+  display: grid;
+  gap: 12px;
+  margin: 13px 0;
+}
+
+.contact-card dl div {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.contact-card dt {
+  color: #81908a;
+  font-size: 6px;
+  text-transform: uppercase;
+}
+
+.contact-card dd {
+  margin: 0;
+  color: #51645e;
+  font-size: 7px;
+  overflow-wrap: anywhere;
+}
+
+.edit-record-button {
+  width: 100%;
+  min-height: 30px;
+  padding: 0 8px;
+  font-size: 7px;
+}
+
+.edit-record-button:disabled {
+  background: var(--theme-disabled);
+  color: #64736f;
+  opacity: 1;
+}
+
+.record-privacy-card {
+  padding: 14px;
+  border-radius: 7px;
+  background: var(--theme-accent);
+}
+
+.record-privacy-card strong {
+  color: var(--theme-primary);
+  font-size: 8px;
+}
+
+.record-privacy-card p {
+  margin: 6px 0 0;
+  color: #71817c;
+  font-size: 7px;
+  line-height: 1.5;
+}
+
+.record-history-card,
+.record-activity-card {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.record-section-heading {
+  padding: 14px 16px 10px;
+}
+
+.record-section-heading p {
+  margin: 5px 0 0;
+  color: #81908a;
+  font-size: 7px;
+}
+
+.record-history-table-wrap {
+  overflow-x: auto;
+  border-top: 1px solid #edf1ef;
+}
+
+.record-history-table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.record-history-table-wrap th {
+  padding: 9px 12px;
+  background: #f5f8f6;
+  color: #71817c;
+  font-size: 6px;
+  font-weight: 600;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.record-history-table-wrap td {
+  padding: 0;
+}
+
+.record-history-empty {
+  display: grid;
+  min-height: 120px;
+  align-content: center;
+  justify-items: center;
+  padding: 18px;
+  text-align: center;
+}
+
+.record-history-empty strong,
+.record-activity-empty strong {
+  color: #536660;
+  font-size: 8px;
+  font-weight: 600;
+}
+
+.record-history-empty p,
+.record-activity-empty p {
+  max-width: 320px;
+  margin: 6px 0 0;
+  color: #74827e;
+  font-size: 7px;
+  line-height: 1.5;
+}
+
+.record-activity-empty {
+  display: grid;
+  min-height: 140px;
+  align-content: center;
+  justify-items: center;
+  padding: 18px;
+  border-top: 1px solid #edf1ef;
+  text-align: center;
+}
+
+.record-activity-empty .empty-icon {
+  margin-bottom: 9px;
+}

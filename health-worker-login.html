@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1d1d1d">
+    <title>Health worker sign in | San Rafael Health Center</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="health-worker-login.css">
+    <link rel="stylesheet" href="theme.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body class="health-worker-theme">
+    <main class="page">
+      <h1 class="visually-hidden">Health worker sign in</h1>
+
+      <section class="login-card" aria-label="Health worker sign in">
+        <aside class="brand-panel">
+          <a class="brand" href="index.html" aria-label="San Rafael Community Health home">
+            <span class="brand-mark" aria-hidden="true">+</span>
+            <span class="brand-copy">
+              <strong>San Rafael</strong>
+              <span>COMMUNITY HEALTH</span>
+            </span>
+          </a>
+
+          <div class="brand-intro">
+            <p class="eyebrow">CARE BEGINS WITH YOU</p>
+            <h2>Care for your<br>community.</h2>
+            <p class="brand-description">Brgy. San Rafael Health Appointment<br class="desktop-break"> and Patient Record Management System</p>
+          </div>
+
+          <ul class="benefits" aria-label="Health worker portal features">
+            <li>
+              <span class="benefit-number">01</span>
+              <span><strong>Manage patient records</strong><small>Keep patient information organized and current.</small></span>
+            </li>
+            <li>
+              <span class="benefit-number">02</span>
+              <span><strong>Coordinate appointments</strong><small>Review requests and manage your daily schedule.</small></span>
+            </li>
+            <li>
+              <span class="benefit-number">03</span>
+              <span><strong>Understand your activity</strong><small>Turn appointment data into useful reports.</small></span>
+            </li>
+          </ul>
+
+          <div class="portal-note">
+            <strong>HEALTH WORKER PORTAL</strong>
+            <span>A healthier community, together.</span>
+          </div>
+        </aside>
+
+        <div class="form-panel">
+          <div class="form-content">
+            <p class="eyebrow form-eyebrow">AUTHORIZED STAFF ACCESS</p>
+            <h2>Staff sign in</h2>
+            <p class="form-description">Sign in to securely manage your health center.</p>
+
+            <form id="sign-in-form" data-auth-role="health-worker">
+              <label for="username">Username</label>
+              <input id="username" name="username" type="text" autocomplete="username" placeholder="Enter your username" required>
+
+              <div class="password-label">
+                <label for="password">Password</label>
+              </div>
+              <div class="password-field">
+                <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+                <button class="show-password" type="button" aria-controls="password" aria-pressed="false">Show</button>
+              </div>
+
+              <label class="remember-option">
+                <input type="checkbox" name="remember">
+                <span>Remember my username</span>
+              </label>
+
+              <button class="submit-button" type="submit">Sign in as health worker</button>
+              <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+            </form>
+
+            <p class="portal-switch">Are you a patient? <a href="login.html">Go to patient portal <span aria-hidden="true">→</span></a></p>
+
+            <aside class="privacy-card">
+              <strong>Authorized health workers only</strong>
+              <p>Use your assigned staff account. Patient records must only be accessed for authorized health center services.</p>
+            </aside>
+
+            <p class="credentials-note">Need account access? Contact your system administrator.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

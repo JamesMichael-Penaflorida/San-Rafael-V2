@@ -1,0 +1,203 @@
+.staff-nav-placeholder:disabled {
+  opacity: 0.62;
+  cursor: not-allowed;
+}
+
+.edit-patient-layout {
+  display: grid;
+  grid-template-columns: minmax(170px, 0.8fr) minmax(0, 2fr);
+  gap: 14px;
+}
+
+.edit-patient-sidebar,
+.edit-patient-main {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  min-width: 0;
+}
+
+.editing-patient-card {
+  min-height: 132px;
+  padding: 14px;
+  border-radius: 8px;
+  background: var(--theme-primary);
+  color: #fff;
+}
+
+.editing-eyebrow {
+  margin: 0 0 14px;
+  color: var(--theme-primary-soft-text);
+  font-size: 6px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.editing-patient-card h3 {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.editing-patient-id {
+  margin: 7px 0 0;
+  color: var(--theme-primary-soft-text);
+  font-size: 7px;
+}
+
+.editing-note {
+  margin: 14px 0 0;
+  color: var(--theme-primary-soft-text);
+  font-size: 6px;
+}
+
+.edit-guidance-card {
+  padding: 14px;
+  border-radius: 7px;
+  background: var(--theme-accent);
+}
+
+.edit-guidance-card strong {
+  color: var(--theme-primary);
+  font-size: 8px;
+}
+
+.edit-guidance-card p {
+  margin: 7px 0 0;
+  color: #71817c;
+  font-size: 7px;
+  line-height: 1.5;
+}
+
+.edit-form-card {
+  padding: 14px;
+}
+
+.edit-card-heading h3,
+.archive-card h3 {
+  margin: 0;
+  color: var(--theme-primary);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.edit-card-heading p {
+  margin: 6px 0 0;
+  color: #81908a;
+  font-size: 7px;
+}
+
+.patient-information-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px 12px;
+  margin-top: 15px;
+}
+
+.patient-information-form label {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  color: #405850;
+  font-size: 7px;
+  font-weight: 600;
+}
+
+.patient-information-form input,
+.patient-information-form textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 32px;
+  padding: 0 9px;
+  border: 1px solid #e3ebe8;
+  border-radius: 5px;
+  background: #fff;
+  color: #6f7e79;
+  font: inherit;
+  font-size: 7px;
+}
+
+.patient-information-form textarea {
+  min-height: 40px;
+  padding: 8px 9px;
+  resize: none;
+}
+
+.patient-information-form :disabled {
+  background: #f9fbfa;
+  opacity: 0.75;
+  cursor: not-allowed;
+}
+
+.address-field,
+.reason-field {
+  grid-column: 1 / -1;
+}
+
+.edit-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.edit-cancel-link,
+.archive-button {
+  display: inline-flex;
+  min-width: 76px;
+  min-height: 30px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px;
+  border: 1px solid #e3ebe8;
+  border-radius: 5px;
+  background: #fff;
+  color: #52645f;
+  font: inherit;
+  font-size: 7px;
+  text-decoration: none;
+}
+
+.edit-cancel-link:hover {
+  background: #f5f8f6;
+}
+
+.save-patient-button {
+  min-height: 30px;
+  padding: 0 12px;
+  font-size: 7px;
+}
+
+.save-patient-button:disabled {
+  background: var(--theme-disabled);
+  color: #64736f;
+  opacity: 1;
+}
+
+.archive-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px;
+}
+
+.archive-card p {
+  max-width: 400px;
+  margin: 6px 0 0;
+  color: #74827e;
+  font-size: 7px;
+  line-height: 1.5;
+}
+
+.archive-button {
+  flex: 0 0 auto;
+  min-width: 92px;
+  cursor: not-allowed;
+}
+
+.archive-button:disabled {
+  background: #f9fbfa;
+  color: #81908a;
+  opacity: 0.8;
+}

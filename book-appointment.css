@@ -1,0 +1,298 @@
+.booking-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 18px;
+}
+
+.booking-card {
+  min-width: 0;
+  padding: 18px;
+}
+
+.booking-section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 13px;
+}
+
+.step-number {
+  color: var(--theme-secondary);
+  font-size: 8px;
+  font-weight: 700;
+}
+
+.booking-section-title h3 {
+  margin: 0;
+  color: var(--theme-primary);
+  font-size: 12px;
+}
+
+.availability-notice {
+  margin: 0 0 14px;
+  color: #74827e;
+  font-size: 8px;
+  line-height: 1.5;
+}
+
+.calendar-controls {
+  display: grid;
+  grid-template-columns: 28px 1fr 28px;
+  align-items: center;
+  margin-bottom: 9px;
+}
+
+.calendar-controls h4 {
+  margin: 0;
+  color: #304b45;
+  text-align: center;
+  font-size: 10px;
+}
+
+.calendar-arrow {
+  width: 26px;
+  height: 26px;
+  border: 1px solid #e5ece9;
+  border-radius: 5px;
+  background: #fff;
+  color: #72817d;
+  font-size: 15px;
+}
+
+.calendar-arrow:disabled {
+  cursor: not-allowed;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  text-align: center;
+}
+
+.calendar-weekdays {
+  margin-bottom: 4px;
+  color: #7a8984;
+  font-size: 8px;
+}
+
+.calendar-weekdays span {
+  padding: 6px 0;
+}
+
+.calendar-days {
+  row-gap: 3px;
+}
+
+.calendar-day,
+.calendar-blank {
+  display: grid;
+  min-width: 0;
+  min-height: 27px;
+  place-items: center;
+}
+
+.calendar-day {
+  width: 27px;
+  justify-self: center;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #74827e;
+  font: inherit;
+  font-size: 8px;
+}
+
+.calendar-day:disabled {
+  cursor: not-allowed;
+}
+
+.available-times {
+  margin-top: 15px;
+  padding-top: 13px;
+  border-top: 1px solid #edf1ef;
+}
+
+.available-times h4 {
+  margin: 0;
+  color: #405850;
+  font-size: 9px;
+}
+
+.available-times p {
+  margin: 8px 0 0;
+  color: #74827e;
+  font-size: 8px;
+}
+
+.visit-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.visit-card label {
+  margin: 10px 0 6px;
+  color: #425952;
+  font-size: 8px;
+  font-weight: 600;
+}
+
+.visit-card label span {
+  color: #8a9692;
+  font-weight: 400;
+}
+
+.visit-card select,
+.visit-card textarea {
+  width: 100%;
+  min-height: 34px;
+  padding: 0 11px;
+  border: 1px solid #e3ebe8;
+  border-radius: 5px;
+  background: #f9fbfa;
+  color: #6f7e79;
+  font: inherit;
+  font-size: 9px;
+}
+
+.visit-card :disabled {
+  opacity: 0.75;
+}
+
+.visit-card select {
+  min-height: 36px;
+}
+
+.visit-card textarea {
+  min-height: 76px;
+  padding: 10px;
+  resize: vertical;
+}
+
+.visit-card textarea::placeholder {
+  color: #8a9692;
+}
+
+.privacy-hint {
+  margin: 7px 0 12px;
+  color: #899590;
+  font-size: 7px;
+}
+
+.schedule-summary {
+  display: grid;
+  gap: 6px;
+  margin-top: auto;
+  padding: 12px;
+  border-radius: 6px;
+  background: var(--theme-accent);
+}
+
+.schedule-summary span {
+  color: #7d8b86;
+  font-size: 7px;
+  letter-spacing: 0.04em;
+}
+
+.schedule-summary strong {
+  color: #435b54;
+  font-size: 9px;
+}
+
+.schedule-summary p {
+  margin: 0;
+  color: #74827e;
+  font-size: 8px;
+}
+
+.account-reference {
+  margin: 12px 0 0;
+  color: #8a9692;
+  font-size: 7px;
+}
+
+.booking-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 74px;
+  margin-top: 18px;
+  padding: 16px 18px;
+  border-radius: 7px;
+  background: var(--theme-accent);
+}
+
+.booking-notice strong {
+  color: var(--theme-primary);
+  font-size: 9px;
+}
+
+.booking-notice p {
+  margin: 5px 0 0;
+  color: #71817c;
+  font-size: 8px;
+  line-height: 1.5;
+}
+
+.booking-notice .primary-button {
+  min-width: 180px;
+}
+
+/* Interactive calendar states */
+.calendar-day.is-available {
+  background: #e8f3ed;
+  color: #285b45;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.calendar-day.is-available:hover {
+  background: #d4e9dc;
+}
+
+.calendar-day.is-selected {
+  background: var(--theme-primary);
+  color: #fff;
+  font-weight: 700;
+}
+
+.calendar-day:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Available appointment times */
+.time-slot-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.time-slot-button {
+  padding: 8px 12px;
+  border: 1px solid #dce8e2;
+  border-radius: 5px;
+  background: #fff;
+  color: #405850;
+  font: inherit;
+  font-size: 9px;
+  cursor: pointer;
+}
+
+.time-slot-button.is-selected {
+  background: var(--theme-primary);
+  border-color: var(--theme-primary);
+  color: #fff;
+}
+
+.time-slot-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.booking-message {
+  margin-top: 8px;
+  color: #74827e;
+  font-size: 8px;
+}
