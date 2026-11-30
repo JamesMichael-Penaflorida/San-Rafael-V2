@@ -362,4 +362,303 @@ body {
   line-height: 1.5;
 }
 
+body.patient-login {
+  min-width: 320px;
+  background: var(--theme-background);
+  color: var(--theme-primary);
+}
+
+body.patient-login .page {
+  width: min(1200px, calc(100% - 48px));
+  padding: 32px 0;
+}
+
+body.patient-login .login-card {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  min-height: min(720px, calc(100vh - 64px));
+  border: 1px solid #e1eaf2;
+  border-radius: 16px;
+  box-shadow: 0 14px 40px rgba(18, 59, 102, 0.1);
+}
+
+body.patient-login .brand-panel {
+  padding: clamp(32px, 5vw, 64px);
+}
+
+body.patient-login .brand-mark {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  font-size: 30px;
+}
+
+body.patient-login .brand-copy strong {
+  font-size: 18px;
+}
+
+body.patient-login .brand-copy span {
+  font-size: 10px;
+}
+
+body.patient-login .brand-intro {
+  margin-bottom: 36px;
+}
+
+body.patient-login .eyebrow {
+  font-size: 11px;
+}
+
+body.patient-login .brand-intro h2 {
+  font-size: clamp(36px, 4vw, 50px);
+}
+
+body.patient-login .brand-description {
+  font-size: 14px;
+}
+
+body.patient-login .benefits {
+  gap: 18px;
+}
+
+body.patient-login .benefit-number {
+  flex-basis: 34px;
+  height: 34px;
+  font-size: 11px;
+}
+
+body.patient-login .benefits strong {
+  font-size: 14px;
+}
+
+body.patient-login .benefits small,
+body.patient-login .portal-note {
+  font-size: 12px;
+}
+
+body.patient-login .portal-note {
+  margin-top: 32px;
+}
+
+body.patient-login .portal-note strong {
+  font-size: 10px;
+}
+
+body.patient-login .form-panel {
+  padding: 56px clamp(32px, 6vw, 80px);
+}
+
+body.patient-login .form-content h2 {
+  font-size: 34px;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.025em;
+}
+
+body.patient-login .form-eyebrow {
+  font-size: 12px;
+}
+
+body.patient-login .form-description {
+  margin-bottom: 30px;
+  font-size: 15px;
+  line-height: var(--line-height-body);
+}
+
+body.patient-login #sign-in-form > label:not(.remember-option),
+body.patient-login .password-label label {
+  margin-bottom: 8px;
+  color: var(--theme-primary);
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+}
+
+body.patient-login .password-label {
+  margin-top: 20px;
+}
+
+body.patient-login #username,
+body.patient-login .password-field {
+  height: 50px;
+  border-color: #d7e2eb;
+  border-radius: var(--radius-control);
+}
+
+body.patient-login #username,
+body.patient-login .password-field input {
+  padding: 0 14px;
+  font-family: var(--patient-font-family);
+  font-size: 16px;
+}
+
+body.patient-login #username::placeholder,
+body.patient-login .password-field input::placeholder {
+  color: #788b9b;
+}
+
+body.patient-login #username:focus,
+body.patient-login .password-field:focus-within {
+  border-color: var(--theme-secondary);
+  outline: 3px solid rgba(36, 150, 212, 0.16);
+  outline-offset: 1px;
+}
+
+body.patient-login .show-password {
+  min-width: 52px;
+  min-height: 44px;
+  margin-right: 4px;
+  padding: 0 8px;
+  font-family: var(--patient-font-family);
+  font-size: 14px;
+  font-weight: var(--font-weight-semibold);
+}
+
+body.patient-login .remember-option {
+  gap: 10px;
+  margin: 18px 0 24px;
+  color: #526a7c;
+  font-size: 14px;
+}
+
+body.patient-login .remember-option input {
+  width: 18px;
+  height: 18px;
+}
+
+body.patient-login .submit-button {
+  min-height: 50px;
+  border-radius: var(--radius-control);
+  font-family: var(--patient-font-family);
+  font-size: 15px;
+  font-weight: var(--font-weight-semibold);
+}
+
+body.patient-login .submit-button:hover {
+  background: var(--theme-primary-deep);
+}
+
+body.patient-login .submit-button:disabled {
+  cursor: wait;
+  opacity: 0.78;
+}
+
+body.patient-login .form-message {
+  color: var(--theme-error);
+  font-size: 14px;
+}
+
+body.patient-login .form-message:not(:empty) {
+  padding: 11px 13px;
+  border: 1px solid #f0c5ca;
+  border-radius: var(--radius-control);
+  background: #fff4f5;
+}
+
+body.patient-login .account-help {
+  margin: 18px 0 22px;
+  color: #526a7c;
+  font-size: 13px;
+}
+
+body.patient-login .privacy-card {
+  padding: 16px 18px;
+  border: 1px solid #e1eaf2;
+  border-radius: var(--radius-control);
+}
+
+body.patient-login .privacy-card strong {
+  font-size: 14px;
+}
+
+body.patient-login .privacy-card p {
+  font-size: 13px;
+}
+
+body.patient-login .credentials-note {
+  margin-top: 22px;
+  color: #657b8c;
+  font-size: 12px;
+}
+
+@media (max-width: 760px) {
+  body.patient-login .page {
+    width: min(620px, calc(100% - 32px));
+    padding: 20px 0;
+  }
+
+  body.patient-login .login-card {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  body.patient-login .brand-panel {
+    padding: 30px 32px;
+  }
+
+  body.patient-login .brand-intro {
+    margin: 32px 0 24px;
+  }
+
+  body.patient-login .brand-intro h2 {
+    font-size: 38px;
+  }
+
+  body.patient-login .benefits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  body.patient-login .portal-note {
+    margin-top: 24px;
+  }
+
+  body.patient-login .form-panel {
+    padding: 42px 32px;
+  }
+}
+
+@media (max-width: 480px) {
+  body.patient-login .page {
+    width: 100%;
+    padding: 0;
+  }
+
+  body.patient-login .login-card {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  body.patient-login .brand-panel {
+    padding: 24px 20px;
+  }
+
+  body.patient-login .brand-intro {
+    margin: 28px 0 22px;
+  }
+
+  body.patient-login .brand-intro h2 {
+    font-size: 34px;
+  }
+
+  body.patient-login .benefits {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  body.patient-login .benefits small {
+    font-size: 13px;
+  }
+
+  body.patient-login .form-panel {
+    padding: 32px 20px 36px;
+  }
+
+  body.patient-login .form-content h2 {
+    font-size: 30px;
+  }
+
+  body.patient-login .desktop-break {
+    display: none;
+  }
+}
+
 

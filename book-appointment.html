@@ -11,7 +11,7 @@
     <script src="patient-portal.js" defer></script>
     <script src="book-appointment.js" defer></script>
   </head>
-  <body>
+  <body class="patient-portal">
     <div class="page">
       <h1 class="visually-hidden">Book an appointment</h1>
       <div class="app-window">
@@ -43,17 +43,17 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>
                 Dashboard
               </a>
+              <a class="nav-item is-active" href="book-appointment.html" aria-current="page">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-8 3v6m-3-3h6"/></svg>
+                Book appointment
+              </a>
               <a class="nav-item" href="my-appointments.html">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16"/></svg>
                 My appointments
               </a>
-              <a class="nav-item" href="cancel-appointment.html">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16"/><path d="M8.5 14l7 6m0-6-7 6"/></svg>
-                Cancel appointment
-              </a>
-              <a class="nav-item is-active" href="book-appointment.html" aria-current="page">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-8 3v6m-3-3h6"/></svg>
-                Book appointment
+              <a class="nav-item" href="notifications.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+                Notifications
               </a>
               <a class="nav-item" href="my-profile.html">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
@@ -62,10 +62,6 @@
               <a class="nav-item" href="health-center.html">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V7l8-4 8 4v13H4Z"/><path d="M12 9v7m-3.5-3.5h7M9 20v-3h6v3"/></svg>
                 Health center
-              </a>
-              <a class="nav-item" href="notifications.html">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
-                Notifications
               </a>
             </nav>
             <div class="sidebar-bottom">
@@ -95,7 +91,7 @@
                     <span class="step-number">01</span>
                     <h3 id="calendar-title">Choose a date &amp; time</h3>
                   </div>
-                  <p class="availability-notice" id="availability-notice">Loading available schedules...</p>
+                  <p class="availability-notice" id="availability-notice" role="status" aria-live="polite">Loading available schedules...</p>
                   <div class="calendar-controls">
                     <button class="calendar-arrow" type="button" aria-label="Previous month" disabled>‹</button>
                     <h4 id="calendar-month" aria-live="polite"></h4>
@@ -105,7 +101,7 @@
                     <span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span>
                   </div>
                   <div class="calendar-grid calendar-days" id="calendar-days" aria-label="Dates in the current month"></div>
-                  <div class="available-times">
+                  <div class="available-times" aria-live="polite">
                     <h4>Available times</h4>
                     <p>No appointment times are available to show.</p>
                   </div>
@@ -134,15 +130,15 @@
                   <div class="schedule-summary">
                     <span>YOUR SELECTED SCHEDULE</span>
                     <strong>No date or time selected</strong>
-                    <p>Appointment availability is not connected.</p>
+                    <p>Choose an available date and time to continue.</p>
                   </div>
-                  <p class="account-reference">Patient account is not connected.</p>
+                  <p class="account-reference">Checking your patient account...</p>
                 </section>
               </div>
-              <aside class="booking-notice">
+              <aside class="booking-notice" role="status" aria-live="polite">
                 <div>
-                  <strong>A request is not available yet</strong>
-                  <p>Booking is not connected, so no appointment request can be submitted.</p>
+                  <strong>Your appointment request</strong>
+                  <p>Select an available time and purpose. The health center will review your request.</p>
                 </div>
                <button
                   class="primary-button"

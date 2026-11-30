@@ -77,11 +77,18 @@ function updateSubmitButton() {
 }
 
 function showMessage(message, isError = false) {
+    const heading = bookingNotice.querySelector("strong");
     const messageElement = bookingNotice.querySelector("p");
+
+    if (heading) {
+        heading.textContent = isError
+            ? "Unable to submit appointment request"
+            : "Request submitted";
+    }
 
     if (messageElement) {
         messageElement.textContent = message;
-        messageElement.style.color = isError ? "#b42318" : "";
+        messageElement.style.color = isError ? "var(--theme-error)" : "";
     }
 }
 
@@ -130,7 +137,11 @@ function renderCalendar() {
 
         dateButton.setAttribute(
             "aria-label",
-            formatDate(dateKey)
+            `${formatDate(dateKey)}${hasSchedules && date >= today ? ", available" : ""}`
+        );
+        dateButton.setAttribute(
+            "aria-pressed",
+            String(selectedDate === dateKey)
         );
 
         if (hasSchedules && date >= today) {
@@ -197,6 +208,10 @@ function renderTimeSlots() {
         ) {
             button.classList.add("is-selected");
         }
+        button.setAttribute(
+            "aria-pressed",
+            String(Boolean(button.classList.contains("is-selected")))
+        );
 
         button.addEventListener("click", () => {
             selectedSchedule = schedule;
@@ -330,12 +345,16 @@ submitButton.addEventListener("click", async () => {
 });
 
 if (accountReference) {
-    const patientName = document.querySelector("[data-patient-name]");
+    document.addEventListener("patient-session-loaded", event => {
+        const detail = event.detail || {};
+        const patientName = detail.patient
+            ? `${detail.patient.FirstName} ${detail.patient.LastName}`
+            : "";
 
-    accountReference.textContent = patientName?.textContent &&
-        patientName.textContent !== "Loading patient..."
-        ? `Booking as ${patientName.textContent}`
-        : "Your patient account is connected.";
+        accountReference.textContent = detail.success
+            ? `Booking as ${patientName}`
+            : "Unable to confirm your patient account.";
+    });
 }
 
 renderCalendar();

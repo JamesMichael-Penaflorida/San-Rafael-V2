@@ -56,9 +56,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     editButton.addEventListener("click", () => {
-    console.log("EDIT BUTTON CLICKED");
-    saveOriginalValues();
-    setEditing(true);
+        saveOriginalValues();
+        setEditing(true);
     });
 
     cancelButton.addEventListener("click", () => {

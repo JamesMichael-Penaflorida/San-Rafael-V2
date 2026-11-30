@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="theme.css">
     <script src="patient-portal.js" defer></script>
   </head>
-  <body>
+  <body class="patient-portal">
     <div class="page">
       <h1 class="visually-hidden">Health center information</h1>
       <div class="app-window">
@@ -42,17 +42,17 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>
                 Dashboard
               </a>
+              <a class="nav-item" href="book-appointment.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-8 3v6m-3-3h6"/></svg>
+                Book appointment
+              </a>
               <a class="nav-item" href="my-appointments.html">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16"/></svg>
                 My appointments
               </a>
-              <a class="nav-item" href="cancel-appointment.html">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16"/><path d="M8.5 14l7 6m0-6-7 6"/></svg>
-                Cancel appointment
-              </a>
-              <a class="nav-item" href="book-appointment.html">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-8 3v6m-3-3h6"/></svg>
-                Book appointment
+              <a class="nav-item" href="notifications.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+                Notifications
               </a>
               <a class="nav-item" href="my-profile.html">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
@@ -61,10 +61,6 @@
               <a class="nav-item is-active" href="health-center.html" aria-current="page">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V7l8-4 8 4v13H4Z"/><path d="M12 9v7m-3.5-3.5h7M9 20v-3h6v3"/></svg>
                 Health center
-              </a>
-              <a class="nav-item" href="notifications.html">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
-                Notifications
               </a>
             </nav>
             <div class="sidebar-bottom">
@@ -84,73 +80,43 @@
             <section aria-labelledby="health-center-title">
               <div class="view-heading">
                 <div>
-                  <h2 id="health-center-title">Health center information</h2>
-                  <p>Know where to go and how to prepare for your visit.</p>
+                  <h2 id="health-center-title">Health Center</h2>
+                  <p>Review the health center details currently available in the portal.</p>
                 </div>
               </div>
 
-              <section class="health-center-hero" aria-label="Health center">
-                <p class="health-center-eyebrow">YOUR COMMUNITY HEALTH PARTNER</p>
-                <h3>Barangay San Rafael Health Center</h3>
-                <p>Plan your visit with verified information from your health center.</p>
+              <section class="surface-card health-center-overview" aria-labelledby="health-center-name">
+                <span class="health-center-mark" aria-hidden="true">+</span>
+                <div>
+                  <p class="health-center-eyebrow">COMMUNITY HEALTH CENTER</p>
+                  <h3 id="health-center-name">Barangay San Rafael Health Center</h3>
+                  <p>Some location and service details have not been verified for display.</p>
+                </div>
               </section>
 
-              <div class="health-info-grid">
-                <section class="surface-card health-info-card" aria-labelledby="hours-title">
-                  <div class="health-info-heading">
-                    <h3 id="hours-title">Operating hours</h3>
-                    <span class="verification-status">Awaiting verification</span>
-                  </div>
-                  <p>Operating hours will appear here after they are confirmed by the health center.</p>
-                </section>
-                <section class="surface-card health-info-card" aria-labelledby="services-title">
-                  <div class="health-info-heading">
-                    <h3 id="services-title">Available health services</h3>
-                    <span class="verification-status">Awaiting verification</span>
-                  </div>
-                  <p>Verified health services will be listed here once available.</p>
-                </section>
-                <section class="surface-card health-info-card" aria-labelledby="contact-title">
-                  <div class="health-info-heading">
-                    <h3 id="contact-title">Contact information</h3>
-                    <span class="verification-status">Awaiting verification</span>
-                  </div>
-                  <p>Official phone numbers and contact details will be displayed once confirmed.</p>
-                </section>
-              </div>
-
-              <div class="health-details-grid">
-                <section class="surface-card location-card" aria-labelledby="location-title">
-                  <div class="health-card-heading">
-                    <h3 id="location-title">Health center location</h3>
-                    <p>Location information is unavailable until verified.</p>
-                  </div>
-                  <div class="location-map-placeholder" role="img" aria-label="Map preview unavailable until the health center location is verified">
-                    <div class="location-placeholder-message">
-                      <span class="location-placeholder-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.3"/></svg>
-                      </span>
-                      <strong>Location awaiting verification</strong>
-                      <span>A map preview will appear once the health center confirms its location.</span>
-                    </div>
-                  </div>
-                  <p class="map-caption">Map preview unavailable until verified</p>
-                </section>
-
-                <aside class="surface-card visit-checklist" aria-labelledby="visit-checklist-title">
-                  <h3 id="visit-checklist-title">Before you head out</h3>
-                  <div class="address-details">
-                    <span>Exact address</span>
-                    <strong>Not available yet</strong>
-                    <p>Address and map coordinates have not been verified.</p>
-                  </div>
-                  <p class="directions-help">Please confirm the health center's location with staff before traveling.</p>
-                  <button class="primary-button directions-button" type="button" disabled>
-                    Directions available after verification
-                  </button>
-                  <p class="emergency-note">Do not use this portal for medical emergencies.</p>
-                </aside>
-              </div>
+              <section class="health-info-grid" aria-label="Health center information">
+                <article class="surface-card health-info-card">
+                  <span class="health-info-label">Address and location</span>
+                  <h3>Not available</h3>
+                  <p>Address and map details have not been verified.</p>
+                </article>
+                <article class="surface-card health-info-card">
+                  <span class="health-info-label">Contact details</span>
+                  <h3>Not available</h3>
+                  <p>Verified phone and contact information is not listed.</p>
+                </article>
+                <article class="surface-card health-info-card">
+                  <span class="health-info-label">Operating hours</span>
+                  <h3>Not available</h3>
+                  <p>Confirmed operating hours are not listed.</p>
+                </article>
+                <article class="surface-card health-info-card">
+                  <span class="health-info-label">Available services</span>
+                  <h3>Not available</h3>
+                  <p>Verified service information is not listed.</p>
+                </article>
+              </section>
+              <p class="health-center-emergency-note">Do not use this portal for medical emergencies.</p>
             </section>
           </main>
         </div>

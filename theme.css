@@ -15,6 +15,38 @@
   --theme-disabled: #e4edf5;
   --ink: var(--theme-primary);
   --teal: var(--theme-secondary);
+  --patient-font-family: Inter, "Segoe UI", Arial, sans-serif;
+  --font-size-page-title: 28px;
+  --font-size-section-title: 20px;
+  --font-size-card-title: 17px;
+  --font-size-body: 16px;
+  --font-size-table: 14px;
+  --font-size-label: 14px;
+  --font-size-input: 16px;
+  --font-size-button: 14px;
+  --font-size-navigation: 14px;
+  --font-size-status: 12px;
+  --font-size-secondary: 14px;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --line-height-body: 1.55;
+  --radius-card: 10px;
+  --radius-control: 7px;
+  --shadow-card: 0 2px 10px rgba(18, 59, 102, 0.06);
+  --status-pending-bg: var(--theme-warning-soft);
+  --status-pending-text: var(--theme-warning-text);
+  --status-approved-bg: #e8f5e9;
+  --status-approved-text: #28733c;
+  --status-rejected-bg: #fcebec;
+  --status-rejected-text: #a63d45;
+  --status-cancelled-bg: #f1f3f2;
+  --status-cancelled-text: #65736e;
+  --status-completed-bg: #e8f2f8;
+  --status-completed-text: #326581;
+  --status-no-show-bg: #f4effa;
+  --status-no-show-text: #704c91;
 }
 
 body.health-worker-theme {
@@ -105,4 +137,94 @@ a:focus-visible,
 #username:focus,
 .password-field:focus-within {
   outline-color: var(--theme-secondary);
+}
+
+body.patient-portal {
+  min-width: 320px;
+  font-family: var(--patient-font-family);
+  line-height: var(--line-height-body);
+}
+
+body.patient-portal [hidden] {
+  display: none !important;
+}
+
+body.patient-portal .content {
+  font-size: var(--font-size-body);
+}
+
+body.patient-portal .view-heading h2 {
+  font-size: var(--font-size-page-title);
+  font-weight: var(--font-weight-bold);
+}
+
+body.patient-portal .view-heading p,
+body.patient-portal .content p {
+  font-size: var(--font-size-secondary);
+  line-height: var(--line-height-body);
+}
+
+body.patient-portal .content h3 {
+  font-size: var(--font-size-section-title);
+}
+
+body.patient-portal .content .surface-card h3,
+body.patient-portal .content .tip-card h3,
+body.patient-portal .content .schedule-guidance-card h3 {
+  font-size: var(--font-size-card-title);
+}
+
+body.patient-portal .content label {
+  font-size: var(--font-size-label);
+}
+
+body.patient-portal .content input,
+body.patient-portal .content select,
+body.patient-portal .content textarea {
+  font-size: var(--font-size-input);
+}
+
+body.patient-portal .content button,
+body.patient-portal .primary-button,
+body.patient-portal .secondary-button,
+body.patient-portal .text-button {
+  font-size: var(--font-size-button);
+}
+
+body.patient-portal .navigation .nav-item,
+body.patient-portal .back-link {
+  font-size: var(--font-size-navigation);
+}
+
+body.patient-portal .sidebar-footnote,
+body.patient-portal .welcome-eyebrow {
+  font-size: var(--font-size-status);
+}
+
+body.patient-portal .connection-label {
+  font-size: var(--font-size-status);
+}
+
+body.patient-portal .appointment-status-badge,
+body.patient-portal .request-status,
+body.patient-portal .verification-status,
+body.patient-portal .connection-label {
+  font-size: var(--font-size-status);
+}
+
+body.patient-portal .table-wrap th {
+  font-size: var(--font-size-status);
+}
+
+body.patient-portal .table-wrap td {
+  font-size: var(--font-size-table);
+}
+
+body.patient-portal .surface-card {
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+body.patient-portal .content :is(input, select, textarea) {
+  border-radius: var(--radius-control);
 }

@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="theme.css">
     <script src="patient-portal.js" defer></script>
   </head>
-  <body>
+  <body class="patient-portal">
     <div class="page">
       <h1 class="visually-hidden">Notifications</h1>
       <div class="app-window">
@@ -24,7 +24,7 @@
             <span>Brgy. San Rafael Health Center</span>
           </div>
           <div class="account-tools">
-            <a class="icon-button" href="notifications.html" aria-label="Open notifications" aria-current="page">
+            <a class="icon-button" href="notifications.html" aria-label="Open notifications">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
             </a>
             <div class="account-label">
@@ -42,17 +42,17 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>
                 Dashboard
               </a>
+              <a class="nav-item" href="book-appointment.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-8 3v6m-3-3h6"/></svg>
+                Book appointment
+              </a>
               <a class="nav-item" href="my-appointments.html">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16"/></svg>
                 My appointments
               </a>
-              <a class="nav-item" href="cancel-appointment.html">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16"/><path d="M8.5 14l7 6m0-6-7 6"/></svg>
-                Cancel appointment
-              </a>
-              <a class="nav-item" href="book-appointment.html">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-8 3v6m-3-3h6"/></svg>
-                Book appointment
+              <a class="nav-item is-active" href="notifications.html" aria-current="page">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+                Notifications
               </a>
               <a class="nav-item" href="my-profile.html">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
@@ -61,10 +61,6 @@
               <a class="nav-item" href="health-center.html">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V7l8-4 8 4v13H4Z"/><path d="M12 9v7m-3.5-3.5h7M9 20v-3h6v3"/></svg>
                 Health center
-              </a>
-              <a class="nav-item is-active" href="notifications.html" aria-current="page">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
-                Notifications
               </a>
             </nav>
             <div class="sidebar-bottom">
@@ -85,37 +81,56 @@
               <div class="view-heading">
                 <div>
                   <h2 id="notifications-title">Notifications</h2>
-                  <p>Stay up to date with your appointment requests.</p>
+                  <p>Notification history is not available yet. You can review current appointment statuses in My Appointments.</p>
                 </div>
               </div>
 
-              <section class="surface-card notification-toolbar" aria-label="Notification filters">
-                <div class="notification-filters">
-                  <button class="notification-filter is-active" type="button" disabled>All updates</button>
-                  <button class="notification-filter" type="button" disabled>Unread</button>
+              <section class="notification-categories" aria-labelledby="notification-categories-title">
+                <h3 id="notification-categories-title">Notification types</h3>
+                <div class="notification-category-grid">
+                  <article class="surface-card notification-category is-appointment-update">
+                    <span class="notification-category-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-8 3v4m-2-2h4"/></svg>
+                    </span>
+                    <div>
+                      <h4>Appointment updates</h4>
+                      <p>For changes to an appointment request.</p>
+                    </div>
+                  </article>
+                  <article class="surface-card notification-category is-appointment-reminder">
+                    <span class="notification-category-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>
+                    </span>
+                    <div>
+                      <h4>Appointment reminders</h4>
+                      <p>For reminders related to a scheduled visit.</p>
+                    </div>
+                  </article>
+                  <article class="surface-card notification-category is-center-announcement">
+                    <span class="notification-category-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24"><path d="M4 11v2h3l9 5V6l-9 5H4Zm3 2 2 6h3l-2-5"/></svg>
+                    </span>
+                    <div>
+                      <h4>Health center announcements</h4>
+                      <p>For information shared by the health center.</p>
+                    </div>
+                  </article>
                 </div>
-                <button class="mark-all-read" type="button" disabled>Mark all as read</button>
               </section>
 
               <section class="surface-card notification-list" aria-labelledby="latest-updates-title">
                 <div class="notification-list-heading">
-                  <h3 id="latest-updates-title">Latest updates</h3>
-                  <span>RECENT ACTIVITY</span>
+                  <h3 id="latest-updates-title">Notification history</h3>
                 </div>
                 <div class="notification-empty" role="status">
                   <span class="empty-icon" aria-hidden="true">
                     <svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
                   </span>
-                  <h4>No notifications to display</h4>
-                  <p>Updates from the health center will appear here after your patient account is connected.</p>
+                  <h4>No notification history</h4>
+                  <p>Notification data is not connected to this page yet. No sample notifications are shown.</p>
+                  <a class="text-button" href="my-appointments.html">Review my appointments <span aria-hidden="true">→</span></a>
                 </div>
               </section>
-
-              <aside class="notification-info">
-                <h3>Appointment updates, in one place</h3>
-                <p>Approval, rejection, and cancellation updates will appear here when the health center changes a request.</p>
-                <p>Notification history is unavailable until your account is connected.</p>
-              </aside>
             </section>
           </main>
         </div>

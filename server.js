@@ -701,7 +701,6 @@ const server = http.createServer(async (request, response) => {
             "/dashboard.html",
             "/book-appointment.html",
             "/my-appointments.html",
-            "/cancel-appointment.html",
             "/my-profile.html",
             "/health-center.html",
             "/notifications.html",

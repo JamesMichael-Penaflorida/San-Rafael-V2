@@ -529,3 +529,496 @@ a:focus-visible {
   outline: 2px solid var(--theme-secondary);
   outline-offset: 3px;
 }
+
+body.patient-portal .page {
+  width: min(1440px, calc(100% - 40px));
+  padding: 20px 0 28px;
+}
+
+body.patient-portal .app-window {
+  overflow: hidden;
+  border: 1px solid #e4edf4;
+  border-radius: 12px;
+  box-shadow: 0 12px 36px rgba(18, 59, 102, 0.08);
+}
+
+body.patient-portal .app-header {
+  grid-template-columns: 220px minmax(0, 1fr) auto;
+  min-height: 76px;
+  padding: 0 28px;
+}
+
+body.patient-portal .brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+}
+
+body.patient-portal .brand-copy strong {
+  font-size: 15px;
+}
+
+body.patient-portal .brand-copy small {
+  font-size: 12px;
+}
+
+body.patient-portal .service-name strong,
+body.patient-portal .account-label strong {
+  font-size: 14px;
+}
+
+body.patient-portal .service-name span,
+body.patient-portal .account-label span {
+  font-size: 12px;
+}
+
+body.patient-portal .account-label {
+  min-width: 150px;
+}
+
+body.patient-portal .icon-button {
+  width: 42px;
+  height: 42px;
+}
+
+body.patient-portal .app-layout {
+  grid-template-columns: 220px minmax(0, 1fr);
+}
+
+body.patient-portal .sidebar {
+  padding: 28px 16px 22px;
+}
+
+body.patient-portal .sidebar-label {
+  font-size: 12px;
+}
+
+body.patient-portal .navigation {
+  gap: 5px;
+}
+
+body.patient-portal .nav-item {
+  min-height: 44px;
+  gap: 11px;
+  padding: 0 10px;
+}
+
+body.patient-portal .nav-item svg {
+  width: 19px;
+  height: 19px;
+  flex-basis: 19px;
+}
+
+body.patient-portal .content {
+  padding: 36px 40px 42px;
+}
+
+body.patient-portal .view-heading {
+  margin-bottom: 26px;
+}
+
+body.patient-portal .welcome-card {
+  min-height: 150px;
+  margin-bottom: 22px;
+  padding: 24px 28px;
+  border-radius: var(--radius-card);
+}
+
+body.patient-portal .welcome-eyebrow {
+  font-size: 12px;
+}
+
+body.patient-portal .welcome-card h3 {
+  font-size: var(--font-size-section-title);
+}
+
+body.patient-portal .welcome-card > div > p:last-child {
+  font-size: var(--font-size-secondary);
+  line-height: var(--line-height-body);
+}
+
+body.patient-portal .welcome-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+body.patient-portal .welcome-secondary-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 0 10px;
+  color: #fff;
+  font-size: var(--font-size-button);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+body.patient-portal .welcome-secondary-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+body.patient-portal .primary-button,
+body.patient-portal .secondary-button {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--radius-control);
+  font-weight: 600;
+}
+
+body.patient-portal .surface-card {
+  border-color: #e2eaf1;
+}
+
+body.patient-portal .card-heading h3,
+body.patient-portal .tip-card h3,
+body.patient-portal .standalone-empty h3 {
+  font-size: var(--font-size-card-title);
+}
+
+body.patient-portal .next-appointment,
+body.patient-portal .tip-card,
+body.patient-portal .requests-card {
+  padding: 22px;
+  border-radius: var(--radius-card);
+}
+
+body.patient-portal .overview-grid {
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+body.patient-portal .empty-state strong {
+  font-size: var(--font-size-body);
+}
+
+body.patient-portal .text-button {
+  min-height: 40px;
+  margin-top: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+body.patient-portal .help-card {
+  padding: 16px;
+  border-radius: var(--radius-control);
+}
+
+body.patient-portal .help-card strong {
+  font-size: 14px;
+}
+
+body.patient-portal .help-card p {
+  font-size: 12px;
+}
+
+body.patient-portal .empty-state p,
+body.patient-portal .tip-card p,
+body.patient-portal .empty-request p {
+  font-size: var(--font-size-secondary);
+}
+
+.dashboard-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.dashboard-summary-card {
+  display: grid;
+  min-height: 100px;
+  align-content: space-between;
+  padding: 18px;
+}
+
+.dashboard-summary-card span {
+  color: var(--muted);
+}
+
+.dashboard-summary-card strong {
+  color: var(--theme-primary);
+  font-size: 26px;
+  line-height: 1.1;
+}
+
+.patient-portal .appointment-status-badge {
+  display: inline-flex;
+  min-height: 25px;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #f1f4f2;
+  color: #687872;
+  font-size: var(--font-size-status);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.patient-portal .appointment-status-badge[data-status="pending"] {
+  background: var(--status-pending-bg);
+  color: var(--status-pending-text);
+}
+
+.patient-portal .appointment-status-badge[data-status="approved"] {
+  background: var(--status-approved-bg);
+  color: var(--status-approved-text);
+}
+
+.patient-portal .appointment-status-badge[data-status="rejected"] {
+  background: var(--status-rejected-bg);
+  color: var(--status-rejected-text);
+}
+
+.patient-portal .appointment-status-badge[data-status="cancelled"] {
+  background: var(--status-cancelled-bg);
+  color: var(--status-cancelled-text);
+}
+
+.patient-portal .appointment-status-badge[data-status="completed"] {
+  background: var(--status-completed-bg);
+  color: var(--status-completed-text);
+}
+
+.patient-portal .appointment-status-badge[data-status="no-show"] {
+  background: var(--status-no-show-bg);
+  color: var(--status-no-show-text);
+}
+
+.dashboard-next-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 20px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid #e7edf2;
+}
+
+.dashboard-next-details div {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.dashboard-next-details dt,
+.dashboard-next-details dd {
+  margin: 0;
+}
+
+.dashboard-next-details dt {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.dashboard-next-details dd {
+  color: var(--theme-primary);
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-next-status {
+  display: inline-flex;
+  width: fit-content;
+  margin-top: 14px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--theme-warning-soft);
+  color: var(--theme-warning-text);
+  font-size: var(--font-size-status);
+  font-weight: 600;
+}
+
+.dashboard-next-status[data-status="approved"] {
+  background: #e8f5e9;
+  color: #28733c;
+}
+
+.recent-appointment-list {
+  display: grid;
+  margin-top: 16px;
+}
+
+.recent-appointment-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 16px;
+  align-items: center;
+  padding: 14px 0;
+  border-top: 1px solid #e7edf2;
+}
+
+.recent-appointment-item strong {
+  color: var(--theme-primary);
+  font-size: 14px;
+}
+
+.recent-appointment-item p,
+.recent-appointment-item span {
+  grid-column: 1;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.recent-appointment-item .appointment-status-badge {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.dashboard-notification-empty {
+  display: grid;
+  min-height: 130px;
+  align-content: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 18px;
+  border: 1px dashed #cbd9e5;
+  border-radius: var(--radius-control);
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.dashboard-notification-empty strong {
+  color: var(--theme-primary);
+  font-size: 14px;
+}
+
+.dashboard-notification-empty p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+@media (max-width: 1000px) {
+  body.patient-portal .content {
+    padding: 30px 26px 36px;
+  }
+
+  .dashboard-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  body.patient-portal .page {
+    width: calc(100% - 20px);
+    padding: 10px 0;
+  }
+
+  body.patient-portal .app-header {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+    padding: 12px 16px;
+  }
+
+  body.patient-portal .service-name {
+    grid-column: 1 / -1;
+  }
+
+  body.patient-portal .account-tools {
+    gap: 8px;
+  }
+
+  body.patient-portal .account-label {
+    min-width: 0;
+  }
+
+  body.patient-portal .app-layout {
+    display: block;
+    min-height: 0;
+  }
+
+  body.patient-portal .sidebar {
+    padding: 14px 14px 10px;
+  }
+
+  body.patient-portal .sidebar-label {
+    margin: 0 0 8px 4px;
+  }
+
+  body.patient-portal .navigation {
+    display: flex;
+    overflow-x: auto;
+    gap: 5px;
+    padding-bottom: 3px;
+  }
+
+  body.patient-portal .nav-item {
+    flex: 0 0 auto;
+    min-height: 42px;
+    white-space: nowrap;
+  }
+
+  body.patient-portal .sidebar-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  body.patient-portal .help-card,
+  body.patient-portal .sidebar-footnote {
+    display: none;
+  }
+
+  body.patient-portal .content {
+    padding: 24px 16px 30px;
+  }
+
+  body.patient-portal .overview-grid,
+  body.patient-portal .booking-layout,
+  body.patient-portal .profile-layout,
+  body.patient-portal .health-info-grid,
+  body.patient-portal .health-details-grid,
+  body.patient-portal .cancellation-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body.patient-portal .welcome-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  body.patient-portal .page {
+    width: 100%;
+    padding: 0;
+  }
+
+  body.patient-portal .app-window {
+    border: 0;
+    border-radius: 0;
+  }
+
+  body.patient-portal .app-header {
+    padding: 12px;
+  }
+
+  body.patient-portal .service-name strong {
+    font-size: 13px;
+  }
+
+  body.patient-portal .content {
+    padding: 22px 12px 26px;
+  }
+
+  .dashboard-summary-grid {
+    gap: 10px;
+  }
+
+  .dashboard-summary-card {
+    min-height: 88px;
+    padding: 14px;
+  }
+
+  .dashboard-next-details {
+    gap: 10px;
+  }
+}

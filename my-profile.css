@@ -1,7 +1,8 @@
 .profile-layout {
   display: grid;
-  grid-template-columns: minmax(210px, 0.8fr) minmax(0, 2fr);
+  grid-template-columns: minmax(230px, 0.8fr) minmax(0, 2fr);
   gap: 18px;
+  align-items: start;
 }
 
 .profile-side,
@@ -13,23 +14,24 @@
 }
 
 .identity-card {
-  padding: 20px;
-  border-radius: 8px;
+  padding: 22px;
+  border-radius: var(--radius-card);
   background: var(--theme-primary);
   color: #fff;
 }
 
 .identity-label {
-  margin: 0 0 16px;
+  margin: 0 0 18px;
   color: var(--theme-primary-soft-text);
-  font-size: 7px;
-  letter-spacing: 0.08em;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
 }
 
 .identity-avatar {
   display: grid;
-  width: 42px;
-  height: 42px;
+  width: 52px;
+  height: 52px;
   margin-bottom: 14px;
   place-items: center;
   border: 1px solid var(--theme-primary-border);
@@ -38,8 +40,8 @@
 }
 
 .identity-avatar svg {
-  width: 21px;
-  height: 21px;
+  width: 25px;
+  height: 25px;
   fill: none;
   stroke: currentColor;
   stroke-linecap: round;
@@ -49,19 +51,18 @@
 
 .identity-card h3 {
   margin: 0;
-  font-size: 13px;
+  font-size: 18px;
+  overflow-wrap: anywhere;
 }
 
 .identity-card > p:not(.identity-label) {
   margin: 7px 0 0;
   color: var(--theme-primary-soft-text);
-  font-size: 9px;
-  line-height: 1.5;
 }
 
 .identity-number {
   display: grid;
-  gap: 7px;
+  gap: 6px;
   margin-top: 20px;
   padding-top: 14px;
   border-top: 1px solid var(--theme-primary-border);
@@ -69,78 +70,85 @@
 
 .identity-number span {
   color: var(--theme-primary-soft-text);
-  font-size: 7px;
-  letter-spacing: 0.08em;
+  font-size: 12px;
+  letter-spacing: 0.06em;
 }
 
 .identity-number strong {
-  font-size: 11px;
-  font-weight: 500;
+  font-size: 15px;
+  font-weight: 600;
 }
 
 .profile-privacy {
-  padding: 16px;
-  border-radius: 7px;
+  padding: 18px;
+  border: 1px solid #dceaf5;
+  border-radius: var(--radius-card);
   background: var(--theme-accent);
 }
 
 .profile-privacy strong {
   color: var(--theme-primary);
-  font-size: 9px;
+  font-size: 15px;
 }
 
 .profile-privacy p {
   margin: 7px 0 0;
-  color: #71817c;
-  font-size: 8px;
-  line-height: 1.55;
+  color: var(--muted);
 }
 
 .profile-card {
-  padding: 18px;
+  padding: 22px;
 }
 
 .profile-card-heading h3 {
   margin: 0;
   color: var(--theme-primary);
-  font-size: 12px;
 }
 
 .profile-card-heading p {
-  margin: 6px 0 0;
-  color: #74827e;
-  font-size: 8px;
+  margin: 5px 0 0;
+  color: var(--muted);
 }
 
 .profile-fields,
 .security-fields {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 18px;
+  gap: 14px;
+  margin-top: 20px;
 }
 
 .profile-fields label,
 .security-fields label {
   display: grid;
-  gap: 6px;
+  gap: 7px;
   min-width: 0;
-  color: #405850;
-  font-size: 8px;
+  color: #354e48;
   font-weight: 600;
 }
 
 .profile-fields input,
 .security-fields input {
   width: 100%;
-  min-height: 34px;
-  padding: 0 10px;
-  border: 1px solid #e3ebe8;
-  border-radius: 5px;
-  background: #f9fbfa;
-  color: #6f7e79;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid #dce6ee;
+  border-radius: var(--radius-control);
+  background: #fff;
+  color: var(--theme-primary);
   font: inherit;
-  font-size: 8px;
+}
+
+.profile-fields input[readonly] {
+  background: #f7fafc;
+  color: #536660;
+}
+
+.profile-fields input:focus-visible,
+.security-fields input:focus-visible {
+  border-color: var(--theme-secondary);
+  outline: 2px solid var(--theme-secondary);
+  outline-offset: 2px;
 }
 
 .profile-fields :disabled,
@@ -158,7 +166,7 @@
   grid-column: 1 / -1;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 8px;
+  gap: 10px;
   margin-top: 4px;
 }
 
@@ -166,17 +174,17 @@
 #save-profile-btn,
 #cancel-profile-btn {
   display: inline-flex;
-  min-height: 36px;
+  min-height: 44px;
   align-items: center;
   justify-content: center;
-  padding: 0 16px;
+  padding: 0 17px;
   border: 1px solid transparent;
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   font: inherit;
-  font-size: 9px;
+  font-size: var(--font-size-button);
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, box-shadow 140ms ease, transform 100ms ease;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 }
 
 #edit-profile-btn,
@@ -199,7 +207,6 @@
 #cancel-profile-btn:hover {
   border-color: var(--theme-secondary);
   background: var(--theme-accent);
-  color: var(--theme-primary);
 }
 
 #edit-profile-btn:focus-visible,
@@ -207,13 +214,6 @@
 #cancel-profile-btn:focus-visible {
   outline: 2px solid var(--theme-secondary);
   outline-offset: 2px;
-  box-shadow: 0 0 0 3px var(--theme-accent);
-}
-
-#edit-profile-btn:active,
-#save-profile-btn:active,
-#cancel-profile-btn:active {
-  transform: translateY(1px);
 }
 
 #edit-profile-btn:disabled,
@@ -234,35 +234,61 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-top: 16px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid #e8eeeb;
 }
 
 .profile-card-footer span {
-  color: #899590;
-  font-size: 7px;
-}
-
-.profile-card-footer .primary-button {
-  min-height: 32px;
+  color: var(--muted);
+  font-size: 13px;
 }
 
 .security-fields {
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
+  gap: 12px;
 }
 
 .security-card .profile-card-footer {
-  margin-top: 12px;
+  margin-top: 14px;
 }
 
 @media (max-width: 900px) {
+  .profile-layout {
+    grid-template-columns: minmax(190px, 0.7fr) minmax(0, 1.5fr);
+  }
+
+  .security-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .profile-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .profile-fields,
+  .security-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .profile-fields .address-field,
+  .profile-actions {
+    grid-column: auto;
+  }
+
   .profile-actions {
     justify-content: stretch;
   }
 
-  #edit-profile-btn,
-  #save-profile-btn,
-  #cancel-profile-btn {
-    flex: 1 1 140px;
+  .profile-actions button {
+    flex: 1 1 120px;
+  }
+
+  .profile-card {
+    padding: 16px;
   }
 }

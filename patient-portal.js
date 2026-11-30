@@ -50,6 +50,9 @@ document.addEventListener("DOMContentLoaded", () => {
       connectionStatuses.forEach((element) => {
         element.textContent = "ACCOUNT CONNECTED";
       });
+      document.dispatchEvent(new CustomEvent("patient-session-loaded", {
+        detail: { success: true, patient: result.patient }
+      }));
 
     } catch (error) {
       console.error("Patient information error:", error);
@@ -65,6 +68,9 @@ document.addEventListener("DOMContentLoaded", () => {
       connectionStatuses.forEach((element) => {
         element.textContent = "CONNECTION ERROR";
       });
+      document.dispatchEvent(new CustomEvent("patient-session-loaded", {
+        detail: { success: false, error: error.message }
+      }));
     }
   }
 
@@ -76,8 +82,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const tableBody = document.querySelector(".history-card tbody");
     const emptyMessage = document.querySelector(".table-empty");
     const tableWrap = document.querySelector(".table-wrap");
+    const isDashboardPage = Boolean(
+      document.querySelector("[data-dashboard-summary]")
+    );
 
-    if (!tableBody) return;
+    if (!tableBody && !isDashboardPage) return;
 
     try {
       const response = await fetch("/api/patient/appointments", {
@@ -99,11 +108,14 @@ document.addEventListener("DOMContentLoaded", () => {
       patientAppointments = result.appointments;
       updateAppointmentSummary(patientAppointments);
       renderPatientAppointments();
+      document.dispatchEvent(new CustomEvent("patient-appointments-loaded", {
+        detail: { appointments: patientAppointments }
+      }));
 
     } catch (error) {
       console.error("Patient appointment history error:", error);
       patientAppointments = [];
-      tableBody.innerHTML = "";
+      if (tableBody) tableBody.innerHTML = "";
 
       if (tableWrap) tableWrap.hidden = true;
       if (emptyMessage) {
@@ -113,6 +125,9 @@ document.addEventListener("DOMContentLoaded", () => {
         emptyMessage.querySelector("p").textContent =
           error.message || "Please try again later.";
       }
+      document.dispatchEvent(new CustomEvent("patient-appointments-loaded", {
+        detail: { error: error.message || "Please try again later." }
+      }));
     }
   }
 
@@ -183,10 +198,12 @@ document.addEventListener("DOMContentLoaded", () => {
       });
 
       const formatTime = (time) => {
-        const [hours, minutes] = String(time).split(":");
+        const match = String(time ?? "").match(/T?(\d{2}):(\d{2})/);
+        if (!match) return "Time unavailable";
+
         const parsed = new Date();
 
-        parsed.setHours(Number(hours), Number(minutes), 0, 0);
+        parsed.setHours(Number(match[1]), Number(match[2]), 0, 0);
 
         return parsed.toLocaleTimeString("en-PH", {
           hour: "numeric",
@@ -280,8 +297,14 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
+      const appointment = patientAppointments.find(
+        (item) => Number(item.AppointmentID) === appointmentID
+      );
+      const appointmentPurpose = appointment?.VisitPurpose
+        ? ` for "${appointment.VisitPurpose}"`
+        : "";
       const confirmed = confirm(
-        "Are you sure you want to cancel this appointment?"
+        `Are you sure you want to cancel appointment #${appointmentID}${appointmentPurpose}?`
       );
 
       if (!confirmed) return;
@@ -305,7 +328,7 @@ document.addEventListener("DOMContentLoaded", () => {
           );
         }
 
-        alert("Appointment cancelled successfully.");
+        alert(`Appointment #${appointmentID} cancelled successfully.`);
 
         await loadPatientAppointments();
 

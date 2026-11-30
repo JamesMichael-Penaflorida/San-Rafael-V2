@@ -10,7 +10,7 @@
     <script src="patient-portal.js" defer></script>
     <script src="dashboard.js" defer></script>
   </head>
-  <body>
+  <body class="patient-portal">
     <div class="page">
       <h1 class="visually-hidden">Patient dashboard</h1>
 
@@ -33,7 +33,7 @@
             </a>
             <div class="account-label">
               <strong>Patient account</strong>
-              <span id="patient-name">Loading patient...</span>
+              <span id="patient-name" data-patient-name>Loading patient...</span>
             </div>
           </div>
         </header>
@@ -46,17 +46,17 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>
                 Dashboard
               </a>
+              <a class="nav-item" href="book-appointment.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-8 3v6m-3-3h6"/></svg>
+                Book appointment
+              </a>
               <a class="nav-item" href="my-appointments.html">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16"/></svg>
                 My appointments
               </a>
-              <a class="nav-item" href="cancel-appointment.html">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16"/><path d="M8.5 14l7 6m0-6-7 6"/></svg>
-                Cancel appointment
-              </a>
-              <a class="nav-item" href="book-appointment.html">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-8 3v6m-3-3h6"/></svg>
-                Book appointment
+              <a class="nav-item" href="notifications.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+                Notifications
               </a>
               <a class="nav-item" href="my-profile.html">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
@@ -65,10 +65,6 @@
               <a class="nav-item" href="health-center.html">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V7l8-4 8 4v13H4Z"/><path d="M12 9v7m-3.5-3.5h7M9 20v-3h6v3"/></svg>
                 Health center
-              </a>
-              <a class="nav-item" href="notifications.html">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
-                Notifications
               </a>
             </nav>
 
@@ -89,21 +85,41 @@
             <section class="view" data-panel="overview" aria-labelledby="overview-title">
               <div class="view-heading">
                 <div>
-                  <h2 id="overview-title" tabindex="-1">My health overview</h2>
-                  <p>Your appointments and health information, all in one place.</p>
+                  <h2 id="overview-title" tabindex="-1">Patient dashboard</h2>
+                  <p>A clear overview of your appointments and patient portal.</p>
                 </div>
-                <span class="connection-label" id="connection-status">CONNECTING...</span>
+                <span class="connection-label" id="connection-status" data-connection-status>CONNECTING...</span>
               </div>
 
               <section class="welcome-card" aria-label="Patient portal status">
                 <div>
                   <p class="welcome-eyebrow">PATIENT PORTAL</p>
-                  <h3 id="welcome-message">Welcome to your health portal.</h3>
-                  <p>Your personal appointments and records will appear here after your account is connected.</p>
+                  <h3 id="welcome-message" data-welcome-message>Welcome to your health portal.</h3>
+                  <p>Manage your appointments and keep track of your health center visits.</p>
                 </div>
-                <button class="primary-button" type="button" disabled>
-                  + &nbsp; Book an appointment
-                </button>
+                <div class="welcome-actions">
+                  <a class="primary-button" href="book-appointment.html">Book appointment</a>
+                  <a class="welcome-secondary-link" href="my-appointments.html">My appointments</a>
+                </div>
+              </section>
+
+              <section class="dashboard-summary-grid" aria-label="Appointment summary" data-dashboard-summary>
+                <article class="surface-card dashboard-summary-card">
+                  <span>Total appointments</span>
+                  <strong data-summary-value="total" aria-live="polite">—</strong>
+                </article>
+                <article class="surface-card dashboard-summary-card">
+                  <span>Pending</span>
+                  <strong data-summary-value="pending" aria-live="polite">—</strong>
+                </article>
+                <article class="surface-card dashboard-summary-card">
+                  <span>Approved</span>
+                  <strong data-summary-value="approved" aria-live="polite">—</strong>
+                </article>
+                <article class="surface-card dashboard-summary-card">
+                  <span>Completed</span>
+                  <strong data-summary-value="completed" aria-live="polite">—</strong>
+                </article>
               </section>
 
               <div class="overview-grid">
@@ -111,32 +127,45 @@
                   <div class="card-heading">
                     <h3 id="next-appointment-title">Your next appointment</h3>
                   </div>
-                  <div class="empty-state">
+                  <div class="empty-state dashboard-next-empty" role="status" aria-live="polite">
                     <span class="empty-icon" aria-hidden="true">
                       <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16"/></svg>
                     </span>
                     <div>
-                      <strong>No appointment information yet</strong>
-                      <p>When an appointment is connected to your account, its details will show here.</p>
+                      <strong>Loading appointment information</strong>
+                      <p>Your upcoming visit will appear here when your appointments are loaded.</p>
                     </div>
+                  </div>
+                  <div class="dashboard-next-content" hidden>
+                    <dl class="dashboard-next-details">
+                      <div><dt>Appointment</dt><dd data-next-id></dd></div>
+                      <div><dt>Date</dt><dd data-next-date></dd></div>
+                      <div><dt>Schedule time</dt><dd data-next-time></dd></div>
+                      <div><dt>Purpose</dt><dd data-next-purpose></dd></div>
+                    </dl>
+                    <span class="dashboard-next-status" data-next-status></span>
                   </div>
                 </section>
 
-                <aside class="tip-card">
-                  <h3>Your health center</h3>
-                  <p>For help with your patient account or services, please contact the San Rafael Health Center.</p>
-                  <a class="text-button" href="health-center.html">Health center information <span aria-hidden="true">→</span></a>
+                <aside class="tip-card dashboard-notification-card" aria-labelledby="dashboard-notification-title">
+                  <h3 id="dashboard-notification-title">Notification preview</h3>
+                  <div class="dashboard-notification-empty">
+                    <strong>Notification history isn't available yet.</strong>
+                    <p>Check your appointment list for the latest request status.</p>
+                  </div>
+                  <a class="text-button" href="notifications.html">Open notifications <span aria-hidden="true">→</span></a>
                 </aside>
               </div>
 
               <section class="surface-card requests-card" aria-labelledby="requests-title">
                 <div class="card-heading">
-                  <h3 id="requests-title">Recent requests</h3>
+                  <h3 id="requests-title">Recent appointments</h3>
                   <a class="text-button" href="my-appointments.html">View appointments <span aria-hidden="true">→</span></a>
                 </div>
-                <div class="empty-request">
-                  <p>No appointment requests to display.</p>
+                <div class="empty-request dashboard-recent-empty" role="status" aria-live="polite">
+                  <p>Recent appointment records will appear here when available.</p>
                 </div>
+                <div class="recent-appointment-list" data-recent-appointments hidden></div>
               </section>
             </section>
 
