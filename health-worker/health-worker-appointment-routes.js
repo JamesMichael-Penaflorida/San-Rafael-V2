@@ -273,6 +273,155 @@ async function handleHealthWorkerAppointmentRoutes(
         }
     }
 
+    if (
+        request.method === "POST" &&
+        requestPath === "/api/health-worker/appointment-complete"
+    ) {
+        try {
+            const healthWorker = await authenticateHealthWorker(request);
+
+            if (!healthWorker) {
+                sendJSON(401, {
+                    success: false,
+                    message: "Authentication required."
+                });
+                return true;
+            }
+
+            let body = "";
+
+            for await (const chunk of request) {
+                body += chunk;
+
+                if (body.length > 10000) {
+                    sendJSON(413, {
+                        success: false,
+                        message: "Request body is too large."
+                    });
+                    return true;
+                }
+            }
+
+            let data;
+
+            try {
+                data = JSON.parse(body);
+            } catch {
+                sendJSON(400, {
+                    success: false,
+                    message: "Invalid request data."
+                });
+                return true;
+            }
+
+            const appointmentID = Number(data.appointmentID);
+
+            if (
+                !Number.isInteger(appointmentID) ||
+                appointmentID <= 0
+            ) {
+                sendJSON(400, {
+                    success: false,
+                    message: "Invalid appointment ID."
+                });
+                return true;
+            }
+
+            const pool = await getPool();
+            const transaction = new sql.Transaction(pool);
+
+            await transaction.begin(sql.ISOLATION_LEVEL.SERIALIZABLE);
+
+            try {
+                const result = await new sql.Request(transaction)
+                    .input("appointmentID", sql.Int, appointmentID)
+                    .query(`
+                        SELECT
+                            a.AppointmentID,
+                            a.AppointmentStatus,
+                            s.ScheduleDate
+                        FROM Appointments a WITH (UPDLOCK, HOLDLOCK)
+                        INNER JOIN Schedules s
+                            ON a.ScheduleID = s.ScheduleID
+                        WHERE a.AppointmentID = @appointmentID
+                    `);
+
+                if (result.recordset.length === 0) {
+                    await transaction.rollback();
+
+                    sendJSON(404, {
+                        success: false,
+                        message: "Appointment not found."
+                    });
+                    return true;
+                }
+
+                const appointment = result.recordset[0];
+
+                if (appointment.AppointmentStatus !== "Approved") {
+                    await transaction.rollback();
+
+                    sendJSON(409, {
+                        success: false,
+                        message: "Only approved appointments can be marked as completed."
+                    });
+                    return true;
+                }
+
+                const completionResult = await new sql.Request(transaction)
+                    .input("appointmentID", sql.Int, appointmentID)
+                    .query(`
+                        UPDATE Appointments
+                        SET
+                            AppointmentStatus = 'Completed',
+                            CompletedAt = SYSDATETIME(),
+                            UpdatedAt = SYSDATETIME()
+                        WHERE AppointmentID = @appointmentID
+                            AND AppointmentStatus = 'Approved'
+                            AND EXISTS (
+                                SELECT 1
+                                FROM Schedules s
+                                WHERE s.ScheduleID = Appointments.ScheduleID
+                                    AND s.ScheduleDate <= CONVERT(date, SYSDATETIME())
+                            )
+                    `);
+
+                if (completionResult.rowsAffected[0] === 0) {
+                    await transaction.rollback();
+
+                    sendJSON(409, {
+                        success: false,
+                        message: "The appointment cannot be completed before its scheduled date."
+                    });
+                    return true;
+                }
+
+                await transaction.commit();
+
+                sendJSON(200, {
+                    success: true,
+                    message: "Appointment marked as completed successfully."
+                });
+
+                return true;
+
+            } catch (error) {
+                await transaction.rollback();
+                throw error;
+            }
+
+        } catch (error) {
+            console.error("Appointment completion error:", error);
+
+            sendJSON(500, {
+                success: false,
+                message: "Unable to mark appointment as completed."
+            });
+
+            return true;
+        }
+    }
+
     return false;
 }
 

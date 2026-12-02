@@ -1,200 +1,412 @@
+
 <!doctype html>
 <html lang="en">
-  <head>
-    <script src="health-worker-auth.js" defer></script>
-    <script src="health-worker-header.js" defer></script>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f6fbf7">
-    <title>Reports &amp; statistics | San Rafael Health Center</title>
-    <link rel="stylesheet" href="portal.css">
-    <link rel="stylesheet" href="health-worker-reports-statistics.css">
-    <link rel="stylesheet" href="theme.css">
-  </head>
-  <body class="health-worker-theme health-worker-portal">
-    <div class="page">
-      <h1 class="visually-hidden">Reports and statistics</h1>
-      <div class="app-window">
-        <header class="app-header">
-          <div class="brand" aria-label="San Rafael Health Center">
-            <span class="brand-mark" aria-hidden="true">+</span>
-            <span class="brand-copy"><strong>San Rafael</strong><small>COMMUNITY HEALTH</small></span>
-          </div>
-          <div class="service-name">
-            <strong>Health Appointment &amp; Patient Record</strong>
-            <span>Brgy. San Rafael Health Center</span>
-          </div>
-          <div class="account-tools">
-            <button class="icon-button" type="button" aria-label="Notifications are unavailable until sign in" disabled>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
-            </button>
-            <div class="account-label">
-              <strong>Staff account</strong>
-              <span>Loading...</span>
-            </div>
-          </div>
-        </header>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6fbf7">
 
-        <div class="app-layout">
-          <aside class="sidebar">
-            <p class="sidebar-label">HEALTH WORKER</p>
-            <nav class="navigation" aria-label="Health worker portal">
-              <a class="nav-item" href="health-worker-dashboard.html">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>
-                Dashboard
-              </a>
-              <a class="nav-item" href="health-worker-patient-records.html">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0m3-10a3 3 0 1 0 0-6m1 9a5 5 0 0 1 2 4"/></svg>
-                Patient records
-              </a>
-              <a class="nav-item" href="health-worker-create-patient-account.html">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0M18 8v6m-3-3h6"/></svg>
-                Create Patient Accounts
-              </a>
-              <a class="nav-item" href="health-worker-appointment-requests.html">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16"/></svg>
-                Appointments
-              </a>
-              <a class="nav-item" href="health-worker-appointment-schedule.html">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-8 3v6m-3-3h6"/></svg>
-                Schedules
-              </a>
-              <a class="nav-item is-active" href="health-worker-reports-statistics.html" aria-current="page">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V4h14v16M8 16v-3m4 3V8m4 8v-5"/></svg>
-                Reports
-              </a>
-            </nav>
+  <title>Reports &amp; statistics | San Rafael Health Center</title>
 
-            <div class="sidebar-bottom">
-              <div class="help-card">
-                <strong>Handle records with care</strong>
-                <p>Access patient information only for authorized health center work.</p>
-              </div>
-              <a class="back-link" href="health-worker-login.html">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3m11-9h6a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-6"/></svg>
-                Logout
-              </a>
-              <span class="sidebar-footnote">Health worker portal · Reports</span>
-            </div>
-          </aside>
+  <link rel="stylesheet" href="portal.css">
+  <link rel="stylesheet" href="health-worker-reports-statistics.css">
+  <link rel="stylesheet" href="theme.css">
 
-          <main class="content">
-            <section aria-labelledby="reports-title">
-              <div class="view-heading">
-                <div>
-                  <h2 id="reports-title">Reports &amp; statistics</h2>
-                  <p>Reporting tools are not currently available in the application.</p>
-                </div>
-              </div>
+  <script src="health-worker-auth.js" defer></script>
+  <script src="health-worker-header.js" defer></script>
+  <script src="health-worker-reports-statistics.js" defer></script>
+</head>
 
-              <section class="surface-card report-toolbar" aria-label="Report filters">
-                <label>
-                  Report type
-                  <select disabled><option>Appointment summary</option></select>
-                </label>
-                <label>
-                  Start date
-                  <input type="text" value="Date unavailable" disabled>
-                </label>
-                <label>
-                  End date
-                  <input type="text" value="Date unavailable" disabled>
-                </label>
-                <button class="primary-button generate-report-button" type="button" disabled>Generate report</button>
-                <p class="report-connection-note">Report filters, calculations, and exports are not available in the current application.</p>
-              </section>
+<body class="health-worker-theme health-worker-portal">
+<div class="page">
 
-              <div class="report-metric-grid" aria-label="Report summary metrics">
-                <section class="surface-card report-metric-card">
-                  <h3>Total appointments</h3>
-                  <strong>&mdash;</strong>
-                  <p>Unavailable</p>
-                </section>
-                <section class="surface-card report-metric-card">
-                  <h3>Completed appointments</h3>
-                  <strong>&mdash;</strong>
-                  <p>Unavailable</p>
-                </section>
-                <section class="surface-card report-metric-card">
-                  <h3>Pending appointments</h3>
-                  <strong>&mdash;</strong>
-                  <p>Unavailable</p>
-                </section>
-                <section class="surface-card report-metric-card">
-                  <h3>New patients</h3>
-                  <strong>&mdash;</strong>
-                  <p>Unavailable</p>
-                </section>
-              </div>
+  <h1 class="visually-hidden">Reports and statistics</h1>
 
-              <div class="report-chart-grid">
-                <section class="surface-card report-chart-card" aria-labelledby="appointment-volume-title">
-                  <div class="report-panel-heading">
-                    <h3 id="appointment-volume-title">Appointment volume</h3>
-                    <p>Appointment totals over the selected period.</p>
-                  </div>
-                  <div class="report-chart-empty" role="status">
-                    <span class="report-empty-icon" aria-hidden="true">
-                      <svg viewBox="0 0 24 24"><path d="M4 20V5m0 15h17M8 16v-4m4 4V8m4 8v-6m4 6V4"/></svg>
-                    </span>
-                    <strong>No appointment data to display</strong>
-                    <p>Appointment volume reporting is not available in the current application.</p>
-                  </div>
-                </section>
+  <div class="app-window">
 
-                <section class="surface-card report-chart-card" aria-labelledby="appointment-status-title">
-                  <div class="report-panel-heading">
-                    <h3 id="appointment-status-title">Appointment status</h3>
-                    <p>Appointment status distribution.</p>
-                  </div>
-                  <div class="status-chart-empty" role="status">
-                    <span class="report-empty-icon" aria-hidden="true">
-                      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v8h8"/></svg>
-                    </span>
-                    <strong>Status breakdown unavailable</strong>
-                    <p>Appointment status report data is not available in the current application.</p>
-                  </div>
-                </section>
-              </div>
+    <header class="app-header">
 
-              <section class="surface-card report-preview-card" aria-labelledby="report-preview-title">
-                <div class="report-preview-heading">
-                  <div>
-                    <h3 id="report-preview-title">Report preview</h3>
-                    <p>Report previews are not available in the current application.</p>
-                  </div>
-                  <div class="report-export-actions">
-                    <button class="report-export-button" type="button" disabled>Print</button>
-                    <button class="report-export-button" type="button" disabled>Export CSV</button>
-                    <button class="primary-button report-export-button" type="button" disabled>Export PDF</button>
-                  </div>
-                </div>
-                <div class="report-table-wrap">
-                  <table>
-                    <thead>
-                      <tr>
-                        <th scope="col">Summary</th>
-                        <th scope="col">Count</th>
-                        <th scope="col">Interpretation</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td colspan="3">
-                          <div class="report-table-empty" role="status">
-                            <strong>No report data to display</strong>
-                            <p>Report generation is not available in the current application.</p>
-                          </div>
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </section>
-            </section>
-          </main>
+      <div class="brand" aria-label="San Rafael Health Center">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <span class="brand-copy">
+          <strong>San Rafael</strong>
+          <small>COMMUNITY HEALTH</small>
+        </span>
+      </div>
+
+      <div class="service-name">
+        <strong>Health Appointment &amp; Patient Record</strong>
+        <span>Brgy. San Rafael Health Center</span>
+      </div>
+
+      <div class="account-tools">
+        <button
+          class="icon-button"
+          type="button"
+          aria-label="Notifications are unavailable until sign in"
+          disabled
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/>
+          </svg>
+        </button>
+
+        <div class="account-label">
+          <strong>Staff account</strong>
+          <span>Loading...</span>
         </div>
       </div>
+
+    </header>
+
+    <div class="app-layout">
+
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+
+        <p class="sidebar-label">HEALTH WORKER</p>
+
+        <nav class="navigation" aria-label="Health worker portal">
+
+          <a class="nav-item" href="health-worker-dashboard.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="4" y="4" width="6" height="6" rx="1"/>
+              <rect x="14" y="4" width="6" height="6" rx="1"/>
+              <rect x="4" y="14" width="6" height="6" rx="1"/>
+              <rect x="14" y="14" width="6" height="6" rx="1"/>
+            </svg>
+            Dashboard
+          </a>
+
+          <a class="nav-item" href="health-worker-patient-records.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="9" cy="8" r="3"/>
+              <path d="M3.5 20a5.5 5.5 0 0 1 11 0m3-10a3 3 0 1 0 0-6m1 9a5 5 0 0 1 2 4"/>
+            </svg>
+            Patient records
+          </a>
+
+          <a class="nav-item" href="health-worker-create-patient-account.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="9" cy="8" r="3"/>
+              <path d="M3.5 20a5.5 5.5 0 0 1 11 0M18 8v6m-3-3h6"/>
+            </svg>
+            Create Patient Accounts
+          </a>
+
+          <a class="nav-item" href="health-worker-appointment-requests.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="4" y="5" width="16" height="15" rx="2"/>
+              <path d="M8 3v4m8-4v4M4 10h16"/>
+            </svg>
+            Appointments
+          </a>
+
+          <a class="nav-item" href="health-worker-appointment-schedule.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="4" y="5" width="16" height="15" rx="2"/>
+              <path d="M8 3v4m8-4v4M4 10h16m-8 3v6m-3-3h6"/>
+            </svg>
+            Schedules
+          </a>
+
+          <a
+            class="nav-item is-active"
+            href="health-worker-reports-statistics.html"
+            aria-current="page"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 20V4h14v16M8 16v-3m4 3V8m4 8v-5"/>
+            </svg>
+            Reports
+          </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+          <div class="help-card">
+            <strong>Handle records with care</strong>
+            <p>
+              Access patient information only for authorized health center work.
+            </p>
+          </div>
+
+          <a class="back-link" href="health-worker-login.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M10 17l5-5-5-5m5 5H3m11-9h6a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-6"/>
+            </svg>
+            Logout
+          </a>
+
+          <span class="sidebar-footnote">
+            Health worker portal · Reports
+          </span>
+
+        </div>
+
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="content">
+
+        <section aria-labelledby="reports-title">
+
+          <!-- PAGE HEADING -->
+          <div class="view-heading">
+            <div>
+              <h2 id="reports-title">Reports &amp; statistics</h2>
+              <p>
+                Generate appointment and patient registration reports
+                for the selected period.
+              </p>
+            </div>
+          </div>
+
+          <!-- REPORT FILTERS -->
+          <section
+            class="surface-card report-toolbar"
+            aria-label="Report filters"
+          >
+
+            <label>
+              Report type
+              <select id="reportType">
+                <option value="appointment-summary">
+                  Appointment summary
+                </option>
+              </select>
+            </label>
+
+            <label>
+              Start date
+              <input type="date" id="startDate">
+            </label>
+
+            <label>
+              End date
+              <input type="date" id="endDate">
+            </label>
+
+            <button
+              class="primary-button generate-report-button"
+              id="generateReportButton"
+              type="button"
+            >
+              Generate report
+            </button>
+
+            <p
+              class="report-connection-note"
+              id="reportMessage"
+              role="status"
+              aria-live="polite"
+            >
+              Select a date range and generate your report.
+            </p>
+
+          </section>
+
+          <!-- SUMMARY METRICS -->
+          <div
+            class="report-metric-grid"
+            aria-label="Report summary metrics"
+          >
+
+            <section class="surface-card report-metric-card">
+              <h3>Total appointments</h3>
+              <strong id="totalAppointments">—</strong>
+              <p id="totalAppointmentsNote">Waiting for report</p>
+            </section>
+
+            <section class="surface-card report-metric-card">
+              <h3>Completed appointments</h3>
+              <strong id="completedAppointments">—</strong>
+              <p id="completedAppointmentsNote">Waiting for report</p>
+            </section>
+
+            <section class="surface-card report-metric-card">
+              <h3>Pending appointments</h3>
+              <strong id="pendingAppointments">—</strong>
+              <p id="pendingAppointmentsNote">Waiting for report</p>
+            </section>
+
+            <section class="surface-card report-metric-card">
+              <h3>New patients</h3>
+              <strong id="newPatients">—</strong>
+              <p id="newPatientsNote">Waiting for report</p>
+            </section>
+
+          </div>
+
+          <!-- CHARTS -->
+          <div class="report-chart-grid">
+
+            <!-- APPOINTMENT VOLUME -->
+            <section
+              class="surface-card report-chart-card"
+              aria-labelledby="appointment-volume-title"
+            >
+
+              <div class="report-panel-heading">
+                <h3 id="appointment-volume-title">
+                  Appointment volume
+                </h3>
+                <p>
+                  Appointment totals over the selected period.
+                </p>
+              </div>
+
+              <div
+                id="appointmentVolumeChart"
+                class="report-chart-empty"
+                role="status"
+              >
+                <span class="report-empty-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M4 20V5m0 15h17M8 16v-4m4 4V8m4 8v-6m4 6V4"/>
+                  </svg>
+                </span>
+
+                <strong>No appointment data to display</strong>
+
+                <p>
+                  Generate a report to view appointment volume.
+                </p>
+              </div>
+
+            </section>
+
+            <!-- APPOINTMENT STATUS -->
+            <section
+              class="surface-card report-chart-card"
+              aria-labelledby="appointment-status-title"
+            >
+
+              <div class="report-panel-heading">
+                <h3 id="appointment-status-title">
+                  Appointment status
+                </h3>
+                <p>
+                  Appointment status distribution.
+                </p>
+              </div>
+
+              <div
+                id="appointmentStatusChart"
+                class="status-chart-empty"
+                role="status"
+              >
+                <span class="report-empty-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="8"/>
+                    <path d="M12 4v8h8"/>
+                  </svg>
+                </span>
+
+                <strong>Status breakdown unavailable</strong>
+
+                <p>
+                  Generate a report to view appointment status distribution.
+                </p>
+              </div>
+
+            </section>
+
+          </div>
+
+          <!-- REPORT PREVIEW -->
+          <section
+            class="surface-card report-preview-card"
+            aria-labelledby="report-preview-title"
+          >
+
+            <div class="report-preview-heading">
+
+              <div>
+                <h3 id="report-preview-title">
+                  Report preview
+                </h3>
+
+                <p id="reportPreviewMessage">
+                  Generate a report to view its details.
+                </p>
+              </div>
+
+              <div class="report-export-actions">
+
+                <button
+                  class="report-export-button"
+                  id="printReportButton"
+                  type="button"
+                  disabled
+                >
+                  Print
+                </button>
+
+                <button
+                  class="report-export-button"
+                  id="exportCSVButton"
+                  type="button"
+                  disabled
+                >
+                  Export CSV
+                </button>
+
+                <button
+                  class="primary-button report-export-button"
+                  id="exportPDFButton"
+                  type="button"
+                  disabled
+                >
+                  Export PDF
+                </button>
+
+              </div>
+
+            </div>
+
+            <div class="report-table-wrap">
+
+              <table>
+
+                <thead>
+                  <tr>
+                    <th scope="col">Summary</th>
+                    <th scope="col">Count</th>
+                    <th scope="col">Interpretation</th>
+                  </tr>
+                </thead>
+
+                <tbody id="reportPreviewBody">
+
+                  <tr>
+                    <td colspan="3">
+                      <div class="report-table-empty" role="status">
+                        <strong>No report data to display</strong>
+                        <p>
+                          Generate a report to view the results.
+                        </p>
+                      </div>
+                    </td>
+                  </tr>
+
+                </tbody>
+
+              </table>
+
+            </div>
+
+          </section>
+
+        </section>
+
+      </main>
+
     </div>
-  </body>
+
+  </div>
+
+</div>
+</body>
 </html>

@@ -12,8 +12,13 @@ const { sql, getPool } = require("./db");
 const { handlePatientRoutes } = require("./patient/patient-routes");
 const { handleAppointmentRoutes } = require("./patient/appointment-routes");
 const { authenticatePatient } = require("./patient/patient-auth");    
+const { handleHealthWorkerDashboardRoutes } = require("./health-worker/health-worker-dashboard-routes");
 const { handleHealthWorkerAppointmentRoutes } = require("./health-worker/health-worker-appointment-routes");
 const { handleHealthWorkerScheduleRoutes } = require("./health-worker/health-worker-schedule-routes");
+const { handleHealthWorkerReportsRoutes } = require("./health-worker/health-worker-reports-routes");    
+
+//automation
+const { startNoShowAutomation } = require("./automations/health-worker/no-show-automation");
 
 const webRoot = __dirname;
 
@@ -103,6 +108,15 @@ const server = http.createServer(async (request, response) => {
 
     if (appointmentRouteHandled) return;
 
+    const healthWorkerDashboardRouteHandled =
+        await handleHealthWorkerDashboardRoutes(
+            request,
+            response,
+            requestPath
+        );
+
+    if (healthWorkerDashboardRouteHandled) return;
+
     const healthWorkerAppointmentRouteHandled =
     await handleHealthWorkerAppointmentRoutes(
         request,
@@ -120,6 +134,15 @@ const server = http.createServer(async (request, response) => {
     );
 
     if (healthWorkerScheduleRouteHandled) return;
+
+    const healthWorkerReportsRouteHandled =
+    await handleHealthWorkerReportsRoutes(
+        request,
+        response,
+        requestPath
+    );
+
+    if (healthWorkerReportsRouteHandled) return;
 
     // Health Worker Login API
     if (
@@ -780,4 +803,7 @@ server.listen(port, () => {
     console.log(
         `San Rafael Health Center System running at http://localhost:${port}`
     );
+
+     startNoShowAutomation();
+
 });

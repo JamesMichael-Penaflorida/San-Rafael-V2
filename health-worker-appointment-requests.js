@@ -277,6 +277,59 @@ document.addEventListener("DOMContentLoaded", () => {
         submitDecision("Rejected");
     });
 
+    async function completeAppointment() {
+        if (!selectedAppointmentID) {
+            alert("Please select an appointment first.");
+            return;
+        }
+
+        const confirmed = confirm(
+            "Are you sure you want to mark this appointment as completed?"
+        );
+
+        if (!confirmed) return;
+
+        markCompletedButton.disabled = true;
+
+        try {
+            const response = await fetch(
+                "/api/health-worker/appointment-complete",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    credentials: "same-origin",
+                    body: JSON.stringify({
+                        appointmentID: selectedAppointmentID
+                    })
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(
+                    data.message || "Unable to complete appointment."
+                );
+            }
+
+            alert(data.message);
+
+            selectedAppointmentID = null;
+
+            await loadRequests();
+
+        } catch (error) {
+            console.error("Appointment completion error:", error);
+            alert(error.message);
+
+            markCompletedButton.disabled = false;
+        }
+    }
+
+    markCompletedButton.addEventListener("click", completeAppointment);
+
     loadRequests();
 });
 
@@ -293,6 +346,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const approveButton = document.getElementById("approve-request");
     const rejectButton = document.getElementById("reject-request");
     const decisionNote = document.getElementById("decision-note");
+    const markCompletedButton = document.getElementById("mark-completed");
 
     function resetReviewPanel() {
         reviewEmpty.hidden = false;
@@ -303,6 +357,9 @@ document.addEventListener("DOMContentLoaded", () => {
         rejectButton.disabled = true;
         decisionNote.disabled = true;
         decisionNote.value = "";
+
+        markCompletedButton.hidden = true;
+        markCompletedButton.disabled = true;
     }
 
     // Display selected appointment details
@@ -329,10 +386,13 @@ document.addEventListener("DOMContentLoaded", () => {
             getAppointmentStatusKey(request.AppointmentStatus);
 
         const isPending = request.AppointmentStatus === "Pending";
+        const isApproved = request.AppointmentStatus === "Approved";
 
         approveButton.disabled = !isPending;
         rejectButton.disabled = !isPending;
         decisionNote.disabled = !isPending;
+        markCompletedButton.hidden = !isApproved;
+        markCompletedButton.disabled = !isApproved;
     });
 
     function formatReviewDate(value) {

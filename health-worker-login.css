@@ -19,3 +19,336 @@
   outline: 2px solid var(--theme-secondary);
   outline-offset: 3px;
 }
+
+body.health-worker-theme {
+  min-width: 320px;
+  background: var(--theme-background);
+  color: var(--theme-primary);
+  font-family: var(--health-worker-font-family);
+}
+
+body.health-worker-theme .page {
+  width: min(1120px, calc(100% - 48px));
+  padding: 32px 0 20px;
+}
+
+body.health-worker-theme .login-card {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  min-height: min(720px, calc(100vh - 84px));
+  border: 1px solid var(--health-worker-border);
+  border-radius: var(--health-worker-radius-card);
+  box-shadow: var(--health-worker-shadow);
+}
+
+body.health-worker-theme .brand-panel {
+  padding: clamp(32px, 5vw, 60px);
+}
+
+body.health-worker-theme .brand-mark {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--health-worker-radius-control);
+  font-size: 30px;
+}
+
+body.health-worker-theme .brand-copy strong {
+  font-size: 17px;
+}
+
+body.health-worker-theme .brand-copy span,
+body.health-worker-theme .portal-note strong {
+  font-size: 10px;
+}
+
+body.health-worker-theme .brand-intro {
+  margin-bottom: 32px;
+}
+
+body.health-worker-theme .eyebrow {
+  font-size: 11px;
+}
+
+body.health-worker-theme .brand-intro h2 {
+  font-size: clamp(32px, 4vw, 44px);
+  font-weight: var(--font-weight-bold);
+}
+
+body.health-worker-theme .brand-description,
+body.health-worker-theme .portal-note {
+  font-size: 14px;
+}
+
+body.health-worker-theme .benefits {
+  gap: 18px;
+}
+
+body.health-worker-theme .benefit-number {
+  flex-basis: 34px;
+  height: 34px;
+  font-size: 11px;
+}
+
+body.health-worker-theme .benefits strong {
+  font-size: 14px;
+}
+
+body.health-worker-theme .benefits small {
+  font-size: 12px;
+}
+
+body.health-worker-theme .portal-note {
+  margin-top: 30px;
+}
+
+body.health-worker-theme .form-panel {
+  padding: 56px clamp(32px, 6vw, 76px);
+}
+
+body.health-worker-theme .form-content {
+  max-width: 420px;
+}
+
+body.health-worker-theme .form-eyebrow {
+  margin-bottom: 12px;
+  font-size: 11px;
+}
+
+body.health-worker-theme .form-content h1 {
+  margin: 0 0 8px;
+  color: var(--theme-primary);
+  font-size: clamp(28px, 3vw, 34px);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+body.health-worker-theme .form-description {
+  margin: 0 0 30px;
+  color: #64736f;
+  font-size: 15px;
+  line-height: var(--line-height-body);
+}
+
+body.health-worker-theme #sign-in-form > label:not(.remember-option),
+body.health-worker-theme .password-label label {
+  margin-bottom: 8px;
+  color: var(--theme-primary);
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+}
+
+body.health-worker-theme .password-label {
+  margin-top: 20px;
+}
+
+body.health-worker-theme #username,
+body.health-worker-theme .password-field {
+  height: 50px;
+  border-color: #d7e3da;
+  border-radius: var(--health-worker-radius-control);
+}
+
+body.health-worker-theme #username,
+body.health-worker-theme .password-field input {
+  padding: 0 14px;
+  color: var(--theme-primary);
+  font-family: var(--health-worker-font-family);
+  font-size: 16px;
+}
+
+body.health-worker-theme #username::placeholder,
+body.health-worker-theme .password-field input::placeholder {
+  color: #78877e;
+}
+
+body.health-worker-theme #username:focus,
+body.health-worker-theme .password-field:focus-within {
+  border-color: var(--theme-secondary);
+  outline: 3px solid rgba(46, 125, 50, 0.15);
+  outline-offset: 1px;
+}
+
+body.health-worker-theme .show-password {
+  min-width: 52px;
+  min-height: 44px;
+  margin-right: 4px;
+  padding: 0 8px;
+  font-family: var(--health-worker-font-family);
+  font-size: 14px;
+  font-weight: var(--font-weight-semibold);
+}
+
+body.health-worker-theme .remember-option {
+  gap: 10px;
+  margin: 18px 0 24px;
+  color: #52665a;
+  font-size: 14px;
+}
+
+body.health-worker-theme .remember-option input {
+  width: 18px;
+  height: 18px;
+}
+
+body.health-worker-theme .submit-button {
+  min-height: 50px;
+  border-radius: var(--health-worker-radius-control);
+  font-family: var(--health-worker-font-family);
+  font-size: 15px;
+  font-weight: var(--font-weight-semibold);
+  transition: background-color 140ms ease, opacity 140ms ease;
+}
+
+body.health-worker-theme .submit-button:hover:not(:disabled) {
+  background: var(--theme-primary-deep);
+}
+
+body.health-worker-theme .submit-button:focus-visible,
+body.health-worker-theme .show-password:focus-visible,
+body.health-worker-theme .brand:focus-visible,
+body.health-worker-theme .portal-switch a:focus-visible {
+  outline: 3px solid rgba(46, 125, 50, 0.35);
+  outline-offset: 3px;
+}
+
+body.health-worker-theme .submit-button:disabled {
+  cursor: wait;
+  opacity: 0.78;
+}
+
+body.health-worker-theme .form-message {
+  color: #a63d45;
+  font-size: 14px;
+}
+
+body.health-worker-theme .form-message:not(:empty) {
+  padding: 11px 13px;
+  border: 1px solid #f0c5ca;
+  border-radius: var(--health-worker-radius-control);
+  background: #fff4f5;
+}
+
+body.health-worker-theme .form-message[data-state="success"] {
+  color: #28733c;
+}
+
+body.health-worker-theme .form-message[data-state="success"]:not(:empty) {
+  border-color: #cce5d2;
+  background: #f0f8f2;
+}
+
+body.health-worker-theme .portal-switch {
+  margin: 20px 0 22px;
+  color: #64736f;
+  font-size: 14px;
+}
+
+body.health-worker-theme .portal-switch a {
+  color: var(--theme-secondary);
+}
+
+body.health-worker-theme .privacy-card {
+  padding: 16px 18px;
+  border: 1px solid var(--health-worker-border);
+  border-radius: var(--health-worker-radius-control);
+}
+
+body.health-worker-theme .privacy-card strong {
+  font-size: 14px;
+}
+
+body.health-worker-theme .privacy-card p {
+  font-size: 13px;
+}
+
+body.health-worker-theme .credentials-note {
+  margin-top: 20px;
+  color: #64736f;
+  font-size: 13px;
+}
+
+body.health-worker-theme .login-footer {
+  margin: 18px 0 0;
+  color: #74827e;
+  font-size: 12px;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  body.health-worker-theme .page {
+    width: min(620px, calc(100% - 32px));
+    padding: 20px 0;
+  }
+
+  body.health-worker-theme .login-card {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  body.health-worker-theme .brand-panel {
+    padding: 30px 32px;
+  }
+
+  body.health-worker-theme .brand-intro {
+    margin: 32px 0 24px;
+  }
+
+  body.health-worker-theme .brand-intro h2 {
+    font-size: 36px;
+  }
+
+  body.health-worker-theme .benefits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  body.health-worker-theme .portal-note {
+    margin-top: 24px;
+  }
+
+  body.health-worker-theme .form-panel {
+    padding: 42px 32px;
+  }
+}
+
+@media (max-width: 480px) {
+  body.health-worker-theme .page {
+    width: 100%;
+    padding: 0;
+  }
+
+  body.health-worker-theme .login-card {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  body.health-worker-theme .brand-panel {
+    padding: 24px 20px;
+  }
+
+  body.health-worker-theme .brand-intro {
+    margin: 28px 0 22px;
+  }
+
+  body.health-worker-theme .brand-intro h2 {
+    font-size: 32px;
+  }
+
+  body.health-worker-theme .benefits {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  body.health-worker-theme .form-panel {
+    padding: 32px 20px 36px;
+  }
+
+  body.health-worker-theme .form-content h1 {
+    font-size: 29px;
+  }
+
+  body.health-worker-theme .desktop-break {
+    display: none;
+  }
+}

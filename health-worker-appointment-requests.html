@@ -107,14 +107,6 @@
                       placeholder="Search patient name or appointment ID"
                     >
                   </label>
-                  <label>
-                    <span class="visually-hidden">Appointment date</span>
-                    <select disabled><option>Appointment date: All</option></select>
-                  </label>
-                  <label>
-                    <span class="visually-hidden">Sort requests</span>
-                    <select disabled><option>Oldest request first</option></select>
-                  </label>
                 </div>
                 <p class="connection-notice">Search and status filters apply to the requests currently loaded.</p>
               </section>
@@ -181,6 +173,10 @@
                     
                     <button class="primary-button approve-request-button" id="approve-request" type="button" disabled>
                       Approve appointment
+                    </button>
+
+                    <button class="primary-button" id="mark-completed" type="button" hidden disabled>
+                        Mark as Completed
                     </button>
                   </div>
                   <p class="decision-footnote">Decision actions are unavailable until a real request is selected.</p>

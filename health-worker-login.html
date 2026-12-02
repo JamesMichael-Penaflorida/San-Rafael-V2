@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#1d1d1d">
+    <meta name="theme-color" content="#0f5132">
     <title>Health worker sign in | San Rafael Health Center</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="health-worker-login.css">
@@ -12,8 +12,6 @@
   </head>
   <body class="health-worker-theme">
     <main class="page">
-      <h1 class="visually-hidden">Health worker sign in</h1>
-
       <section class="login-card" aria-label="Health worker sign in">
         <aside class="brand-panel">
           <a class="brand" href="index.html" aria-label="San Rafael Community Health home">
@@ -54,19 +52,19 @@
         <div class="form-panel">
           <div class="form-content">
             <p class="eyebrow form-eyebrow">AUTHORIZED STAFF ACCESS</p>
-            <h2>Staff sign in</h2>
-            <p class="form-description">Sign in to securely manage your health center.</p>
+            <h1>Health Worker Portal</h1>
+            <p class="form-description">Sign in to manage appointments and patient records.</p>
 
             <form id="sign-in-form" data-auth-role="health-worker">
               <label for="username">Username</label>
-              <input id="username" name="username" type="text" autocomplete="username" placeholder="Enter your username" required>
+              <input id="username" name="username" type="text" autocomplete="username" placeholder="Enter your username" aria-describedby="form-message" required>
 
               <div class="password-label">
                 <label for="password">Password</label>
               </div>
               <div class="password-field">
-                <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
-                <button class="show-password" type="button" aria-controls="password" aria-pressed="false">Show</button>
+                <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" aria-describedby="form-message" required>
+                <button class="show-password" type="button" aria-label="Show password" aria-controls="password" aria-pressed="false">Show</button>
               </div>
 
               <label class="remember-option">
@@ -75,7 +73,7 @@
               </label>
 
               <button class="submit-button" type="submit">Sign in as health worker</button>
-              <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+              <p class="form-message" id="form-message" role="status" aria-live="polite" aria-atomic="true"></p>
             </form>
 
             <p class="portal-switch">Are you a patient? <a href="login.html">Go to patient portal <span aria-hidden="true">→</span></a></p>
@@ -89,6 +87,7 @@
           </div>
         </div>
       </section>
+      <p class="login-footer">Brgy. San Rafael Health Center <span aria-hidden="true">|</span> Health Worker Portal</p>
     </main>
   </body>
 </html>
